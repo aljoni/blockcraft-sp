@@ -117,16 +117,16 @@ static FAST void reference(u8 *line,Walk w){
 }
 static inline int row(int y,int scale){return horizon+(((c.eye-y*256)*scale+8192)>>14);}
 // Clip vertical intervals to unfilled rows. A zero pixel means still open.
-static FAST int column(u8 *line,Walk w,int terrain){
+static inline __attribute__((always_inline)) int column(u8 *line,Walk w,int terrain,int scale){
     int lo=0,hi=height,face=0,d=0;
     int first=1;
-    int enter=inv[0]/c.step;
+    int enter=inv[0]/scale;
     int open=0;
     for(;d<c.range*256;){
         int i=indexAt(w.x,w.z),h=top[i];
         int next=MIN(w.tx,w.tz)>>4;
         int leave=inv[MIN(next,12288)];
-        if(c.step==2)leave>>=1;else if(c.step==3)leave/=3;
+        if(scale==2)leave>>=1;else if(scale==3)leave/=3;
         int rt=row(h+1,leave);
         if(rt<hi||c.eye<(h+1)*256){
             int edge=row(h+1,enter);
@@ -142,7 +142,7 @@ static FAST int column(u8 *line,Walk w,int terrain){
                     int spot=((w.x*5+w.z*7+y)&7)==3;
                     int under=h>y&&h-y>=2;
                     int dark=under?2:0;
-                    if(c.step==1&&m!=WATER&&m!=LAMP&&!under&&d<5888){
+                    if(scale==1&&m!=WATER&&m!=LAMP&&!under&&d<5888){
                         int dir=sunlight[0],neighbour=top[indexAt(w.x-dir,w.z)];
                         if(neighbour>y)dark=1;
                         if(neighbour>y+1||top[indexAt(w.x-dir*2,w.z)]>y+2)dark=2;
@@ -155,7 +155,7 @@ static FAST int column(u8 *line,Walk w,int terrain){
                             int t=(((y+1)*256-c.eye)*rowD[start])>>13;
                             int u=(c.x+((w.dx*t)>>12))>>4,v=(c.z+((w.dz*t)>>12))>>4;
                             int l=shade?shade+1:5-dark-spot+tex(m,0,u,v+(m==WATER?(c.clock>>4):0));
-                            if(m==WATER&&c.step==1){
+                            if(m==WATER&&scale==1){
                                 int wave=(u+(v>>1)+(c.clock>>3))&15;
                                 if((v&3)==2&&wave<4)l=7;
                                 if((u&15)<3&&wave>=9)l=3;
@@ -168,7 +168,7 @@ static FAST int column(u8 *line,Walk w,int terrain){
                         int e=MIN(bottom,b);
                         int u=(face<2?c.z+((w.dz*d)>>12):c.x+((w.dx*d)>>12))>>4;
                         int l=MAX(2,3+sunlight[face]-dark);
-                        int inc=d*c.step*256/144;
+                        int inc=d*scale*256/144;
                         int v=(c.eye*256+(horizon-start)*inc)-(inc>>1);
                         for(;start<e;start++,v-=inc)if(!line[start])
                             line[start]=lit+(shade?shade:l+tex(m,1,u,15-(v>>12)));
@@ -200,7 +200,7 @@ FAST void render(int first,int last,int method){
             for(int j=0;j<height;j++)l[j]=0;
             if(method==1){sky(l,i,height);reference(l,w);}
             else{
-                int end=column(l,w,method==2);
+                int end=c.step==3&&!method?column(l,w,0,3):column(l,w,method==2,c.step);
                 sky(l,i,end);
             }
         }

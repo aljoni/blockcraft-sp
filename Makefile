@@ -22,7 +22,7 @@ build/divide.o: src/runtime.s | build
 	$(CC) $(ARM) -c $< -o $@
 BASE = build/boot.o build/hw.o build/paint.o build/runtime.o build/divide.o
 OBJ = $(BASE) $(addprefix build/,main.o controls.o world.o audio.o save.o)
-build/main.o: EXTRA=-DBASE_GAME
+OBJ += build/camera.o build/tracer.o
 build/opensp.elf: $(OBJ) src/cart.ld
 	$(LINK) $(OBJ) -o $@ -Map=build/opensp.map
 $(ROM): build/opensp.elf tools/rom.py
@@ -44,3 +44,8 @@ test: build/art.inc
 	build/world-check
 	$(CC) $(SAN) tests/save.c -o build/check-save
 	build/check-save
+build/suite: tests/suite.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+optics: build/art.inc
+	$(CC) $(SAN) tests/tracer.c src/tracer.c src/world.c -o build/tracer-check
+	build/tracer-check

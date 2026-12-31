@@ -164,6 +164,12 @@ static void pauseMenu(void){
     }
 }
 static void overlay(void){
+    // A reticle colour or legend change is the only reason to rebuild OBJ tiles.
+    static int old=-1;
+    int cross=clean?0:pick(view(1)).m?12:11;
+    int key=cross*512+game.selected*16+notice;
+    if(!stats&&old==key&&(IO16(0)&0x1000))return;
+    old=stats?-1:key;
     if(clean&&!notice){hudOff();return;}
     hudBegin();
     if(!clean){
@@ -182,7 +188,7 @@ static void overlay(void){
         hudBox(71,16,101,13,1);
         hudText(76,19,10,notice==1?"OUT OF REACH":notice==2?"BLOCKED":notice==3?"JOURNAL FULL":notice==4?"PLACED":"REMOVED");
     }
-    hudApply(clean?0:pick(view(1)).m?12:11);
+    hudApply(cross);
 }
 static void play(void){
     int refine=0,col=0;
@@ -213,7 +219,7 @@ static void play(void){
         if(dirty){
             refine=0;col=0;dirty=0;
             start=cycles();Camera cam=view(3);setup(cam);render(0,80,0);
-            meter[6]=cycles()-start;overlay();flip(3,cam.phase);
+            meter[6]=cycles()-start;overlay();meter[38]=cycles()-start-meter[6];flip(3,cam.phase);
             meter[5]++;meter[21]=3;settle=meter[1];continue;
         }
         if(!refine&&now-settle>5){refine=2;col=0;started=settle;}
