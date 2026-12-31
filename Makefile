@@ -49,3 +49,17 @@ build/suite: tests/suite.c tests/core.h .local/libmgba.a | build
 optics: build/art.inc
 	$(CC) $(SAN) tests/tracer.c src/tracer.c src/world.c -o build/tracer-check
 	build/tracer-check
+build/tour: tests/tour.c tests/suite.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+build/shelter: tests/shelter.c tests/suite.c tests/core.h src/save.c .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+movie: all build/tour
+	python3 -IB tools/movie.py
+example: all build/shelter
+	build/shelter >reports/Shelter.txt
+	python3 -IB tools/png.py shelter shelter-focus shelter-print
+check:
+	sh tools/check.sh
+exposures: all build/suite
+	sh tools/test-lens.sh 0 1 2 3 4
+.PHONY: test optics movie example check exposures all

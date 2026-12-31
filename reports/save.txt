@@ -1,0 +1,14 @@
+Title after 270 scans, world init incl. progress 61841654 cycles, storage 0
+build at scan 579  state 5  pos 1024.50 12.00 1024.50  view 48 -128  edits 1  step 2
+verified at scan 675  state 2  pos 1024.50 12.00 1024.50  view 48 -128  edits 1  step 2
+verified at scan 963  state 2  pos 1024.50 12.00 1024.50  view 48 -128  edits 0  step 2
+Deepest stack words, system 676 of 5632 bytes  IRQ 100 of 408
+Title after 269 scans, world init incl. progress 61995626 cycles, storage 1
+Title after 275 scans, world init incl. progress 63680228 cycles, storage 2
+recovery at scan 1707  state 1  pos 0.00 0.00 0.00  view 0 0  edits 0  step 0
+restored at scan 1796  state 5  pos 1024.50 12.00 1024.50  view 48 -128  edits 1  step 1
+Title after 267 scans, world init incl. progress 62049914 cycles, storage -1
+protected at scan 2067  state 1  pos 0.00 0.00 0.00  view 0 0  edits 0  step 0
+volatile at scan 2362  state 5  pos 1024.50 12.00 1024.50  view 48 -128  edits 1  step 2
+Title after 270 scans, world init incl. progress 61841654 cycles, storage 0
+PASS cold reboot, corrupt latest, older generation, protected boot and manual volatile

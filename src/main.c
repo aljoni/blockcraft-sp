@@ -29,11 +29,10 @@ static void loadMap(void){
     locate();meter[3]=cycles()-t;
 }
 static void title(void){
-    audioInit();videoInit();worldProgress(0);
+    audioInit();musicOn=sfxOn=0;videoInit();worldProgress(0);
     status=saveLoad();meter[13]=status;
     if(status<=0)fresh(4217);
-    seed=game.seed;loadMap();
-    if(status>0){musicOn=game.music;sfxOn=game.sfx;}
+    seed=game.seed;musicOn=game.music;sfxOn=game.sfx;loadMap();
     int update=1;
     for(;;){
         if(update){
@@ -80,7 +79,7 @@ void guide(void){
         if(!(i&1))rect(6,25+i*14,228,13,2);
         text(11,28+i*14,10,key[i]);text(108,28+i*14,11,what[i]);
     }
-    text(9,146,7,"B  BACK      AIM AT A FACE TO BUILD");
+    text(9,146,7,"B  BACK           R + B  SCOOP WATER");
     flip(1,0);while(!(command()&(B|START|A))){}
 }
 static void inventory(void){
@@ -195,7 +194,7 @@ static void play(void){
     unsigned started=0,settle=0,rendered=0,work=0;
     dirty=1;meter[4]=5;last=meter[1];
     for(;;){
-        u32 start=cycles(),now=meter[1],press=keys()>>16;
+        u32 start=cycles(),now=meter[1],input=keys(),press=input>>16;
         if(press&(START|SELECT)){
             if(press&START)pauseMenu();else inventory();
             meter[4]=5;last=meter[1];keys();dirty=1;notice=0;continue;
@@ -208,7 +207,7 @@ static void play(void){
         if(notice&&(int)(now-messageEnd)>=0){notice=0;dirty=1;}
         if(press&(B|A)){
             int build=!(press&B);notice=0;
-            if(interact(build))notice=build?4:5;
+            if(interact(!build&&(input&R)?2:build))notice=build?4:5;
             dirty=1;messageEnd=now+60;
         }
         meter[7]=cycles()-start;

@@ -6,3 +6,4 @@ for q in "$@"; do
     python3 -IB tools/png.py compose$q develop$q finished$q stats$q
     if [ "$q" -gt 1 ]; then python3 -IB tools/png.py sample$q half$q; fi
 done
+python3 -IB tools/png.py settings

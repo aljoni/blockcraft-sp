@@ -66,7 +66,11 @@ int change(int x,int y,int z,int m){
     return 1;
 }
 int interact(int build){
-    Hit h=pick(view(1));
+    Hit h=build==2?scoop(view(1)):pick(view(1));
+    if(build==2){
+        if(h.m!=WATER){notice=2;return 0;}
+        build=0;
+    }
     int m=build?(int)game.selected:AIR;
     if(!h.m){notice=1;return 0;}
     if(!change(h.x+build*h.dx,h.y+build*h.dy,h.z+build*h.dz,m)){

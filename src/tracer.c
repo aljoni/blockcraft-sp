@@ -61,7 +61,7 @@ static inline int opaque(V p){int m=sampleAt(p);return m&&m!=WATER;}
 static inline int edge(int origin,int v,int dt){
     if(!v)return 1<<26;
     unsigned d=v<0?(origin&255):256-(origin&255);
-    return (d*(unsigned)dt)>>8;
+    return d==256?dt:(int)((d*(unsigned)dt)>>8);
 }
 /* Walk all three axes, stopping at the independently bounded cache window.
    Exact face position on the crossed axis prevents secondary self hits. */

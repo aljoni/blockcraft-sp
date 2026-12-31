@@ -154,12 +154,17 @@ static void cancel(void){
     menu(5);tap(A);tap(DOWN);tap(A);tap(B);run(0,90);
     unsigned start=changes;run(0,120);
     printf("Both channels muted / changes %u\n",changes-start);assert(changes==start);
-    stack();closeCore();
+    saveGame();stack();closeCore();
+    changes=0;
+    opening();run(0,65);
+    printf("Saved mute reload: %u total mixer transitions at boot\n",changes);
+    assert(changes<3);
+    closeCore();
 }
 int main(int argc,char **argv){
     memset(ram,255,sizeof ram);assert(argc>1);
     if(!strcmp(argv[1],"metrics"))metrics();
     else if(!strcmp(argv[1],"save"))persistence();
     else if(!strcmp(argv[1],"cancel"))cancel();
-    else shoot(atoi(argv[1]),argc>2);
+    else shoot(atoi(argv[1]),argc>2);return 0;
 }

@@ -136,6 +136,11 @@ static void reach(void) {
         worldPut(X+u,Y+1,Z+v,AIR);worldPut(X+3*u,Y+1,Z+3*v,AIR);
     }
     assert(sounds[PLACE]==4 && sounds[BREAK]==4);
+    game.yaw=0;
+    worldPut(X,Y+1,Z+1,WATER);
+    assert(interact(2)&&worldGet(X,Y+1,Z+1)==AIR);
+    assert(!interact(2));
+    game.yaw=768;
     game.pitch=-128;
     Hit down=pick(view(1));
     assert(down.y==Y-1 && down.dy==1 && down.m==STONE);

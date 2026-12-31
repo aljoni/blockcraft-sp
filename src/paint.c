@@ -17,7 +17,9 @@ static int sunlight[4] HOTDATA;
 static inline int indexAt(int x,int z){return (x&127)|((z&127)<<7);}
 static inline int mat(int i,int y){return (vox[i][y>>1]>>((y&1)*4))&15;}
 static inline int initial(int pos,int dir,int step){
-    return ((unsigned)step*(dir>0?256-(pos&255):pos&255))>>8;
+    unsigned d=dir>0?256-(pos&255):pos&255;
+    // d=256, step=2^24 is exactly one more than UINT32_MAX.
+    return d==256?step:(int)((d*(unsigned)step)>>8);
 }
 static inline Walk begin(int offset){
     int si=SIN(c.yaw),co=COS(c.yaw);
@@ -48,7 +50,7 @@ void setup(Camera cam){
     sunlight[3]=0;
 }
 // Scalar 3-axis ray, used both as benchmark and accurate reach query.
-static FAST Hit cast(Walk w,int dy,int limit,int *color){
+static FAST Hit cast(Walk w,int dy,int limit,int *color,int throughWater){
     int sy=dy<0?-1:1,y=c.eye>>8;
     int iy=delta[ABS(dy)],ty=dy?initial(c.eye,dy,iy):1<<26;
     int dx=0,dz=0,hy=0,t=0;
@@ -59,7 +61,7 @@ static FAST Hit cast(Walk w,int dy,int limit,int *color){
         if(t>limit*4096||y<0||(y>=24&&sy>0))break;
         if(y>=24)continue;
         int m=mat(indexAt(w.x,w.z),y);
-        if(!m||(!color&&m==WATER))continue;
+        if(!m||(throughWater&&m==WATER))continue;
         if(color){
             int u=(c.x+((t*w.dx)>>16))>>4,v=(c.z+((t*w.dz)>>16))>>4;
             int h=(c.eye+((t*dy)>>16))>>4;
@@ -69,7 +71,8 @@ static FAST Hit cast(Walk w,int dy,int limit,int *color){
     }
     return (Hit){0};
 }
-Hit pick(Camera cam){setup(cam);return cast(begin(0),c.pitch*4096/144,6,0);}
+Hit pick(Camera cam){setup(cam);return cast(begin(0),c.pitch*4096/144,6,0,1);}
+Hit scoop(Camera cam){setup(cam);return cast(begin(0),c.pitch*4096/144,6,0,0);}
 static FAST void sky(u8 *line,int i,int end){
     if(end<=0)return;
     int a=(c.yaw+angles[i*c.step])&1023;
@@ -112,7 +115,7 @@ static FAST void sky(u8 *line,int i,int end){
 static FAST void reference(u8 *line,Walk w){
     for(int j=0;j<height;j++){
         int dy=((2*(horizon-j)-1)*c.step*4096)/288;
-        if(ABS(dy)<=6144){int col=0;cast(w,dy,c.range,&col);if(col)line[j]=submerged?80:col;}
+        if(ABS(dy)<=6144){int col=0;cast(w,dy,c.range,&col,0);if(col)line[j]=submerged?80:col;}
     }
 }
 static inline int row(int y,int scale){return horizon+(((c.eye-y*256)*scale+8192)>>14);}

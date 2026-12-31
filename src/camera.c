@@ -54,7 +54,7 @@ static void options(void){
         fx(SWAP,0);
     }
 }
-static void preview(int step){
+static int preview(int step){
     Optics q=o;q.quality=0;
     lensSetup(q);
     for(int y=0;y<160;y+=step){
@@ -62,8 +62,9 @@ static void preview(int step){
             u16 v=tracePixel(x+step/2,y+step/2,0);
             for(int j=y;j<y+step;j++)for(int i=x;i<x+step;i++)film[j*240+i]=v;
         }
-        if(step==2&&(keyLatch&0xffff00ff))return;
+        if(step==2&&(keyLatch&0xffff00ff))return 0;
     }
+    return 1;
 }
 static int show,phase;
 static u32 origin,refresh;
@@ -173,6 +174,6 @@ void photography(Camera start){
             o.cam.x=clamp(o.cam.x+dx,start.x-2048,start.x+2048);
             o.cam.z=clamp(o.cam.z+dz,start.z-2048,start.z+2048);
             update=1;
-        }else if(!fine&&meter[1]-last>10){preview(2);fine=1;}
+        }else if(!fine&&meter[1]-last>10){fine=preview(2);}
     }
 }

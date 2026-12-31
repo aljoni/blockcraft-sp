@@ -9,4 +9,5 @@ extern const int16_t sine[1024];
 void setup(Camera c);
 void render(int first,int last,int method);
 Hit pick(Camera c);
+Hit scoop(Camera c);
 void texture(int material,int x,int y,int w);
