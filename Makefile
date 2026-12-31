@@ -22,6 +22,7 @@ build/divide.o: src/runtime.s | build
 	$(CC) $(ARM) -c $< -o $@
 BASE = build/boot.o build/hw.o build/paint.o build/runtime.o build/divide.o
 OBJ = $(BASE) $(addprefix build/,main.o controls.o world.o audio.o save.o)
+build/main.o: EXTRA=-DBASE_GAME
 build/opensp.elf: $(OBJ) src/cart.ld
 	$(LINK) $(OBJ) -o $@ -Map=build/opensp.map
 $(ROM): build/opensp.elf tools/rom.py
@@ -35,3 +36,11 @@ build/play: tests/play.c tests/core.h .local/libmgba.a | build
 milestones/02-Traversal.gba: $(BASE) build/bench.o build/world.o src/cart.ld tools/rom.py
 	$(LINK) $(BASE) build/bench.o build/world.o -o build/bench.elf
 	python3 -IB tools/rom.py build/bench.elf $@
+SAN=-Wall -Wextra -Werror -std=c11 -O2 -Isrc -Ibuild -fsanitize=undefined,bounds -fno-sanitize-recover=all
+test: build/art.inc
+	$(CC) $(SAN) tests/playfield.c src/controls.c src/paint.c src/world.c -o build/playfield
+	build/playfield
+	$(CC) $(SAN) tests/world.c src/world.c -o build/world-check
+	build/world-check
+	$(CC) $(SAN) tests/save.c -o build/check-save
+	build/check-save

@@ -1,11 +1,12 @@
 #include "hw.h"
 volatile u32 meter[64] __attribute__((section(".bss.meter")));
 volatile u32 keyLatch;
+volatile u16 heldHistory[256];
 const char tag[] __attribute__((section(".marker"),used,aligned(4)))="SRAM_V113";
 volatile u16 *page;
 FAST void onRefresh(void){
     unsigned start=cycles();
-    meter[1]++;
+    heldHistory[(meter[1]+1)&255]=keyLatch;meter[1]++;
     audioFrame();
     meter[2]+=cycles()-start;
 }
@@ -22,13 +23,16 @@ void videoInit(void){
     IO32(0x104)=0x840000; IO32(0x100)=0x800000;
     enable_keys();
 }
+static int deliver;
+
 void flip(int step,int phase){
     while(IO16(6)>=160){}
     while(IO16(6)<160){}
+    if(deliver)commitHud();
     for(int i=0;i<256;i++)((volatile u16*)0x05000000)[i]=palettes[phase&127][i];
     IO16(0x20)=IO16(0x26)=256/step;
     int back=(uintptr_t)page==0x0600a000;
-    IO16(0)=0x404|(back<<4);
+    IO32(0x28)=IO32(0x2c)=step==3?42:0; IO16(0)=0x444|(back<<4)|(IO16(0)&0x1000);
     page=(volatile u16*)(0x06000000+(!back*0xa000));
     meter[0]++;
 }
@@ -104,4 +108,63 @@ void big(int x,int y,const char *t){
         for(int z=2;z>=0;z--)for(int i=0;i<5;i++)for(int j=0;j<7;j++)
            if(g[i]&(1<<j))rect(x+i*2-z,y+j*2-z,3+2*z,2+2*z,z?2:j>=5?13:15);
     }
+}
+// Four 64x32 OBJ strips and one 16x16 reticle. Their resolution stays
+// independent of the affine scale used for the world or the photo sensor.
+static u32 strip[1040];
+void word(int x,int y,const char *s,int scale,int c){
+    for(;*s;s++,x+=6*scale)
+        for(int i=0;i<5;i++)for(int j=0;j<7;j++)
+            if((glyph[(int)*s][i]>>j)&1)rect(x+i*scale,y+j*scale,scale,scale,c);
+}
+void waitBlank(void){while(IO16(6)>=160){}while(IO16(6)<160){}}
+void hudBegin(void){for(int i=0;i<1040;i++)strip[i]=0;}
+void hudBox(int x,int y,int w,int h,int c){
+    for(int j=y;j<y+h;j++)for(int i=x;i<x+w;i++){
+        int k=(i>>6)*256+(j>>3)*64+(i&56)+(j&7);
+        if((unsigned)i>=240||(unsigned)j>=32)continue;
+        int shift=(i&7)*4;
+        strip[k]=(strip[k]&~(15u<<shift))|((u32)c<<shift);
+    }
+}
+void hudText(int x,int y,int c,const char *s){
+    for(;*s;s++,x+=6)
+        for(int i=0;i<5;i++)for(int j=0;j<7;j++)
+           if((glyph[(int)*s][i]>>j)&1)hudBox(x+i,y+j,1,1,c);
+}
+void hudNumber(int x,int y,int c,unsigned v){
+    char buf[12];int n=11;buf[n]=0;
+    do{buf[--n]='0'+v%10;v/=10;}while(v);
+    hudText(x,y,c,buf+n);
+}
+void hudOff(void){deliver=0;IO16(0)&=~0x1000;}
+void hudApply(int cross){
+    deliver=1;
+
+
+
+    if(cross){
+        deliver=2;
+        strip[1024+0]=strip[1024+6]=0x00011000;
+        strip[1024+1]=strip[1024+5]=0x001ff100;
+        strip[1024+2]=strip[1024+4]=0x11100111;
+        strip[1024+3]=0x1ff00ff1;
+        for(int i=0;i<7;i++){
+            u32 word=strip[1024+i];
+            for(int j=0;j<8;j++)if(((word>>(4*j))&15)==15)
+                strip[1024+i]-=(u32)(15-cross)<<(4*j);
+        }
+    }
+}
+void commitHud(void){
+    volatile u16 *o=(volatile u16*)0x07000000;
+    for(int i=0;i<128;i++)o[4*i]=0x200;
+    for(int i=0;i<4;i++){
+        o[4*i]=0x4000+128;o[4*i+1]=0xc000+64*i;o[4*i+2]=512+i*32;
+    }
+    if(deliver==2){o[16]=76;o[17]=116;o[18]=640;}
+    deliver=0;
+    for(int i=0;i<16;i++)((volatile u16*)0x05000200)[i]=palettes[0][i];
+    IO32(0xd4)=(uintptr_t)strip;IO32(0xd8)=0x06014000;IO32(0xdc)=0x84000410;
+    IO16(0)|=0x1040;
 }

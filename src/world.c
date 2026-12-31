@@ -84,8 +84,8 @@ void worldPut(int x,int y,int z,int m) {
 static int hill(int x,int z,int h) {
     /* Two craggy skyline landmarks across the footbridge. */
     if((unsigned)(x-980)<85 && (unsigned)(z-1040)<45) {
-        int a=21*256-absval(x-1014)*150-absval(z-1062)*217;
-        int b=19*256-absval(x-1043)*188-absval(z-1059)*222;
+        int a=22*256-absval(x-1022)*296-absval(z-1059)*368;
+        int b=21*256-absval(x-1042)*248-absval(z-1057)*312;
         h=larger(h,larger(a,b)+(h>>4)-208);
     }
     return clamp(h,7*256,21*256);
@@ -97,7 +97,8 @@ static inline int altitude(int x,int z,int h,int d,int bank) {
     int y=6;
     if(bank<=0)y=bank>=-1?4:3;
     else if(bank>=2) {
-        int f=smaller(16,bank-1);
+        int rise=bank-1;
+        int f=smaller(16,rise+((rise*clamp((h>>8)-13,0,5))>>3));
         y=6+((f*(h-6*256)+2048)>>12);
     }
     int dx=absval(x-1024),dz=z-1024;
@@ -110,6 +111,12 @@ static inline int altitude(int x,int z,int h,int d,int bank) {
     if(bridge<=3&&absval(z-1040)<=13&&d>=7) {
         int ramp=clamp(d-2,6,8);
         y=bridge<3?ramp:(ramp+y+1)>>1;
+    }
+    if((unsigned)(z-1030)<7) {
+        int west=larger(absval(x-1020),absval(z-1034));
+        int east=larger(absval(x-1037),absval(z-1032));
+        int d2=smaller(west,east);
+        if(d2<=2)y=larger(y,8-(d2==2));
     }
     int edge=smaller(smaller(x,z),2047-larger(x,z));
     if(edge<16)y=smaller(y,edge+3);
@@ -143,7 +150,7 @@ static void geology(int x0,int z0) {
             unsigned n=hash(worldSeed+1231,x,z);
             int cliff=absval(((x-centre+16)&31)-16);
             int shore=y<=6;
-            int approach=absval(x-1027)<=6&&absval(z-1027)<=7;
+            int approach=absval(x-1028)<=10&&absval(z-1027)<=8;
             int crag=y>15 || (!approach&&cliff<=2&&bank>0&&bank<=9&&y>=10);
             int cover=shore?SAND:y>=19?SNOW:crag?(n&8?STONE:COBBLE):GRASS;
             int soil=shore?SAND:crag?STONE:DIRT;
@@ -166,6 +173,16 @@ static void geology(int x0,int z0) {
                 int hi=smaller(y,floor+3-(cliff==2));
                 for(int k=lo;k<=hi;k++)put(col,k,AIR);
             }
+            /* Paired patches of willow scrub along the high-water mark.
+               Keep the footbridge approaches clear. */
+            if(y>=7&&y<=9&&cover==GRASS&&bank<6&&
+               (absval(x-1030)>2||absval(z-1040)>15)&&readVoxel(col,y)) {
+                unsigned grove=hash(worldSeed+12,x>>1,z>>1);
+                if((grove&15)==0)
+                    put(col,y+1,((n>>5)&31)==0?FLOWER:LEAVES);
+                if((x==1026||x==1027||x==1034||x==1035)&&z==1048)
+                    put(col,y+1,LEAVES);
+            }
             int low=absval(((z-r[i].centre+32)&63)-32);
             if(bank>=12&&low>=23&&low<=27) {
                 int lo=r[i].cut+absval(low-25)/2;
@@ -185,6 +202,7 @@ static int trunkBase(int x,int z) {
     River flow=river(x);
     int d=absval(((z-flow.centre+64)&127)-64);
     int y=altitude(x,z,hill(x,z,interp(l,r,x&7,3)),d,d-flow.width);
+    if((x==1020&&z==1034)||(x==1037&&z==1032))return y;
     if(y<8||y>15||d<9)return 0;
     int u=line(worldSeed+29,z,4)>>4;
     if(absval(z-1053)<18)u=u*larger(0,absval(z-1053)-10)/8;
@@ -225,9 +243,11 @@ static void foliage(int x0,int z0) {
             tree(x0,z0,x,z,n,density>165||((n>>10)&3)==0);
     }
     if(absval(x0-1024)<=24&&absval(z0-1032)<=24) {
-        tree(x0,z0,1015,1034,0,1);
-        tree(x0,z0,1036,1032,128,0);
+        tree(x0,z0,1020,1034,128,1);
+        tree(x0,z0,1037,1032,128,0);
         tree(x0,z0,1025,1051,0,1);
+        tree(x0,z0,1036,1050,128,1);
+        tree(x0,z0,1043,1050,128,0);
     }
 }
 static void bridge(int x0,int z0) {

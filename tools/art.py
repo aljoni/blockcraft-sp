@@ -34,7 +34,7 @@ def pal(t):
             else:
                 v=mix(shadow,scale(c,light),min(1,(j+.4)/6.2))
                 if j==7:v=mix(v,scale(col('fffac4'),light),.29)
-                if j>=8:v=mix(v,fog,[.2,.4,.59,.8][j-8])
+                if j>=8:v=mix(mix(shadow,v,.67 if j%2==0 else .97),fog,[.18,.21,.47,.5][j-8])
             p.append(v)
     p+=[mix(horizon,sky,(i/23)**.73) for i in range(24)]
     p+=[mix(fog,scale(col('516d97'),light),i/12) for i in range(1,9)]
@@ -53,12 +53,12 @@ def tile(m,side):
             if m==1:
                 if side and v>2+(u*7%5)//2:
                     a=12-1+a
-                elif (u+v*5)%23==2:a=-2
+                elif (u+v*5)%23==2:a=-1
             if m in (3,15):
                 a+=((u//5+v//4)%2)-1
                 if (v+(u//4)*2)%13==0:a=-2
             if m==4:a+=int(v%6==1)
-            if m==5:a=2 if (v*7+u//5)%13==2 else (1 if (v+u//6)%5==0 else 0)
+            if m==5:a=1 if (v*7+u//5)%13==2 else -int((v+u//9)%6==0)
             if m==6:
                 if side:a+=((u*3+v//10)%5)//2-1
                 else:a+=int(sqrt((u-7)**2+(v-8)**2))%3-1
