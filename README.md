@@ -14,4 +14,12 @@ At the bridge, press Start and choose Camera. Select adjusts the optics. Press A
 
 Developed with Codex. The developer has tried the game on a Game Boy Advance SP. Formal hardware timing and save retention tests remain open. The footage and benchmarks use mGBA. The cabin is a demonstration built with a synthetic save.
 
-Extract the ZIP and open README.md for build instructions, docs/Optics.md for the renderer and reports/Results.md for benchmarks. The archive omits the trailer and its separate music master. See NOTICE in the archive for provenance. No software licence is granted here.
+Extract the ZIP and open README.md for build instructions, docs/Optics.md for the renderer and reports/Results.md for benchmarks. The archive omits the trailer and its separate music master.
+
+## Licence
+
+Copyright 2026 Alex Nicholson
+
+BlockCraft SP and the OpenSP engine, including the source code, ROMs, original game assets and documentation, are licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for credits and provenance.
+
+The trailer music, [The Way It Is by Zane Little Music](https://opengameart.org/content/the-way-it-is), remains under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
