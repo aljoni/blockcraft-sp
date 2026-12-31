@@ -1,0 +1,28 @@
+#pragma once
+#include <stdint.h>
+typedef uint16_t u16;
+typedef uint32_t u32;
+typedef uint8_t u8;
+#define IO16(x) (*(volatile u16*)(0x4000000+(x)))
+#define IO32(x) (*(volatile u32*)(0x4000000+(x)))
+#define FAST __attribute__((section(".iwram.hot")))
+#define HOTDATA __attribute__((section(".iwram.data")))
+extern volatile u32 keyLatch,meter[64];
+extern volatile u16 *page;
+enum {A=1,B=2,SELECT=4,START=8,RIGHT=16,LEFT=32,UP=64,DOWN=128,R=256,L=512};
+void audioFrame(void);
+void enable_keys(void);
+void videoInit(void);
+void flip(int step,int phase);
+unsigned keys(void);
+void span(int x,int y,int n,int c);
+void rect(int x,int y,int w,int h,int c);
+void text(int x,int y,int c,const char *s);
+void number(int x,int y,int c,int v,int places,const char *suffix);
+void big(int x,int y,const char *s);
+extern const u16 palettes[128][256];
+static inline unsigned cycles(void){
+    unsigned h,l;
+    do{h=IO16(0x104);l=IO16(0x100);}while(h!=IO16(0x104));
+    return (h<<16)+l;
+}

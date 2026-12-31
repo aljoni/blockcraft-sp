@@ -1,0 +1,6 @@
+.local/
+build/
+release/
+*.DS_Store
+*.sav
+__pycache__/
