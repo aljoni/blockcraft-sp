@@ -74,9 +74,29 @@ def checksum(data):
     return zlib.crc32(data[128:], zlib.crc32(data[:124]))
 
 
+LENS = (("quality",0,5), ("focal",100,240), ("focus",2,30), ("aperture",0,4),
+        ("exposure",-3,3), ("phase",0,127), ("plate",0,9), ("finish",0,3))
+
+
+def lens(m, settings):
+    require(type(m.get("api")) is int and m["api"]==4 and m.get("type")=="lens",
+            "expected lens API 4")
+    version = check(dict(m,api=1,type="palette"))
+    require(settings.keys()=={k for k,a,b in LENS}, "expected all eight lens fields")
+    for k,a,b in LENS:
+        require(type(settings[k]) is int and a<=settings[k]<=b, f"{k} outside {a}..{b}")
+    raw = bytes(settings[k]-min(0,a) for k,a,b in LENS)
+    labels = [m[k].encode("ascii") for k in ("id","name","author")]
+    pack = bytearray(HEADER.pack(b"OSPK",1,128,4,4,12,0,0,*version,*labels,0)+b"OSL1"+raw)
+    struct.pack_into("<I",pack,124,checksum(pack))
+    return bytes(pack)
+
+
 def compile_pack(directory):
     folder = Path(directory)
     m = source(folder / "manifest.json", 4096)
+    if m.get("type")=="lens":
+        return lens(m,source(folder/"lens.json",4096))
     version = check(m)
     pal = source(folder / "palette.json", 524288)
     require(pal.keys() == {"frames"}, "palette.json needs exactly the frames key")
@@ -100,6 +120,13 @@ def compile_pack(directory):
 def decode(data):
     require(len(data) >= 128, "short pack header")
     magic, fmt, size, api, kind, length, frames, width, *rest = HEADER.unpack_from(data)
+    if kind == 4:
+        require(len(data)==140,"lens length")
+        m = dict(zip(("id","name","author"),(s.rstrip(b"\0").decode("ascii") for s in rest[3:6])))
+        m.update(api=api,type="lens",version=".".join(map(str,rest[:3])))
+        settings = {k:v+min(0,a) for (k,a,b),v in zip(LENS,data[132:])}
+        require(lens(m,settings)==data,"invalid preset")
+        return m
     if kind == 3:
         import terrain
         return terrain.verify(data)
@@ -173,8 +200,8 @@ def write(path, data, inputs, force, extension):
 
 def describe(p):
     m = decode(p)
-    if m["type"] == "terrain":
-        print(f"{m['id']}  {m['name']} by {m['author']}  v{m['version']}  terrain  {len(p)} bytes")
+    if m["type"] in ("lens","terrain"):
+        print(f"{m['id']}  {m['name']} by {m['author']}  v{m['version']}  {m['type']}  {len(p)} bytes")
         return
     if m["type"] == "script":
         import bytecode
@@ -187,7 +214,7 @@ def describe(p):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="action", required=True)
-    c = sub.add_parser("compile", help="compile manifest.json and palette.json")
+    c = sub.add_parser("compile", help="compile manifest.json and palette.json or lens.json")
     c.add_argument("folder")
     r = sub.add_parser("repack", help="replace the whole bank in a new ROM, in argument order")
     r.add_argument("rom")

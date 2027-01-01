@@ -75,6 +75,12 @@ static int valid(const uint8_t *p, size_t available) {
     if (kind==3) return !get32(p+16) && !(length&3) && intact(p,length) &&
         terrainValid(p+MOD_HEADER,length);
 #endif
+    if (kind==4) {
+        if(length!=12 || get32(p+16) || !intact(p,length))return 0;
+        const uint8_t *q=p+MOD_HEADER;
+        return get32(q)==0x314c534f && q[4]<=5 && q[5]>=100 && q[5]<=240 &&
+            q[6]>=2 && q[6]<=30 && q[7]<=4 && q[8]<=6 && q[9]<128 && q[10]<10 && q[11]<=3;
+    }
     if (kind==2) {
         if (get32(p+16) || length>848 || (length&3)) return 0;
         unsigned dots=0;
@@ -96,7 +102,7 @@ static int contains(const uint8_t *const *list,unsigned count,const uint8_t *id)
 }
 static int resolved(const ModRegistry *r,const uint8_t *p) {
     if (contains(r->packs,r->count,p+MOD_ID) ||
-        contains(r->terrains,r->landCount,p+MOD_ID) || contains(r->scripts,r->scriptCount,p+MOD_ID)) return 0;
+        contains(r->lenses,r->lensCount,p+MOD_ID) || contains(r->terrains,r->landCount,p+MOD_ID) || contains(r->scripts,r->scriptCount,p+MOD_ID)) return 0;
     const uint8_t *payload=p+MOD_HEADER;
     for (unsigned j=0;j<payload[14];j++) {
         const uint8_t *id=payload+(payload[4]==2?64:32)+32*j;
@@ -116,7 +122,8 @@ void modsScan(ModRegistry *r, const uint8_t *bank, size_t bytes) {
         if (n>=4 && get32(p)==UINT32_MAX) continue;
         if (!valid(p,n)) ++r->rejected;
         else if (p[10]==2) pending[count++]=p;
-        else if (contains(r->packs,r->count,p+MOD_ID) || contains(r->terrains,r->landCount,p+MOD_ID)) ++r->rejected;
+        else if (contains(r->packs,r->count,p+MOD_ID) || contains(r->lenses,r->lensCount,p+MOD_ID) || contains(r->terrains,r->landCount,p+MOD_ID)) ++r->rejected;
+        else if (p[10]==4) r->lenses[r->lensCount++]=p;
         else if (p[10]==3) r->terrains[r->landCount++]=p;
         else r->packs[r->count++]=p;
     }

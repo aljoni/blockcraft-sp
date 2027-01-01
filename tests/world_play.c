@@ -70,12 +70,12 @@ static void outdoor(void){
     memset(ram,255,sizeof ram);
     tape=fopen("reports/World.events","w");assert(tape);
     opening();begin(A);
-    printf("Discovery 9 packs %u cycles\n",probe(39));
+    printf("Discovery 10 packs %u cycles\n",probe(39));
     assert(probe(45)==6 && !probe(41) && probe(40)==1);
     film=fopen("build/world.raw","wb");pcm=fopen("build/world.pcm","wb");assert(film&&pcm);
     mark("world/estuary");run(0,85);
     map(1);mark("world/alpine");run(0,80);
-    record(RIGHT,75,"alpine");run(0,100);
+    record(LEFT,19,"alpine");run(0,100);
     mark("world/ridge");
     map(2);mark("world/archipelago");run(0,75);
     record(LEFT,80,"islands");run(0,90);mark("world/reef");
@@ -89,9 +89,9 @@ static void outdoor(void){
     exitRack();
     assert(probe(46)==63);
     unsigned t=probe(1),vm=probe(51),fx=probe(56);
-    run(R|DOWN,22);run(0,90);mark("world/aim");
+    run(R|DOWN,44);run(0,90);mark("world/aim");
     tap(A);run(0,22);mark("world/base");
-    run(R|UP,31);run(DOWN,45);run(0,4);mark("world/posts");
+    run(R|UP,42);run(DOWN|RIGHT,13);run(DOWN,42);run(0,3);mark("world/posts");
     run(0,67);mark("world/lintel");run(0,130);mark("world/arch");
     printf("Architect writes %u refusals %u delta count %u cycles %u high %u\n",
         probe(58),probe(60),probe(18),probe(59),probe(65));
@@ -125,7 +125,7 @@ static void localWater(void){
     memset(ram,255,sizeof ram);opening();begin(START);
     rack();enable(7);exitRack();inventory(7);
     assert(probe(19)==4);
-    run(R|DOWN,22);run(0,90);tap(A);run(0,80);
+    run(R|DOWN,44);run(0,90);tap(A);run(0,100);
     mark("world/ebb");
     run(0,120);mark("world/flood");
     run(0,120);
@@ -133,8 +133,25 @@ static void localWater(void){
     assert(probe(58)==2 && probe(18)==1);
     closeCore();
 }
+static void lensTest(void){
+    memset(ram,255,sizeof ram);opening();begin(START);
+    rack();tap(LEFT);assert(probe(43)==11);
+    tap(A);assert(probe(68)==1);mark("world/lens");exitRack();
+    camera();assert(probe(35)==64);
+    tap(SELECT);until(7,110);run(0,8);mark("world/afterglow");
+    tap(A);until(6,90);run(0,60);tap(A);until(8,80);run(0,75);
+    assert(probe(24)==2 && probe(26)==192000);
+    tap(B);until(6,90);run(0,95);tap(B);until(5,160);run(0,90);
+    rack();tap(LEFT);tap(A);assert(!probe(68));exitRack();
+    camera();assert(probe(35)!=64);
+    closeCore();
+    puts("PASS ten slots, Afterglow load, cancellation, default lens restoration");
+}
+#ifndef EMBED_SUITE
 int main(int argc,char **argv){
     (void)argv;setbuf(stdout,NULL);
     if(argc<=1)outdoor();
-    terrainSave();localWater();
+    terrainSave();localWater();lensTest();
 }
+
+#endif

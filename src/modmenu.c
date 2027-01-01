@@ -55,7 +55,11 @@ void scriptsEdit(int placed,int material) {
     meter[66]=lastKey;
 }
 static int commit(void){
+    // A restored cell may regenerate an entire tile and move 4079 deltas.
+    // Space expensive commits even under a continuous stream of writes.
+    if(scripts.cooldown){scripts.cooldown--;return 0;}
     if(!scripts.pending)return 0;
+    scripts.cooldown=7;
     unsigned t=cycles(),e=scripts.edits[0];
     for(unsigned k=1;k<scripts.pending;k++){
         scripts.edits[k-1]=scripts.edits[k];
@@ -173,8 +177,11 @@ static void version(const u8 *v) {
     }
 }
 
+const u8 *lensDefaults(void){
+    return mods.lens?mods.lenses[mods.lens-1]+MOD_HEADER+4:NULL;
+}
 static unsigned pages(void){
-    return 1+mods.count+mods.scriptCount+(mods.landCount?mods.landCount+1:0);
+    return 1+mods.count+mods.scriptCount+mods.lensCount+(mods.landCount?mods.landCount+1:0);
 }
 static void selectLand(unsigned n){
     mods.land=meter[57]=n;
@@ -190,11 +197,13 @@ int bindSavedLand(void){
 }
 static void panel(unsigned index, int light,int confirm) {
     static const char *const times[]={"LIVE","SUNSET","NIGHT","DAWN","NOON"};
-    int land=index>mods.count+mods.scriptCount;
-    unsigned map=land && index+1!=pages()?index-mods.count-mods.scriptCount:0;
-    int script=!land && index>mods.count;
+    unsigned lastLand=pages()-1-mods.lensCount;
+    int lens=index>lastLand;
+    int land=!lens && index>mods.count+mods.scriptCount;
+    unsigned map=land && index!=lastLand?index-mods.count-mods.scriptCount:0;
+    int script=!land && !lens && index>mods.count;
     unsigned which=script?index-mods.count-1:0;
-    const u8 *p=land?(map?mods.terrains[map-1]:NULL):script?mods.scripts[which]:(index ? mods.packs[index-1] : NULL);
+    const u8 *p=lens?mods.lenses[index-lastLand-1]:land?(map?mods.terrains[map-1]:NULL):script?mods.scripts[which]:(index ? mods.packs[index-1] : NULL);
     rect(0,0,240,18,1);
     text(8,5,12,"MODS /"); text(51,5,11,times[light]);
     if (mods.rejected) {
@@ -209,6 +218,19 @@ static void panel(unsigned index, int light,int confirm) {
     const u8 samples[]={229,225,221,217,213,208,255,154,83,86,105,34,90,54,198,196};
     for (int i=0; i<16; ++i) rect(i*15,105,15,4,samples[i]);
     rect(0,76,240,29,1);
+    if(lens){
+        unsigned id=index-lastLand;
+        const u8 *q=p+MOD_HEADER+4;
+        text(8,82,12,"LENS PRESET / CAMERA ONLY");
+        number(8,94,10,q[1],0," PX");number(67,94,10,q[2],0," FOCUS");
+        number(137,94,10,q[3],0," IRIS");number(188,94,10,q[5],0," SKY");
+        caption(8,112,11,p+MOD_NAME);
+        text(8,122,7,"BY");caption(26,122,10,p+MOD_AUTHOR);version(p+MOD_VERSION);
+        text(101,132,7,"COMPATIBLE");
+        text(184,132,id==mods.lens?12:9,id==mods.lens?"ON":"OFF");
+        rect(0,142,240,18,2);text(8,147,10,"< > PACK    A TOGGLE    B BACK");
+        return;
+    }
     if(land){
         text(8,82,12,"TERRAIN /");text(76,82,7,p?"OSHM 1":"ENGINE");
         if(p){
@@ -225,7 +247,7 @@ static void panel(unsigned index, int light,int confirm) {
         if(confirm){
             rect(0,76,240,29,2);
             text(8,82,14,"LOSE UNSAVED EDITS / NEW WORLD");
-            text(8,94,10,"OLD SAVE KEPT / THEN DEMO ONLY");
+            text(8,94,10,"EXISTING SAVES STAY PROTECTED");
         }
         rect(0,142,240,18,2);
         text(8,147,10,confirm?"START  NEW WORLD      B  CANCEL":"< > PACK    A NEW WORLD    B BACK");
@@ -237,7 +259,7 @@ static void panel(unsigned index, int light,int confirm) {
         rect(0,89,240,16,1);
         if(code[4]==2){
             caption(8,81,10,code+32);
-            text(8,94,12,(code[26]&2)?"SCRIPT 2 WRITE":(code[26]&1)?"SCRIPT 2 READ":"SCRIPT 2 FX");
+            text(8,94,12,(code[26]==3)?"SCRIPT 2 R+W":(code[26]&2)?"SCRIPT 2 WRITE":(code[26]&1)?"SCRIPT 2 READ":"SCRIPT 2 FX");
         }else text(8,94,12,"SCRIPT / API 1");
         number(110,94,7,code[8]*4,0," B");
         if(code[4]==2)number(158,94,7,code[28],0," WEIGHT");
@@ -245,12 +267,15 @@ static void panel(unsigned index, int light,int confirm) {
         caption(8,112,11,p+MOD_NAME);
         text(8,122,7,"BY"); caption(26,122,10,p+MOD_AUTHOR);
         version(p+MOD_VERSION);
-        text(91,132,7,v->dropped?"QUEUE DROP":"COMPATIBLE");
+        if(v->dropped)number(93,132,14,v->dropped>999?999:v->dropped,0," DROPS");
+        else if(v->header&&(code[26]&2))number(93,132,7,scripts.refused>999?999:scripts.refused,0," DENIED");
+        else text(91,132,7,"COMPATIBLE");
         text(184,132,v->fault?14:v->header?12:9,v->fault?"FAULT":v->header?"ON":"OFF");
         rect(0,142,240,18,2);
         text(8,147,confirm?14:10,confirm?"START ALLOW WORLD EDITS    B CANCEL":"< > PACK  L/R SKY  A TOGGLE  B BACK");
         return;
     }
+    if(mods.landCount)text(8,81,10,"WORLD + OPTICS / SELECT A PACK");
     if (mods.scriptCount) {
         rect(0,89,240,16,1);
         text(8,94,12,p?"PALETTE / API 1":"PALETTE / ENGINE");
@@ -304,8 +329,13 @@ int modMenu(void) {
             k=A;
         }else if (k&(B|START)) return 0;
         if (k&A) {
+            if(index>=total-mods.lensCount){
+                unsigned id=index+1+mods.lensCount-total;
+                mods.lens=meter[68]=mods.lens==id?0:id;
+                fx(SWAP,0);continue;
+            }
             if(index>mods.count+mods.scriptCount){
-                unsigned n=index+1==total?0:index-mods.count-mods.scriptCount;
+                unsigned n=index+1+mods.lensCount==total?0:index-mods.count-mods.scriptCount;
                 if(n==mods.land)continue;
                 if(!confirm){confirm=1;continue;}
                 const u8 *p=n?mods.terrains[n-1]:NULL;

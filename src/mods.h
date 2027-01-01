@@ -12,6 +12,8 @@ typedef struct {
     const uint8_t *packs[MOD_SLOTS];
     const uint8_t *scripts[MOD_SLOTS];
     const uint8_t *terrains[MOD_SLOTS];
+    const uint8_t *lenses[MOD_SLOTS];
+    uint8_t lensCount,lens;
     uint8_t count, rejected, active, scriptCount, landCount, land;
 } ModRegistry;
 

@@ -54,7 +54,7 @@ int change(int x,int y,int z,int m){
        game.y+BODY>y*256&&game.y<(y+1)*256)return 0;
     unsigned key=x|(z<<11)|(y<<22),i=lower(key);
     int found=i<game.count&&(game.edits[i]&KEY)==key;
-    if(!found && worldGet(x,y,z)==m)return 1;
+    if(worldGet(x,y,z)==m)return 1;
     if(found && worldBase(x,y,z)==m){
         if(found){--game.count;for(;i<game.count;i++)game.edits[i]=game.edits[i+1];}
     }else{

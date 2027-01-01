@@ -209,6 +209,12 @@ static int printPlate(void){
 static int clamp(int q,int a,int b){return q<a?a:q>b?b:q;}
 void photography(Camera start){
     o=(Optics){start,144,9,0,0,1,0,0};
+    extern const u8 *lensDefaults(void);
+    const u8 *p=lensDefaults();
+    if(p){
+        o=(Optics){start,p[1],p[2],p[3],p[4]-3,p[0],p[6],p[7]};
+        o.cam.phase=p[5];
+    }
     video();keys();
     int update=1,fine=0;unsigned last=0;
     for(;;){

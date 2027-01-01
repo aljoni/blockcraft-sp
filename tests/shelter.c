@@ -42,6 +42,7 @@ static void fixture(void){
     }
     assert(saveWrite());printf("Synthetic construction fixture contains %u absolute overrides including air.\n",game.count);
 }
+#ifndef EMBED_SUITE
 int main(void){
     fixture();opening();assert(probe(13)==1);
     begin(A);run(0,70);assert(probe(18)==game.count);mark("shelter");
@@ -50,3 +51,5 @@ int main(void){
     printf("Development %.2fs\n",probe(27)/hz);stack();closeCore();
     return 0;
 }
+
+#endif

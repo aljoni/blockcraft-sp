@@ -1,3 +1,4 @@
+// Test-only clock and screenshot access, with optional button recording for cold replay.
 // Headless integration audit. Buttons only, no RAM edits, savestates or BIOS image.
 #include <mgba/core/core.h>
 #include <mgba/core/log.h>

@@ -32,7 +32,13 @@ int vmValid(const uint8_t *p,size_t length) {
     unsigned maximum=0;
     if (modern) {
         if (p[26]>3 || p[27] || u16(p+30) || !p[32] || p[63]) return 0;
-        for (int i=32;i<63;i++) if (p[i] && (p[i]<32 || p[i]>126 || (!p[i-1] && i!=32))) return 0;
+        for (int i=32;i<63;i++) {
+            unsigned c=p[i];
+            if(!c)continue;
+            if ((i>32 && !p[i-1]) || (c==' ' && (i==32 || !p[i+1])))return 0;
+            if (!((c>='a' && c<='z') || (c>='A' && c<='Z') || (c>='0' && c<='9') ||
+                   c==' ' || c=='+' || c=='-' || c=='.' || c=='/' || c==39 || c=='!' || c=='#'))return 0;
+        }
     } else for (int j=20;j<32;j++) if (p[j]) return 0;
     unsigned any=0, first=0, high=0, longest=0;
     for (int j=16;j<(modern?26:20);j++) if (p[j]!=255) {
@@ -192,7 +198,7 @@ static int execute(Scripts *s,VM *v,const Inputs *in,const uint8_t *entry,unsign
             // At most two outstanding writes per owner. Commit after dispatch.
             unsigned mine=0;
             for(unsigned k=0;k<s->pending;k++) mine+=s->owner[k]==(unsigned)(v-s->vm);
-            if (m<16 && nearby(in,x,z) && y>0 && y<24 && mine<2 && s->pending<8) {
+            if (m<16 && nearby(in,x,z) && y>0 && y<24 && mine<2 && s->pending<2*VM_COUNT) {
                 s->edits[s->pending]=x|(z<<11)|(y<<22)|(m<<27);
                 s->owner[s->pending++]=v-s->vm;
             } else s->refused++;
@@ -253,7 +259,6 @@ unsigned vmTick(Scripts *s,const Inputs *in) {
         VM *v=&s->vm[i];
         v->ticks++;
         if (v->header[4]==2) {
-            enqueue(v,v->header[16+VM_TICK],0,0);
             if (!(v->ticks%60)) enqueue(v,v->header[16+VM_SECOND],0,0);
             if (v->dropped>=512) {
                 vmSet(s,i,NULL); v->fault=2; v->dropped=512; continue;
@@ -263,6 +268,8 @@ unsigned vmTick(Scripts *s,const Inputs *in) {
             enqueue(v,f,0,0);
             v->due[f]=v->period[f];
         }
+        // A tick is a best-effort update, never let it displace edits or timers.
+        if (!v->pending && v->header[4]==2) enqueue(v,v->header[16+VM_TICK],0,0);
         if (!v->pending) continue;
         unsigned head=v->head;
         const uint8_t *entry=v->entries+4*v->queue[head].function;

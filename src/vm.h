@@ -19,8 +19,8 @@ typedef struct {
     VM vm[VM_COUNT];
     unsigned active, cursor, seed, wet, weight, refused;
     int (*query)(unsigned op, int x, int y, int z);
-    uint32_t edits[8];
-    uint8_t owner[8], pending;
+    uint32_t edits[2*VM_COUNT];
+    uint8_t owner[2*VM_COUNT], pending, cooldown;
 } Scripts;
 typedef struct { uint32_t day, player[4]; } Inputs;
 

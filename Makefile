@@ -35,7 +35,9 @@ build/Pulse.ospk: mods/pulse/init.lua mods/pulse/manifest.json $(SCRIPT_TOOLS) |
 build/Signal.ospk: mods/signal/init.lua mods/signal/manifest.json $(SCRIPT_TOOLS) | build
 	python3 -IB tools/ospc.py compile mods/signal -o $@ --force
 OLD_PACKS = build/Miami-Nights.ospk build/Pulse.ospk build/Signal.ospk
-PACKS = $(OLD_PACKS) build/Living-Lights.ospk build/Architect.ospk build/Terraform.ospk build/Tides.ospk build/Alpine.ospk build/Archipelago.ospk
+PACKS = $(OLD_PACKS) build/Living-Lights.ospk build/Architect.ospk build/Terraform.ospk build/Tides.ospk build/Alpine.ospk build/Archipelago.ospk build/Afterglow.ospk
+build/Afterglow.ospk: $(wildcard mods/afterglow/*) tools/modpack.py | build
+	python3 -IB tools/modpack.py compile mods/afterglow -o $@ --force
 build/compat.gba: build/empty.gba $(OLD_PACKS) tools/modpack.py
 	python3 -IB tools/modpack.py repack $< $(OLD_PACKS) -o $@ --force
 build/Alpine.ospk: $(wildcard mods/alpine/*) tools/terrain.py | build
@@ -141,6 +143,25 @@ build/world-play: tests/world_play.c tests/core.h tests/suite.c .local/libmgba.a
 world-play: all build/world-play build/compat.gba
 	mkdir -p gallery/world build/world
 	build/world-play > reports/World.txt
-	python3 -IB tools/png.py $(addprefix world/,estuary alpine ridge archipelago reef rack aim base posts lintel arch dusk night missing ebb flood)
+	python3 -IB tools/png.py $(addprefix world/,estuary alpine ridge archipelago reef rack aim base posts lintel arch dusk night missing ebb flood lens afterglow)
 	sh tools/world-film.sh >reports/WorldFilm.txt
 .PHONY: world-play
+
+build/weights: tests/weights.c tests/shelter.c tests/suite.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+build/views: tests/views.c tests/world_play.c tests/suite.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+weight-check: all build/weights
+	python3 -IB tests/weights.py >reports/Weights.txt
+	build/weights >>reports/Weights.txt
+world-photos: all build/views
+	mkdir -p gallery/world build/world
+	build/views > reports/Tripods.txt
+	python3 -IB tools/png.py $(addprefix world/,summit summit-range atoll atoll-range portico portico-range)
+world-test: all
+	mkdir -p build/landlab
+	python3 -IB tests/world_vm.py
+	$(CC) $(SAN) -fsanitize=address tests/terrain_save.c -o build/terrain-save
+	build/terrain-save
+	python3 -IB tests/terrain/verify.py
+.PHONY: world-test world-photos weight-check

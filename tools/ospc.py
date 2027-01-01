@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenSP Compiler 0.2.0. Translate a small Lua dialect to verified OSPK scripts."""
+"""OpenSP Compiler 0.3.0. Translate a small Lua dialect to verified OSPK scripts."""
 import argparse
 from dataclasses import dataclass
 from pathlib import Path

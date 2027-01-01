@@ -41,6 +41,17 @@ class ModTools(unittest.TestCase):
         cls.empty = Path("build/empty.gba").read_bytes()
         cls.demo = Path("build/palette.gba").read_bytes()
 
+    def test_lens(self):
+        p = tool.compile_pack("mods/afterglow")
+        self.assertEqual(len(p),140)
+        self.assertEqual(tool.decode(p)["type"],"lens")
+        for i in range(128,140):
+            with self.assertRaises(ValueError):
+                tool.decode(seal(p[:i]+bytes([255])+p[i+1:]))
+        for i in range(len(p)):
+            with self.assertRaises(ValueError):
+                tool.decode(p[:i])
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(dir="build")
         self.addCleanup(tmp.cleanup)

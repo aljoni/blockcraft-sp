@@ -4,7 +4,7 @@
 #undef main
 
 int main(int argc,char **argv) {
-    assert(argc==6);memset(ram,255,sizeof ram);
+    assert(argc==2);memset(ram,255,sizeof ram);
     rom=argv[1]; opening();begin(A);
     run(R|DOWN,45);run(0,84);tap(A);run(0,92);assert(probe(18)==1);
     saveGame();closeCore();

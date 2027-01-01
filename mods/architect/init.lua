@@ -3,7 +3,9 @@ local x = 0
 local y = 0
 local z = 0
 local n = 0
+local busy = false
 function lamp()
+    busy = false
     if game.world.getBlock(x+2,y+3,z) == 0 then
         game.world.setBlock(x+2,y+3,z,game.blocks.lantern)
     end
@@ -34,7 +36,8 @@ function posts()
     end
 end
 game.on("block_placed",function(e)
-    if e.block == game.blocks.planks then
+    if e.block == game.blocks.planks and not busy then
+        busy = true
         x = e.x
         y = e.y
         z = e.z
