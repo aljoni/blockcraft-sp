@@ -15,7 +15,8 @@ static struct {
     V eye,sun,haze,blue,light,ambient,cloud;
     int cx,cz,sn,cs,noon,night,apGain,gain;
     V lamps[24];
-    int n;
+    int n,medium;
+    V right,up;
 } lens;
 static inline int ab(int a){return a<0?-a:a;}
 static inline int low(int a,int b){return a<b?a:b;}
@@ -76,8 +77,13 @@ static FAST int march(V p,V d,int limit,int clearWater,Surface *h){
         else if(tx<=tz){t=tx;tx+=dx;x+=sx;face=1;}
         else{t=tz;tz+=dz;z+=sz;face=3;}
         if(t>limit||!inside(x,z)||y<0)return 0;
-        if(y>=24){if(sy>0)return 0;continue;}
-        m=block(column(x,z),y);
+        if(y>=24 && clearWater!=2){if(sy>0)return 0;continue;}
+        m=y>=24?AIR:block(column(x,z),y);
+        if(clearWater==2){
+            if(m==WATER)continue;
+            if(!m)m=WATER;
+            break;
+        }
         if(m&&(!clearWater||m!=WATER))break;
     }
     if(h){
@@ -101,6 +107,7 @@ void lensSetup(Optics o){
     Camera c=o.cam;
     lens.o=o;
     lens.eye=(V){c.x,c.eye,c.z};lens.cx=c.x>>8;lens.cz=c.z>>8;
+    lens.medium=sampleAt(lens.eye)==WATER?2:0;
     lens.sn=SIN(c.yaw);lens.cs=COS(c.yaw);
     lens.apGain=(4096/o.focus);
     static const int gain[]={128,161,203,256,323,406,512};
@@ -109,6 +116,11 @@ void lensSetup(Optics o){
     lens.noon=clip(128+(s*460>>12),0,256);
     lens.night=c.phase>67&&c.phase<125;
     lens.sun=unit((V){SIN(a),high(340,ab(s)*5/12),COS(a)});
+    if(o.quality==5){
+        lens.right=(V){COS(a),0,-SIN(a)};
+        lens.up=(V){-((SIN(a)*lens.sun.y)>>12),(SIN(a)*lens.sun.x+COS(a)*lens.sun.z)>>12,
+                     -((COS(a)*lens.sun.y)>>12)};
+    }
     int w=high(0,256-(ab(s)*419>>12));
     lens.haze=timeMix((V){68,91,146},(V){255,240,205},(V){255,155,104},w);
     lens.blue=timeMix((V){6,13,42},(V){43,125,198},(V){78,81,151},w);
@@ -116,7 +128,7 @@ void lensSetup(Optics o){
     lens.light=timeMix((V){59,72,115},(V){204,185,138},(V){249,121,48},w);
     lens.ambient=timeMix((V){42,53,89},(V){144,162,192},(V){129,93,126},w);
     lens.n=0;
-    if(o.quality){
+    if(o.output==PLATE_LIGHT||(o.quality&&o.output<=PLATE_GREY)){
         for(int z=lens.cz-40;z<=lens.cz+40&&lens.n<24;z++){
 #ifdef __arm__
             if(keyLatch&(B<<16))return;
@@ -276,7 +288,7 @@ static FAST V shade(Surface h,V dir,u32 seed,int q){
     if(lens.n)lights=add(lights,lamplight(lift(h),h.n));
     return product(base,lights);
 }
-static FAST V water(Surface h,V d,V sun,u32 seed){
+static __attribute__((noinline)) V water(Surface h,V d,V sun,u32 seed){
     V blue=product((V){35,149,165},solar(h,sun,1));
     if(!lens.o.quality)return blue;
     int vx=dot(d,h.n);
@@ -311,8 +323,138 @@ static inline int develop(int v,int grainOffset){
     if(v>220)v=220+((v-220)*35)/(v-185);
     return clip(v+grainOffset,0,255)>>3;
 }
+/* Exact primary traversal, fixed aperture, one pixel centre. Forward depth
+   differs from range near the edges because the camera shifts its horizon. */
+static int primary(int x,int y,Surface *h,V *ray){
+    int xx=x*16-1912,yy=(80+lens.o.cam.pitch-y)*16-8;
+    int f=lens.o.fov*16;
+    *ray=unit((V){(f*lens.sn+xx*lens.cs)>>12,yy,(f*lens.cs-xx*lens.sn)>>12});
+    return march(lens.eye,*ray,56*4096,lens.medium,h);
+}
+unsigned lensDepth(int x,int y){
+    V d;
+    Surface h;
+    return primary(x,y,&h,&d)?high(1,h.t):0;
+}
+static inline u16 pack(V v){
+    return (clip(v.x,0,255)>>3)|((clip(v.y,0,255)>>3)<<5)|((clip(v.z,0,255)>>3)<<10);
+}
+static __attribute__((noinline)) u16 plate(int x,int y){
+    static const uint8_t ramp[][3]={
+        {255,247,172},{255,153,71},{219,57,90},{123,43,140},
+        {64,73,183},{48,151,192},{38,202,192},{160,232,198},{241,251,222}
+    };
+    static const uint8_t ids[16][3]={
+        {0,0,0},{119,210,82},{157,77,59},{154,162,187},
+        {246,206,133},{25,127,234},{164,96,40},{43,141,59},
+        {216,144,81},{220,63,56},{239,250,255},{255,230,38},
+        {235,56,140},{202,103,114},{35,111,105},{87,69,126}
+    };
+    Surface h;V d;
+    if(!primary(x,y,&h,&d))return 0;
+    int a,mode=lens.o.output,t=h.t;
+    switch(mode){
+    case PLATE_NORMAL:
+        return pack(add(mul(h.n,127),(V){128,128,128}));
+    case PLATE_ID:
+        return pack((V){ids[h.m][0],ids[h.m][1],ids[h.m][2]});
+    case PLATE_FALSE:{
+        /* Transfer stops every seven blocks. Sky is black in all survey plates. */
+        int k=low(2047,t/112);
+        const uint8_t *stop=ramp[k>>8];
+        return pack(mix((V){stop[0],stop[1],stop[2]},
+                        (V){ramp[(k>>8)+1][0],ramp[(k>>8)+1][1],ramp[(k>>8)+1][2]},k&255));
+    }
+    case PLATE_AO:{
+        int visibility=0;
+        /* Cosine-weighted quadrature. Occluders past four blocks have no
+           influence. Reuse the local contact test from photographic shading. */
+        for(unsigned i=0;i<8;i++){
+            Surface b;
+            V r=oriented(h.n,disk((i*391u<<16)+(i*8192u+4096u)));
+            visibility+=march(lift(h),r,16384,1,&b)?b.t>>6:256;
+        }
+        a=(visibility*contact(h)*31+262144)>>19;
+        break;
+    }
+    case PLATE_LIGHT:{
+        V l=times(solar(h,lens.sun,1),contact(h));
+        if(lens.n)l=add(l,lamplight(lift(h),h.n));
+        return pack(shift(l,1));
+    }
+    case PLATE_INVERSE:
+        a=1+30*4*4096/(4*4096+t);
+        break;
+    case PLATE_Z:{
+        int c=(d.x*lens.sn+d.z*lens.cs)>>12;
+        t=t*c>>12;
+        /* fall through */
+    }
+    default:
+        a=31-low(30,(30*t+28*4096)/(56*4096));
+    }
+    return a*1057;
+}
+
+/* A second diffuse reflection has no dependency on a stored image. Limit
+   branching to one secondary path, with a second independent estimate for
+   high-contact corners. The total bounce count never exceeds two per path. */
+static __attribute__((noinline)) V extended(Surface h,V sun,u32 seed){
+    V base=pigment(h);
+    if(h.m==LAMP)return base;
+    int c=contact(h);
+    V direct=times(solar(h,sun,1),c);
+    V l={0,0,0};
+    int count=c<238?2:1;
+    for(int k=0;k<count;k++){
+        Surface b;
+        V d=oriented(h.n,disk(seed));
+        if(march(lift(h),d,9*4096,0,&b)){
+            int strength=high(0,86-(b.t>>9));
+            V incident=shade(b,sun,hash(seed+231),4);
+            l=add(l,mix(direct,incident,strength));
+        }else l=add(l,direct);
+        seed=hash(seed+419);
+    }
+    if(count==2)l=shift(l,1);
+    if(lens.n)l=add(l,lamplight(lift(h),h.n));
+    return product(l,base);
+}
+static __attribute__((noinline)) V softSun(u32 seed){
+    V v=disk(seed);
+    V dx=mul(lens.right,v.x),dy=mul(lens.up,v.z);
+    return unit(add(lens.sun,shift(add(dx,dy),18)));
+}
+
+/* Longer underwater paths lose red sooner. The asymptote uses the selected
+   phase's indirect illumination. RGB is still in display code units. */
+static V immerse(V colour,int t){
+    int k=high(0,t>>8);
+    V fog=product((V){24,143,177},lens.ambient);
+    V transmission={256*36/(36+k),256*104/(104+k),256*157/(157+k)};
+    return add(fog,product(sub(colour,fog),transmission));
+}
+static __attribute__((noinline)) V wetExit(Surface h,V d,V sun,u32 seed){
+    /* From inside water the normal points into water. Test the reflected
+       bottom ray before applying Snell's law or total internal reflection. */
+    Surface b;
+    int vn=dot(d,h.n);
+    V mirror=sub(d,mul(h.n,2*vn));
+    V reflected=march(lift(h),mirror,12*4096,1,&b)?
+        immerse(shade(b,sun,seed,1),b.t):immerse((V){0,0,0},30*4096);
+    V tangent=times(sub(d,mul(h.n,vn)),341);
+    int sq=(1<<24)-dot(tangent,tangent);
+    if(sq<=0)return reflected;
+    V out=sub(tangent,mul(h.n,root(sq)));
+    V through=march(sub(h.p,h.n),out,30*4096,0,&b)?
+        mist(shade(b,sun,seed,1),b.t):skyLight(out);
+    int glancing=clip(256+(vn>>4),0,256);
+    return mix(through,reflected,12+(glancing*glancing*glancing>>16));
+}
+
 FAST u16 tracePixel(int x,int y,int sample){
     Optics *o=&lens.o;
+    if(o->output>=PLATE_RANGE)return plate(x,y);
     int q=o->quality;
     u32 seed=hash((u32)y*240u+x+sample*103823u);
     /* Four interleaved strata, with finer subdivisions after each full set. */
@@ -324,13 +466,22 @@ FAST u16 tracePixel(int x,int y,int sample){
         int s=sample&63;
         jx=(s&1)*8+(s&4)-6;
         jy=(s&2)*4+((s&8)>>1)-6;
-        if(q==4){jx+=((s>>3)&2)-1;jy+=((s>>4)&2)-1;}
+        if(q>=4){jx+=((s>>3)&2)-1;jy+=((s>>4)&2)-1;}
+        if(q==5){
+            /* Two complementary 8x8 interleaves. Alternate diagonal per
+               pixel and mirror alternate sensor points to avoid a DC shift. */
+            int half=(sample>>6)&1;
+            jx-=half;
+            jy-=half^((x+y)&1);
+            if(x&1)jx=-jx;
+            if(y&1)jy=-jy;
+        }
     }
     int xx=x*16-1912+jx,yy=(80+o->cam.pitch-y)*16-8+jy;
     V p=lens.eye;
     if(q>=2&&o->aperture){
         /* Golden-angle pupil, stratified area and per-pixel rotation. */
-        int bits=q==2?2:q==3?4:6;
+        int bits=q==2?2:q==3?4:q==4?6:7;
         u32 phase=hash((u32)y*240u+x+8u)+(u32)sample*(391u<<16);
         u32 area=(seed&65535u)>>bits;
         for(int i=0;i<bits;i++)area|=((sample>>i)&1u)<<(15-i);
@@ -343,15 +494,24 @@ FAST u16 tracePixel(int x,int y,int sample){
     V d=unit((V){(forward*lens.sn+xx*lens.cs)>>12,yy,(forward*lens.cs-xx*lens.sn)>>12});
     Surface h;
     V light=lens.sun;
-    if(q>=2){
+    if(q==5)light=softSun(hash(seed+2));
+    else if(q>=2){
         u32 a=hash(seed+2);
         light=add(light,(V){(int)(a&127)-64,(int)((a>>7)&127)-64,(int)((a>>14)&127)-64});
     }
     V rgb;
-    if(!march(p,d,56*4096,0,&h))rgb=skyLight(d);
+    int wet=lens.medium;
+    if(q>=2&&o->aperture)wet=sampleAt(p)==WATER?2:0;
+    if(!march(p,d,56*4096,wet,&h))
+        rgb=wet?immerse((V){0,0,0},56*4096):skyLight(d);
     else{
-        rgb=h.m==WATER?water(h,d,light,seed):shade(h,light,seed,q);
-        rgb=mist(rgb,h.t);
+        if(h.m==WATER)rgb=wet?wetExit(h,d,light,seed):water(h,d,light,seed);
+        else rgb=q==5?extended(h,light,seed):shade(h,light,seed,q);
+        rgb=wet?immerse(rgb,h.t):mist(rgb,h.t);
+    }
+    if(o->output==PLATE_GREY){
+        int v=(54*rgb.x+183*rgb.y+19*rgb.z+128)>>8;
+        rgb=(V){v,v,v};
     }
     int bias=(seed>>29);
     int r=develop(rgb.x,bias),g=develop(rgb.y,bias),b=develop(rgb.z,bias);

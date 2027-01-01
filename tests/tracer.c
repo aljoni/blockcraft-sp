@@ -79,9 +79,10 @@ static void fixtures(void){
         if(abs(x-1024)>40||abs(z-1024)>40)for(int y=1;y<24;y++)worldPut(x,y,z,LAMP);
     assert(before==sweep(o,27));
 }
+#include "depth.h"
 static void validate(void){
     unsigned first=sweep(base,0);
-    for(int q=0;q<5;q++){
+    for(int q=0;q<6;q++){
         for(int t=0;t<8;t++){
             Optics o=base;
             o.cam.phase=t*16;o.cam.clock=t*2048;
@@ -103,7 +104,7 @@ static void validate(void){
     assert(first!=sweep(base,0));
     worldPut(1025,13,1027,old);
     assert(first==sweep(base,0));
-    fixtures();
+    fixtures();depthFixtures();
     printf("Optics %u pixel calls, deterministic, mutable lamp, pitch and parameter boundaries pass. Spawn %08x\n",draws,first);
 }
 int main(int argc,char **argv){
@@ -116,7 +117,7 @@ int main(int argc,char **argv){
     if(argc<4)return 1;
     Optics o=base;
     o.cam.phase=atoi(argv[1])&127;o.cam.clock=o.cam.phase*128;
-    o.quality=atoi(argv[2]);int n=atoi(argv[3]);if(n<1||n>64)return 1;
+    o.quality=atoi(argv[2]);int n=atoi(argv[3]);if(n<1||n>128||o.quality<0||o.quality>5)return 1;
     if(argc>4)o.cam.yaw=atoi(argv[4])&1023;
     if(argc>5){o.cam.pitch=atoi(argv[5]);if(o.cam.pitch< -128||o.cam.pitch>128)return 1;}
     if(argc>6)o.fov=atoi(argv[6]);
