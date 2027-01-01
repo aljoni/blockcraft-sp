@@ -1,35 +1,37 @@
-# BlockCraft SP · OpenSP Mod Loader 0.1.0
+# BlockCraft SP · OpenSP Scripting 0.2.0
 
-**Miami Nights** turns the bridge lights cyan and the evening sky magenta. The valley still has the same seed, blocks, shadows and collision. This private experimental build loads up to four data packs from the game cartridge. It starts with the original colours and remembers your selection until power-off.
+**Two tiny Lua programs light the bridge.** Pulse changes the lanterns every 120 simulation ticks. Signal responds when you place one, briefly covering the pulse with a warm flash. Both run on a bounded VM inside the game. Miami Nights is the original, unmodified 0.1.0 palette pack.
 
-![Original dusk](gallery/original-dusk.png) ![Miami Nights dusk](gallery/miami-dusk.png)
+![Bridge under Miami Nights](gallery/script/bridge.png) ![Pulse on](gallery/script/pink.png)
 
-[Compare seven captures](gallery/index.html) · [Make a mod](docs/Modding.md) · [Binary format](docs/PackFormat.md) · [Results](reports/Results.md) · [SP checklist](docs/Hardware.md)
+[Write a script](docs/Lua.md) · [Create a palette](docs/Modding.md) · [Native captures](gallery/scripts.html) · [Engineering results](reports/Results.md) · [Hardware checklist](docs/Hardware.md)
 
-## Play
+Private experimental cartridge. Tested in mGBA 0.10.5 and on the desktop. Physical testing on Alex's SP and EverDrive remains pending. The full package includes the playable **OpenSP.gba**, three individually reusable packs in **build/**, the empty scripting engine, source and **media/OpenSP-Scripting.mp4**. The separate OpenSP-Scripting-0.2.0.gba is the same game. The source-only export requires a build.
 
-Use **OpenSP.gba** from the full package or build the source first. The separately named OpenSP-ModLoader-0.1.0.gba is the same image. Preserve the original alpha and saves. Check the [hardware notes](docs/Hardware.md) before using a flash cartridge. This loader has been tested on the host and in mGBA. Physical qualification is pending.
+## First light in a minute
 
-1. Press **Start** on the title to play without saving. At the lookout press **Start → Up → A** to open Mods.
-2. Press **Right** to preview Miami Nights. **R** shows sunset. Try alternating Left and Right. **A** applies the selection. **B** resumes play from camp. In Mods, B discards the preview.
-3. To actually change the hour, use **Time** in camp. To restore normal colours, choose Original in Mods. The photographic camera always uses its own lighting.
-4. Move with the D-pad. Use R + Up/Down to aim, L to jump, A to place, B to dig and Select to change material. Read the [field guide](docs/FieldGuide.md) for the camera, swimming and construction.
+1. Choose **Start** at the title for volatile play. Use the default seed 4217. Face the bridge.
+2. **Start → Up → A** opens Mods. Press **Right → A** to apply Miami Nights. This returns to camp with Mods selected.
+3. Press **A** to reopen, **Right → A** to enable Pulse, then **Right → A** to enable Signal. Both should read ON. **B twice** returns to the world. Look for pink and cyan lights.
+4. Press **Select → Right → Right → A** to equip a lantern from the starting inventory. Aim at nearby ground with **R + Down**. Press **A** to place. Watch every lamp flash yellow, then return to Pulse.
+5. Browse to either script and press **A** again to switch it off. Original restores the stock palette. Each script has its own switch. Camera, inventory and camp suspend the scheduler. To Lookout restarts enabled scripts. Power cycling clears all mod choices.
 
-The same manual save format and two-slot recovery apply. Start at the title chooses volatile mode. A enters or continues a persistent world when the media check permits. Only Save World writes a world. The loader never saves a preference, executes mod code or accesses the SD card. [Storage details](docs/Saves.md)
+![The script page](gallery/script/pulse-on.png) ![Signal at placement](gallery/script/flare.png)
 
-## Compile and replace a pack
+The D-pad moves and turns. L jumps, A places and B digs. [Field guide](docs/FieldGuide.md) covers swimming, building and photography. The saved game layout is unchanged. Only Save World writes SRAM. Keep the experimental game and existing worlds separate. [Storage and backups](docs/Saves.md)
 
-From the project root with Python 3.9+ and a trusted Mod Loader ROM, run
+## Repack without rebuilding the engine
 
-```sh
-python3 -IB tools/modpack.py compile mods/miami-nights -o Night.ospk
-python3 -IB tools/modpack.py compile mods/starter -o Noon.ospk
-python3 -IB tools/modpack.py repack OpenSP.gba Night.ospk Noon.ospk -o Two.gba
-python3 -IB tools/modpack.py inspect Two.gba
-python3 -IB tools/modpack.py repack Two.gba -o Empty.gba
-```
+In a fresh full package run the following commands from the project root. The supplied compiler reads manifest.json and init.lua as data. The second command lets you see the instructions before packaging.
 
-This replaces the complete pack list without a compiler or linker for the engine. No mod-specific C is needed. A build from source compiles Miami Nights through the very same path. The [beginner walkthrough](docs/Modding.md) includes a small colour experiment.
+~~~sh
+python3 -IB tools/ospc.py compile mods/pulse -o MyPulse.ospk
+python3 -IB tools/ospc.py disasm MyPulse.ospk
+python3 -IB tools/modpack.py repack OpenSP.gba build/Miami-Nights.ospk MyPulse.ospk build/Signal.ospk -o Custom.gba
+python3 -IB tools/modpack.py inspect Custom.gba
+~~~
+
+Repacking replaces the entire list of up to four packs. Omit a pack to remove it. Supply a trusted ABI 2 ROM. Earlier palette files work unchanged. Earlier engines lack the VM. The [language card and examples](docs/Lua.md) describe the deliberately restricted Lua dialect and its differences from Lua 5.4.
 
 ## Rebuild from the source archive
 
@@ -41,10 +43,10 @@ make -j1
 python3 -IB tools/rom.py OpenSP.gba
 python3 -IB tools/modpack.py inspect OpenSP.gba
 shasum -a 256 -c SHA256SUMS
-make -j1 test optics mod-test
+make -j1 test optics mod-test script-test
 ```
 
-The engine is freestanding ARM7TDMI code. No proprietary SDK, external assets or dumped BIOS are required. The Makefile builds an empty loader in build/empty.gba, creates build/Miami-Nights.ospk from the two JSON files and writes OpenSP.gba. The [design generator](mods/miami-nights/design.py) is optional. To avoid stale object files, use a new extraction after changing compilers or compiler flags.
+The engine is freestanding ARM7TDMI code. No proprietary SDK, external assets or dumped BIOS are required. The Makefile builds an empty loader in build/empty.gba, compiles Miami Nights, Pulse and Signal into separate packs and writes OpenSP.gba. The [design generator](mods/miami-nights/design.py) is optional. To avoid stale object files, use a new extraction after changing compilers or compiler flags.
 
 For optional macOS headless tests, the first line below downloads and builds a pinned local mGBA 0.10.5 core if you need it. The remaining commands run offline, with button sequences and synthetic memory-only save images. Run them on a working copy as they regenerate reports and captures.
 
@@ -54,19 +56,22 @@ make -j1 check
 make -j1 example
 sh tools/test-lens.sh 0 2
 make -j1 mod-check
+make -j1 script-check
 ```
 
 To test both directions against the licensed alpha, set `ALPHA_ROM` to the absolute path of a **local copy of the alpha ROM** for the mod-check invocation. Its digest must match reports/alpha/Release.sha256. Without an alpha copy the cross-build test uses the empty loader and labels the result accordingly. Check also runs the historical comparisons when the separate milestone binaries are present. The source-only export excludes ROMs. Headless runs use utility priority on macOS, periodic sleeps and serial compilation.
+
+The script integration test also uses FFmpeg with libx264, AAC and ffprobe to record the demonstration. For the direct previous-loader save round trip, use make legacy-check with LOADER_ROM set to the verified 0.1.0 ROM path. The test hashes the ROM first and creates synthetic SRAM in memory. For the instruction layout experiment run sh tests/dispatch/run.sh. [Dependencies and licences](docs/Dependencies.md)
 
 ## Engineering notes
 
 - [Renderer and menu](docs/Architecture.md), [world generation](docs/Terrain.md), [optics](docs/Optics.md) and [soundtrack](docs/Audio.md)
 - [Measured costs and regression evidence](reports/Results.md), [original alpha report](reports/alpha/Results.md) and [engine gallery](gallery/estuary.html)
 - [Bounded C parser](src/mods.c), [palette preview](src/modmenu.c), [video uploads](src/hw.c), [desktop tool](tools/modpack.py)
-- [Wire format and future directions](docs/PackFormat.md). Version 1 accepts palette data only. No script execution, custom blocks, direct storage backend or API for native plug-ins.
+- [Scripting architecture and next steps](docs/Scripting.md), [palette format](docs/PackFormat.md), [behaviour format](docs/Bytecode.md) and [dispatch experiments](reports/Dispatch.md).
 
 The private release exporter `python3 -IB tools/build-release.py` requires the local Git checkout, a clean tree, an existing build with its test evidence and a local ARM linker. It verifies a fresh source rebuild and writes only to project-local build and release directories.
 
 ## Licence
 
-Copyright 2026 Alex Nicholson. Original project code, the extension, examples and documentation are licensed under the [Apache License, Version 2.0](LICENSE). [NOTICE](NOTICE) records provenance. The earlier trailer and its music master are outside this experiment. Nothing is published by the build or packaging tools.
+Copyright 2026–2027 Alex Nicholson. Original project code, the extension, examples and documentation are licensed under the [Apache License, Version 2.0](LICENSE). [NOTICE](NOTICE) records provenance. The earlier trailer and its music master are outside this experiment. Nothing is published by the build or packaging tools.

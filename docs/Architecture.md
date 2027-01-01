@@ -30,6 +30,8 @@ The [content registry](../src/mods.c) scans a read-only 256 KiB bank once at boo
 
 The Mods menu uses an independent copy of the selected index. It renders the paused camera into the hidden page, nudging the horizon up four pixels where pitch permits. The native 240 × 87 strip under the header is copied once to the other video page. Browsing then reuses the indexed strip on both pages and redraws only the controls and swatches. A sky change recalculates the lit view in a local camera with a different phase and the same world clock. Render work is synchronous during that change. Applying a palette commits just its registry index. Exit forces the normal redraw. [Wire format and future interfaces](PackFormat.md) describe the storage boundary.
 
+When scripts are registered, the bottom 16 rows of the preview carry pack type and resource text on both types of page. Script choices commit immediately. Gameplay and the materials tray can overlay one or more material rows at palette upload. An effect change on a stationary view restores the displayed palette and reapplies active effects during a blank interval. See [the script scheduler](Scripting.md).
+
 ## Time and simulation
 
 The interrupt entry records held keys and latched presses each VBlank. A 256-entry circular input history drives fixed-refresh movement, collision and gravity even when a render spans several scans. A one-tick speed is 17/256 of a block on land. The player has a square horizontal collision footprint, a separate eye level and a body of 450/256 blocks. Axis-separated sweeps permit sliding and a one-block auto-step. L gives a vertical impulse. In water it provides a swim impulse. Velocity is bounded so one tick cannot cross a whole voxel.

@@ -1,15 +1,18 @@
-# Physical checklist • OpenSP Mod Loader 0.1.0
+# Physical checklist • OpenSP Scripting 0.2.0
 
 ## Alex's first run
 
-The older alpha and this experiment share a header and save identity. Only the new loader ROM can use packs. Run the private experiment under a new filename such as **OpenSP-ModLoader-0.1.0.gba** after backing up your existing files. Do not assume filename separation alone isolates saves. Start in volatile mode.
+The alpha, Mod Loader 0.1.0 and this experiment share a header and save identity. The first loader handles palette packs only. Run the private experiment under a new filename such as **OpenSP-Scripting-0.2.0.gba** after backing up your existing files. Do not assume filename separation alone isolates saves. Start in volatile mode.
 
 - [ ] Check the ROM SHA-256 on the desktop against the supplied manifest. Transfer just the completed .gba by your normal process. No content folder, .ospk file, plugins or firmware changes are needed.
 - [ ] On the AGS-001, check SRAM 32 KiB if indicated. On the title press **Start**. Confirm DEMO ONLY in the world. The starting palette should look familiar.
-- [ ] **Start → Up → A** opens Mods. Expect Original and Miami Nights. Check name, author, version and sky swatches. Press Right, then R for sunset. Compare Left/Right. Check readability, stable edges and sound. Press B twice to verify no change.
+- [ ] **Start → Up → A** opens Mods. Expect Original, Miami Nights, Pulse and Signal. Check name, author, version and sky swatches. Press Right, then R for sunset. Compare Left/Right. Check readability, stable edges and sound. Press B twice to verify no change.
 - [ ] Enter again. Right, A, B applies Miami and resumes. Check the cyan lamps, ground shadows, reflections and visibility at noon and night. Walk, dig, place and remove a block, open the material tray and try swimming.
+- [ ] Open Mods again. With Miami active press Right. Check Pulse, GlitchR, v0.1.0, 4 B, 11 OPS MAX, OFF. A enables it. B twice returns to play. At seed 4217 watch the bridge cycle cyan to pink and back approximately every two seconds. Verify input and audio while turning and walking.
+- [ ] Enable Signal on the next page. Check 0 B and 9 OPS MAX. Select → Right twice → A from a fresh world equips a lantern. Look down using R + Down. Place one with A. Check the roughly ¾-second warm flash, then restore. Planks and failed placements must cause no flash. Remove, place, repeat. Both scripts affect every lantern.
+- [ ] Pause during a pink interval and wait ten seconds. Resume and verify the remaining interval. Toggle each script independently. Disable Pulse during pink and check the base colour on return. To Lookout should restart any enabled scripts while retaining terrain. Confirm no QUEUE DROP, FAULT or unexpected SKIPPED warning with the standard three packs.
 - [ ] Try Camera and cancel a shot. A completed Preview should use the normal photographic colours. Confirm the chosen palette returns to play. Apply Original and compare. Repeat several switches.
-- [ ] Power cycle after a volatile test following normal cartridge instructions. The initial palette must be Original. Record console and OS revision, ROM hash, observed colours and any delay, missed input or sound issue.
+- [ ] Power cycle after a volatile test following normal cartridge instructions. The initial palette must be Original and both scripts must be OFF, even after reloading a save. Record console and OS revision, ROM hash, observed colours and any delay, missed input or sound issue.
 - [ ] Optional, only with an isolated disposable save and verified backups, repeat the save checks below. Never use an important alpha world as a test fixture.
 
 ## Cartridge background

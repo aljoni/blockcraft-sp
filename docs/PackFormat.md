@@ -1,6 +1,6 @@
 # OpenSP content packs • format 1
 
-Mod Loader 0.1.0 implements API 1, content type 1 (palette). A pack is a self-contained little-endian byte string. The compiler, the ROM packager and the console each check the parts they consume. The console knows nothing about the JSON authoring language. A different desktop front end can target these bytes directly.
+OpenSP Scripting 0.2.0 keeps the Mod Loader 0.1.0 palette format. This page describes API 1, content type 1 (palette). A pack is a self-contained little-endian byte string. The compiler, the ROM packager and the console each check the parts they consume. The console knows nothing about the JSON authoring language. A different desktop front end can target these bytes directly.
 
 ## OSPK record
 
@@ -33,28 +33,21 @@ For frame f and hardware background index i, the halfword begins at `128 + 480*f
 
 A compact independent test vector lives in [the compiler tests](../tests/mod_tool.py). Its first 24 bytes are `4f53504b 0100 8000 0100 0100 e0010000 0100 f000 ff020000`. The test assembles the rest independently of the compiler. [Native fixtures](../tests/mod_registry.c) implement a bit-at-a-time checksum to test the console parser.
 
-## ROM bank ABI 1
+## ROM bank ABI 2
 
 The 524,288-byte image has a 256 KiB engine partition followed by a 256 KiB bank. Its fixed extent makes discovery independent of untrusted directory offsets, cartridge capacity probes or a filesystem.
 
 | File offset | Use |
 |---|---|
 | 0x00000–0x3FFCF | GBA header, engine, data and padding. The linker guards this limit |
-| 0x3FFD0–0x3FFDF | 16 ASCII bytes `OpenSP/ROMBANK/1` |
+| 0x3FFD0–0x3FFDF | 16 ASCII bytes `OpenSP/ROMBANK/2` |
 | 0x3FFE0–0x3FFFF | Binary SHA-256 of file bytes [0,0x3FFE0), for the desktop repacker |
 | 0x40000, 0x50000, 0x60000, 0x70000 | Four slots, each 65,536 bytes. First slot maps to 0x08040000 on the GBA |
 
-A packaged bank lists records in argument order, one per slot, followed by FF padding. Unused slots are entirely FF. The console treats an all-FF first word as absent, ignores unused padding and examines the other slots even after a rejection. A slot carries no address or instruction. A short or damaged record cannot consume the next slot. If a damaged ID appears twice, only the first fully valid occurrence claims it. Malformed records increment the on-screen skipped count. No valid records leaves Original available. The desktop inspector additionally requires tight slot order and canonical padding. It rejects duplicates when assembling a bank. Repacking replaces the entire bank and preserves the engine partition byte for byte. The engine seal guards desktop operations against accidental mismatch. The GBA checks the records independently.
+A packaged bank lists records in argument order, one per slot, followed by FF padding. Unused slots are entirely FF. The console treats an all-FF first word as absent, ignores unused padding and examines the other slots even after a rejection. Palette slots contain only data. Script slots use [OSVM](Bytecode.md). A short or damaged record cannot consume the next slot. Valid palettes claim IDs first. Within each type the first accepted slot wins. Malformed records increment the on-screen skipped count. No valid records leaves Original available. The desktop inspector additionally requires tight slot order and canonical padding. It rejects duplicates when assembling a bank. Repacking replaces the entire bank and preserves the engine partition byte for byte. The engine seal guards desktop operations against accidental mismatch. The GBA checks the records independently.
 
 Only use a complete, checksum-verified ROM. The hardware reader has a fixed mapped window and cannot measure a physically shortened file. Host truncation tests pass exact lengths to the parser. Emulator truncation tests replace missing payload bytes with erased FF. The packager also screens for accidental save-type signatures in palette data. A CRC cannot turn an arbitrary ROM into a safe base. Use a trusted build.
 
 ## Cost and extension points
 
-[modsScan](../src/mods.c) accepts a read-only, word-aligned span with a byte count. A successful record is a borrowed pointer valid throughout the session. The registry fits four references, count, rejection count and selected index. Scanning visits at most four headers and 245,760 payload bytes. Validation checks size, version, character bounds, RGB high bits and CRC before registration. No allocation, decompression, per-pixel remapping, script or mod-supplied callback exists. Four slots deliberately trade unused flash space for a bounded map, easy replacement and fault isolation.
-
-Future options, all outside 0.1.0:
-
-- A desktop Lua authoring tool can emit OSPK without any console interpreter. Executable bytecode would require a separately reviewed type, verifier, restricted operations and strict instruction and memory budgets. Current parsers reject it.
-- Block definitions and texture tables need new type IDs, material/atlas budgets and explicit save compatibility. Four-bit cells already use all sixteen codes including air.
-- Event behaviours could use a deterministic queue, stable ordering and a bounded number of staggered updates per tick. Replay would record seed, engine and generation versions, pack IDs and hashes, then timestamped interventions.
-- A future cartridge reader could supply bounded immutable views to the validator. Non-mapped storage would need stable handles and a small cached row with a defined lifetime and failure fallback. This build has no SD or special cartridge commands.
+[modsScan](../src/mods.c) accepts a read-only, word-aligned span with a byte count. A successful record is a borrowed pointer valid throughout the session. It holds at most four accepted records across two lists, with palettes resolved before script dependencies. Four full palettes cover the largest combined payload, 245,760 bytes. The console checks metadata, geometry of the tables, RGB high bits and CRC. Scripts have an additional control-flow and resource verification pass. The original 0.1.0 ROM seal ended in /1 and this engine uses /2. Old standalone palette files remain valid byte for byte. For the new content type see [the OSVM specification](Bytecode.md) and [extension plan](Scripting.md).

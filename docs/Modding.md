@@ -1,6 +1,6 @@
 # Make a first palette
 
-You need Python 3.9 or newer, the included [compiler](../tools/modpack.py), two JSON files and a trusted **Mod Loader** ROM. No GBA toolchain, internet or Python packages are needed to change content. Work on your computer in a new copy of this project. All example commands run from its root. Keep your alpha and any real saves elsewhere.
+You need Python 3.9 or newer, the included [compiler](../tools/modpack.py), two JSON files and a trusted **Scripting 0.2.0** ROM. No GBA toolchain, internet or Python packages are needed to change content. Work on your computer in a new copy of this project. All example commands run from its root. Keep your alpha and any real saves elsewhere.
 
 ![Original](../gallery/original-dusk.png) ![Miami Nights](../gallery/miami-dusk.png)
 
@@ -12,8 +12,8 @@ Press **Start** on the title for a volatile test. Once you see the world, press 
 |---|---|
 | Left / Right or Up / Down | Browse Original and all accepted packs. The fraction counts Original as the first option |
 | L / R | Cycle the preview through live light, sunset, night, dawn and noon. A new sky takes about half a second at the starting view |
-| A | Apply the highlighted palette for this session. Applying Original turns the override off |
-| B or Start | Discard the preview and return to the pause menu |
+| A | Apply the highlighted palette for this session. On a [script page](Lua.md) toggle the script immediately. Applying Original turns the override off |
+| B or Start | Discard the palette preview and return to the pause menu. Script toggles stick until changed or reset |
 
 The strip below the view samples the actual palette. **IN USE** marks the committed choice. **PREVIEW** is temporary. **SKIPPED** counts invalid or duplicate records. The world clock stays paused. Restarting always restores Original. The materials tray uses the chosen palette at phase 24. The camera uses its own true-colour optics.
 
@@ -63,7 +63,7 @@ python3 -IB tools/modpack.py repack Empty.gba Miami.ospk -o Back-to-Miami.gba
 python3 -IB tools/modpack.py inspect Miami.ospk
 ```
 
-The tool refuses existing outputs unless you pass `--force` for a separate output. It cannot install a loader into the original alpha. It checks a loader-specific marker and engine digest. Only use ROMs you trust. Never target a cartridge or a save file with these commands. On a flash cart only the completed .gba is used.
+The tool refuses existing outputs unless you pass `--force` for a separate output. This packager requires the ABI 2 engine and cannot add scripting to an old ROM. It checks a loader-specific marker and engine digest. Only use ROMs you trust. Never target a cartridge or a save file with these commands. On a flash cart only the completed .gba is used.
 
 ## Paint by index
 

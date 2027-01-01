@@ -1,5 +1,5 @@
-Title after 273 scans, world init incl. progress 62059357 cycles, storage 0
-OpenSP.gba registered 1 skipped 0 selected 0 discovery 623897 cycles
+Title after 273 scans, world init incl. progress 62057142 cycles, storage 0
+build/palette.gba registered 1 skipped 0 selected 0 discovery 626089 cycles
 Mods ready in 36 scans including 3 settling scans
 original-day palette matches row 8, 0 edits, 38400 indices
 original-dusk palette matches row 65, 0 edits, 38400 indices
@@ -9,8 +9,8 @@ original-build palette matches row 72, 1 edits, 38400 indices
 original-river palette matches row 72, 0 edits, 38400 indices
 settings at scan 1958  state 7  pos 1026.45 8.00 1032.31  view 48 -17  edits 0  step 1
 Complete preview exposure 641 scans
-Title after 273 scans, world init incl. progress 62059357 cycles, storage 0
-OpenSP.gba registered 1 skipped 0 selected 0 discovery 623897 cycles
+Title after 273 scans, world init incl. progress 62057142 cycles, storage 0
+build/palette.gba registered 1 skipped 0 selected 0 discovery 626089 cycles
 Mods ready in 36 scans including 3 settling scans
 miami-day palette matches row 25, 0 edits, 38400 indices
 miami-dusk palette matches row 65, 0 edits, 38400 indices

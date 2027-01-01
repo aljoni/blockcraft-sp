@@ -52,3 +52,7 @@ On the pause screen use Up and Down, then A. Left and Right also adjust settings
 ![Developing on the display](../gallery/develop2.png) ![Completed sunset](../gallery/finished2.png)
 
 For the sunset above, start on 4217, float a little over two blocks higher, slide about two blocks right, and select phase 64. Try a lantern beside a wooden wall. Move it and take another exposure to see the illumination change. Photographs live only on the display. The game does not export them to the card.
+
+## Behaviour packs
+
+At Ridge Camp choose Mods. Left and Right browse. A applies a palette or toggles a script. Script changes take effect on resume, even if you use B to leave Mods. Both scripts start off and stay out of your save. To Lookout restarts enabled scripts. [Try the two lantern mods](Lua.md).
