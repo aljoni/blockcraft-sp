@@ -111,7 +111,7 @@ static int pollShot(unsigned done,unsigned total){
 // Strip accumulation and the 5-row film filter never overlap. Maximum
 // channel sum 31*128 = 3968. Depth in the filter is Q8, zero is a miss.
 static union {
-    volatile u32 replay[128][5];
+    volatile u32 replay[640+720];
     u16 sums[240*4][3];
     u16 ring[5][240][2];
 } work;
@@ -261,7 +261,7 @@ void photography(Camera start){
 }
 
 // The replay trace and the photographic accumulators have disjoint lifetimes.
-volatile u32 *replayScratch(void){return &work.replay[0][0];}
+volatile u32 *replayScratch(void){return work.replay;}
 int develop(Optics lens){
     o=lens;production=1;video();keys();
     int ok=printPlate(1);production=0;

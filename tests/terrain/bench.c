@@ -1,6 +1,6 @@
 #include "hw.h"
 const char tag[] __attribute__((section(".marker"),used,aligned(4)))="SRAM_V113";
-volatile u32 meter[80] __attribute__((section(".bss.meter")));
+volatile u32 meter[88] __attribute__((section(".bss.meter")));
 extern const u8 raw[],packed[],delta[],runs[];
 
 static inline unsigned nibble(unsigned k) {

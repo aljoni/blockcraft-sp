@@ -3,7 +3,7 @@
 #ifdef __arm__
 #include "game.h"
 GameSave game;
-volatile u32 meter[80] __attribute__((section(".bss.meter")));
+volatile u32 meter[88] __attribute__((section(".bss.meter")));
 const char tag[] __attribute__((used,section(".marker"),aligned(4)))="SRAM_V113";
 volatile u32 keyLatch;
 void onRefresh(void){}
