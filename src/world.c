@@ -209,10 +209,7 @@ static int trunkBase(int x,int z) {
     if(absval(((x-1018-u+16)&31)-16)<=2)return 0;
     return y;
 }
-static void tree(int x0,int z0,int x,int z,unsigned n,int pine) {
-    if(x<x0-2||x>x0+9||z<z0-2||z>z0+9)return;
-    int ground=trunkBase(x,z);
-    if(!ground)return;
+static void crown(int x0,int z0,int x,int z,unsigned n,int pine,int ground) {
     int stem=3+((n>>7)&1);
     if((unsigned)(x-x0)<8&&(unsigned)(z-z0)<8) {
         uint8_t *c=tile[(z-z0)*8+(x-x0)];
@@ -230,6 +227,11 @@ static void tree(int x0,int z0,int x,int z,unsigned n,int pine) {
             if(h<24&&!readVoxel(c,h))put(c,h,pine?PINE:LEAVES);
         }
     }
+}
+static void tree(int x0,int z0,int x,int z,unsigned n,int pine) {
+    if(x<x0-2||x>x0+9||z<z0-2||z>z0+9)return;
+    int ground=trunkBase(x,z);
+    if(ground)crown(x0,z0,x,z,n,pine,ground);
 }
 static void foliage(int x0,int z0) {
     for(int j=z0-8;j<=z0+8;j+=8)for(int i=x0-8;i<=x0+8;i+=8) {
@@ -267,12 +269,95 @@ static void bridge(int x0,int z0) {
     }
 }
 
+// OSHM 1: one immutable 256 x 256 map, packed five bits per sample.
+// Validate before binding. A map governs the natural landscape only.
+static const uint8_t *land;
+static int terrainMaterial(unsigned m) {return m>0 && m<16 && m!=WATER;}
+int terrainValid(const uint8_t *p,unsigned n) {
+    if(!p || n!=64+40960 || p[0]!='O'||p[1]!='S'||p[2]!='H'||p[3]!='M'||
+       p[4]!=1||p[5]>2||p[6]>20||!terrainMaterial(p[7])||
+       !terrainMaterial(p[8])||p[9]>1||p[10]>100||p[11]>1||
+       p[16]>22||p[17]>22||p[18]>2||!terrainMaterial(p[19])||p[22]||p[23])return 0;
+    int i=24;
+    for(;i<56&&p[i];i++){
+        int c=p[i];
+        if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||
+            c==' '||c=='+'||c=='-'||c=='.'||c=='/'||c==39||c=='!'||c=='#'))return 0;
+    }
+    if(i==24||i==56||p[24]==' '||p[i-1]==' ')return 0;
+    for(;i<64;i++)if(p[i])return 0;
+    return 1;
+}
+void terrainSet(const uint8_t *payload){land=payload;}
+static unsigned terrainSalt(void) {
+    return land[12]|((unsigned)land[13]<<8)|((unsigned)land[14]<<16)|((unsigned)land[15]<<24);
+}
+static inline int sampleHeight(int x,int z) {
+    // 128 at the centre by default. No tail read past the final byte.
+    int u=x-1024+land[20],v=z-1024+land[21];
+    if(((unsigned)u|(unsigned)v)>255) {
+        if(land[5]==2)return 1;
+        if(land[5]==0){u=clamp(u,0,255);v=clamp(v,0,255);}
+        else {u&=255;v&=255;}
+    }
+    unsigned bit=u*5;
+    const uint8_t *q=land+64+160*v+(bit>>3);
+    unsigned shift=bit&7, w=q[0];
+    if(shift>3)w|=(unsigned)q[1]<<8;
+    return clamp((w>>shift)&31,1,21);
+}
+
+static void mapped(int x0,int z0) {
+    const int sea=land[6], cover=land[7], rock=land[8], fill=land[9], density=land[10];
+    const int cliff=land[16],snow=land[17],shore=land[18],soil=land[19];
+    const unsigned seed=terrainSalt()^worldSeed;
+    for(int j=0;j<8;j++) {
+        int z=z0+j;
+        int bend=line(seed+81,z,4)>>5;
+        for(int i=0;i<8;i++) {
+            int x=x0+i,y=sampleHeight(x,z);
+            uint8_t *c=tile[j*8+i];
+            int beach=shore&&y<=sea+shore-1;
+            int cap=beach?SAND:y>=snow?SNOW:y>=cliff?rock:cover;
+            // Fill byte pairs, clearing high air even on odd-height land.
+            unsigned lower=rock*17;
+            for(int k=0;k<12;k++)c[k]=k<=(y>>1)?lower:0;
+            if(!(y&1))c[y>>1]&=15;
+            put(c,y,cap);
+            if(y>=2)put(c,y-1,beach?SAND:y>=cliff?rock:soil);
+            if(fill)for(int h=y+1;h<=sea;h++)put(c,h,WATER);
+            // Excavated galleries never remove a map surface or immutable floor.
+            if(land[11]) {
+                int side=absval(((x+bend+16)&31)-16);
+                int floor=3+(side==2);
+                if(side<=2 && y>=floor+3) {
+                    int roof=smaller(y-2,6-(side==2));
+                    for(int h=floor;h<=roof;h++)put(c,h,AIR);
+                }
+            }
+        }
+    }
+    if(!density)return;
+    for(int j=z0-8;j<=z0+8;j+=8)for(int i=x0-8;i<=x0+8;i+=8) {
+        if((unsigned)i>=2048||(unsigned)j>=2048)continue;
+        unsigned n=hash(seed+11,i,j);
+        if((n&255)*100>=256u*density)continue;
+        int x=i+((n>>12)&7),z=j+((n>>20)&7);
+        if(x<x0-2||x>x0+9||z<z0-2||z>z0+9)continue;
+        if(absval(x-1024)<=4&&absval(z-1024)<=4)continue;
+        int h=sampleHeight(x,z);
+        if(h<=sea+1||h>=cliff||h>=snow||h>16)continue;
+        crown(x0,z0,x,z,n,(n&0x100)||h>=10,h);
+    }
+}
+
 static void generate(int x,int z) {
     if((unsigned)x>=2048||(unsigned)z>=2048) {
         for(int i=0;i<64;i++)for(int j=0;j<12;j++)
             tile[i][j]=j==0?0x33:j<3?0x55:0;
         return;
     }
+    if(land){mapped(x,z);return;}
     geology(x,z);
     foliage(x,z);
     bridge(x,z);
@@ -301,6 +386,7 @@ static int centreX,centreZ,strip,stepX,stepZ;
 void worldSpawn(unsigned seed,int *x,int *y,int *z) {
     (void)seed;
     *x=1024;*y=12;*z=1024;
+    if(land)*y=1+larger(sampleHeight(*x,*z),land[9]?land[6]:0);
 }
 void worldInit(unsigned seed,int x,int z) {
     worldSeed=seed;

@@ -1,0 +1,10 @@
+-- Shape two ridges and a shoreline. Elevation is an 8-bit survey.
+local valley = 135 + noise(x,z,26) + noise(x,z,9) // 2
+local spur = max(265 - radius(x+4,z-25)*16, 293 - radius(x-15,z-28)*18)
+local notch = max(250 - radius(x-6,z-33)*19, 223 - radius(x-27,z-13)*13)
+local terrace = 154 - z*9 + abs(x)*2
+local slope = min(valley, 6*max(0,radius(x-4,z-14)-2))
+local beach = max(0,min(175,terrace))
+local apron = max(beach,max(notch,spur)) + noise(x,z,4) // 6
+local detail = max(0,radius(x-4,z-12)-27)
+return max(slope,apron-detail*9)
