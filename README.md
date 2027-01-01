@@ -1,94 +1,186 @@
-# OpenSP 0.4.0 · Cinema
+# OpenSP
 
-**A World Awakens** starts above an unbuilt crossing. Sink beneath the river and watch the piers go in. By morning you can take control, cross the bridge and dig it up.
+Explore a voxel valley, build a lantern bridge and photograph the sunrise on a Game Boy Advance. OpenSP powers **BlockCraft SP**, a sandbox where the same ARM7TDMI processor runs the game, executes compiled Lua mods and develops each photograph.
 
-Private Game Boy Advance experiment under [Apache 2.0](LICENSE). Tested with mGBA 0.10.5. Physical SP and EverDrive qualification is open. The 2 MiB [Cinema cartridge](OpenSP-Cinema.gba) contains a playable game, a complete 210-second reel and two Lua-subset builders. It contains no film frames. Use the full package for the following local media links.
+> [!NOTE]
+> **AI-assisted development.** Alex Nicholson conceived and directs OpenSP.
+> OpenAI Codex and ChatGPT have provided substantial assistance across
+> research, engine architecture, implementation, ARM assembly optimisation,
+> numerical testing, verification, documentation and cinematic production.
+> [Read the full AI disclosure.](docs/AI_DISCLOSURE.md)
 
-**[Watch the six acts](media/awakens.mp4)** · [First Sun at 60 fps](media/sunrise.mp4) · [Full animatic](media/animatic.mp4) · [Production desk](media/index.html)
+**[Download the latest playable GBA ROM](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** · **[Getting Started](#getting-started)** · **[Create your first mod](#create-your-first-mod)** · **[Try photography](#photography-and-cinema)**
 
-| Screening | What you see | Native lossless master |
-|---|---|---|
-| A World Awakens | 30 seconds at 12 fps, seven times timeline speed. Film, Ultra focus pull and a gameplay handoff. The screening adds eight seconds of titles. | [360 images](media/awakens.mkv) |
-| First Sun | Ten seconds at 60 fps. Every source frame from 09120 through 09719, Film quality. | [600 images](media/sunrise.mkv) |
-| Animatic | Complete 3 min 30 s at 6 fps. Mode 4 Preview, switching to Gameplay for the last six seconds. | [1,260 images](media/animatic.mkv) |
+**0.4.0 Cinema · Experimental prerelease · 2 MiB**
 
-All three are silent. The masters preserve the exact expanded RGB pixels at 240 × 160. The MP4 files are integer-scaled 4× viewing copies with lossy H.264 compression. Frame numbers for reproduction refer to the 60 fps source timeline. The [edit list](cinema/edit.json) gives the sampling and endpoints. For example, frame 270 of First Sun is reel frame 09390. The complete full-rate photographic production has **not** been commissioned or run.
+Independent mGBA verification complete. Physical GBA SP and EverDrive qualification pending. [Release notes](https://github.com/aljoni/blockcraft-sp/releases/tag/cinema-0.4.0) · [SHA-256](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba.sha256) · [Original alpha](https://github.com/aljoni/blockcraft-sp/releases/tag/v0.1.0-alpha)
 
-## Reproduce the sunrise
+| Real-time gameplay | Experimental+ photography |
+|:---:|:---:|
+| ![Sunrise over the lantern bridge through the moving gameplay renderer](docs/assets/bridge-play.png) | ![Same sunrise with light reflecting off the river and shadows across the illuminated bridge](docs/assets/bridge-photo.png) |
+| Interactive voxel rendering | 128 samples per pixel |
+| Live gameplay · about 10–18 changed images/s in tests | Offline development · 54 min 42 s for this view |
 
-![Selector](gallery/selector.png) ![Film receipt](gallery/receipt.png) ![The editable set](gallery/playback.png)
+## Reproduce it yourself
 
-1. Launch **OpenSP-Cinema.gba**. At the title press **Select**. **Start** advances one shot. Press it eight times to reach 09120. To reach 09390, press Select once, Down three times, Select once and Up three times. Left and Right step single frames.
-2. From Preview press **R** twice for Film or four times for Experiment+. Press **A**. **B** cancels. **Select** hides or restores progress during development. The elapsed time and ETA use the console clock.
-3. **Select** on the finished image reveals the receipt. State **678B3E83**, Film **9F7BB44B**, Experiment+ **A3DEC399**. Sixteen Film prints and one Experiment+ print have built-in reference values. Other frames still have per-tick verification and an image code that you can compare in the desk.
-4. Press **B** to return to the selector. On any finished image use **L + Start** for a short recorded take with automatic replay checks. **Start** alone releases the player into the reconstructed world with saving locked. Try this at 12599.
+**Try the 16-second version first.** Both views above show frame **09390**, the same bridge at the same instant, tick 9391. The ROM reconstructs the world and calculates every pixel. mGBA runs the GBA instructions. The left image freezes the moving gameplay renderer at the cinematic camera position. On the right, the world waits while the camera traces 128 samples per pixel.
 
-**Allow time for reproduction.** At 09390 Film measured 15.75 seconds and Experiment+ took 54 minutes 42 seconds of emulated GBA exposure. Reconstruction takes additional time. See [Alex’s hardware checklist](docs/Hardware04.md) before hardware testing.
+1. **[Download OpenSP Cinema 0.4.0](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** and open the file in [mGBA](https://mgba.io/). On an SP with a compatible flash cartridge, back up saves, copy the ROM under its own name and boot it from the cartridge menu. Use external power for long exposures. [Physical qualification is pending.](docs/Hardware04.md)
+2. **Press Select at the title** for Cinema. Start from **00000 · Preview** on a fresh boot. Tap and release each button separately. **Start ×8** jumps to First Sun at **09120**. Now tap **Select → Down ×3 → Select → Up ×3**. Check for **09390**.
+3. Pick **one** row below from Preview, then press **A**. **B** cancels. To shorten the wait, activate mGBA’s **Fast forward** control after pressing A. Release or toggle it off when the picture appears. This runs the same instructions faster on your computer. Leave CPU and game settings unchanged.
+4. **Press Select** on the finished image. Compare **STATE OK** and **RGB** with the two codes below. **MATCH** means the cartridge also has a matching reference. **NO PRINT** means you can check RGB manually, as on Gameplay 09390 and Film 02520.
+5. **Press Start** on the result. You’re now the player in the reconstructed world. Walk up to the bridge and dig out a plank with **B**. This session has saves locked. Reboot for another recipe.
 
-## Play normally
+| Frame 09390 · from Preview | Exposure at 1× | World state | Framebuffer RGB |
+|---|---:|---|---|
+| R ×2 → A · Film | 15.76 s | `678B3E83` | `9F7BB44B` |
+| L → A · Gameplay | 0.08 s | `678B3E83` | `58EAE9D4` |
+| R ×4 → A · EXPERIMENT+ | 54 min 42 s | `678B3E83` | `A3DEC399` |
 
-At the title choose **Start** for a disposable world or **A** for ordinary play with saving when available. On the terrace open Start → Mods to browse the ten ordinary packs. See the [field guide](docs/FieldGuide.md), [world mod tutorial](docs/WorldAPI.md) and [darkroom notes](docs/Optics03.md).
+Times use emulated GBA clocks at original speed, excluding world reconstruction. The cartridge shows whole seconds. Physical timing remains unmeasured.
 
-| World control | Action |
+| Before dawn · 00000 | Under the bridge · 02520 |
+|:---:|:---:|
+| ![Starlit valley and empty river before construction](docs/assets/dawn.png) | ![Submerged timber piers reaching to the riverbed](docs/assets/underwater.png) |
+| **Lua builds the settlement · 05930** | **The valley at sunrise · 10890** |
+| ![A lantern lights a timber cottage as the Hamlet script builds](docs/assets/hamlet.png) | ![Aerial view of the illuminated crossing, cottages and banks](docs/assets/valley.png) |
+
+For these four pictures, **press Select at the title** on a fresh boot, enter the row below, then **R ×2 → A** for Film. Start skips shots. Select moves the digit cursor.
+
+| Frame | Buttons from 00000 | 1× | State / RGB |
+|---|---|---:|---|
+| 00000 | Already selected | 14.63 s | `6711E9FB` / `9D524800` |
+| 02520 | Start ×2 → Select ×2 → Up ×3 | 13.60 s | `19FBC9BB` / `51FB2FFB` |
+| 05930 | Start ×5 → Select → Down → Select → Down → Select → Up | 18.70 s | `54C5600C` / `4A93ADBC` |
+| 10890 | Start ×9 → Select → Up → Select → Down ×2 → Select → Up | 22.20 s | `F2616834` / `CF180EC4` |
+
+[Native 240 × 160 captures, raw hashes and automated reproduction](docs/Screenshots.md) · [How the receipts work](docs/Replay04.md)
+
+## What OpenSP is
+
+OpenSP is an experimental 3D engine and a playable homebrew game. The world is made of editable blocks, including caves, trees and water. Walk across a bridge, take a plank out, then look at the gap from underwater. The camera traces the geometry you just changed.
+
+## Getting Started
+
+![First-person view of the original lookout with planks equipped](docs/assets/lookout.png)
+
+1. Download the **.gba** file above. No build tools are required to play. To check it, place the checksum beside the ROM and run `shasum -a 256 -c OpenSP-Cinema-0.4.0.gba.sha256`.
+2. In [mGBA](https://mgba.io/) open the ROM and press **Start** at the title for a disposable world. Seed **4217** opens on the terrace overlooking the river. Use **A** at the title for ordinary play with saving when available.
+3. On a GBA SP, use a separate filename and back up earlier saves first. The intended cartridge is the EverDrive GBA Mini with 32 KiB SRAM. Start in volatile mode. Read the [hardware checklist](docs/Hardware04.md) before testing persistence. Leave unfamiliar saves protected.
+4. For a quick tour, take a few steps towards the bridge, open **Start → Camera** and develop a Photo. To start with a script instead, open **Start → Mods**, select Architect, read the edit warning and follow the [building guide](docs/WorldAPI.md).
+
+## Controls
+
+| In the world | Action |
 |---|---|
-| Up / Down, Left / Right | Walk and turn |
-| R + D-pad | Look up/down or strafe |
+| D-pad Up / Down · Left / Right | Walk · Turn |
+| R + D-pad | Look up or down, or sidestep |
 | L | Jump or swim up |
-| A / B / R + B | Place, dig, scoop water |
-| Select | Materials, A equips |
-| Start | Pause, save, controls, camera, time, sound, diagnostics, return to lookout and Mods |
+| A · B · R + B | Place · Dig · Scoop water |
+| Select | Choose materials, then A to equip |
+| Start | Pause, save, camera, time of day, sound, controls and Mods |
 
-A successful **Save World** commits current terrain and ordinary player data including completed mod edits. Mod choices, script state and unfinished timers last for this session. No autosave. Keep a copy of the ROM and exact packs with a terrain save. If the game cannot match the pack, it offers a protected stock demo. Do not initialise or overwrite unrecognised data.
+Use **Save World** manually. Completed edits persist with the terrain identity. Enabled scripts, timers and unfinished tasks are session-only. Keep the correct ROM and terrain packs with your save. [Save behaviour](docs/Wire03.md)
 
-## Make a reel
+## Engine capabilities
 
-Read [directing and timing](docs/Cinema04.md), [Lua scripting](docs/Lua.md), [the world API](docs/WorldAPI.md) and [the replay format](docs/Replay04.md). The [shot sheet](cinema/awakens.json) is separate from the [bridge](mods/span/init.lua) and [settlement](mods/hamlet/init.lua) programs. The first MiB, OpenSP.gba, is the repackable base. The second MiB is a replaceable OSC4 reel. Use **make cinema** for the complete game.
+- A streaming 4-bit voxel volume supports caves, overhangs, bridges and persistent edits. [Import a terrain](docs/Terrain03.md) from a height map or build one mathematically.
+- The moving renderer trades resolution for response. When the camera settles, it draws a more detailed view. The stills camera can spend minutes on light and materials.
+- A bank of ten content packs supports terrain, palettes, lens presets and bounded scripts. The Cinema cartridge adds a replaceable reel with two independent builders.
 
-## Rebuild on Apple Silicon
+## Photography and Cinema
 
-Extract the source ZIP into a fresh directory. Run commands from its root. Use the pinned [tool versions and licences](docs/Dependencies.md). The acquisition scripts download checksum-pinned external tools under .local only if absent. With a prepositioned compatible linker, skip the download and set LDARM to the local ld.lld command. No SDK, downloaded artwork, ROM, BIOS, Lua installation or emulator is needed to build the cartridge.
+In the world, choose **Start → Camera**. Frame the scene with the D-pad and shoulder buttons. **Select** opens the darkroom. Try Photo before selecting Experimental+. Press **A** to leave settings, then **A** to develop. **B** cancels. The simulation holds still during exposure. [Lens controls and depth views](docs/Optics03.md)
+
+For the [reproducible bridge](#reproduce-it-yourself), open **Select** at the title. **Left / Right** step a frame. On the developed picture **Start** hands you the world and **L + Start** records a short take for verified replay. The [directing guide](docs/Cinema04.md) and [replay format](docs/Replay04.md) explain how the cartridge recreates an instant. The film and frame archive remain private.
+
+<!-- tutorial:frost:start -->
+## Create your first mod
+
+**Frost** is a two-event Lua mod. Place a plank and watch the grass turn ice blue. Dig the plank back up and the grass returns to normal. You need the [development source ZIP](https://github.com/aljoni/blockcraft-sp/archive/refs/heads/main.zip), a copy of **OpenSP-Cinema-0.4.0.gba**, Python 3.9+ and mGBA. The mod compiler runs on your computer. The cartridge runs the compiled behaviour. No Lua installation or ARM compiler is required.
+
+Put the ROM in the repository root. Create a folder named `mods/frost` and save these two plain-text files inside it.
+
+**manifest.json**
+
+```json
+{
+  "id": "lab:frost", "name": "Frost", "author": "You",
+  "type": "script", "api": 2, "version": "1.0.0",
+  "description": "Planks freeze the grass"
+}
+```
+
+**init.lua**
+
+```lua
+game.graphics.define_effect("lab:ice", "blockcraft:grass", 0x7fe0, 0)
+
+game.on("block_placed", function(e)
+    if e.block == game.blocks.planks then
+        game.graphics.set_effect("lab:ice", true)
+    end
+end)
+
+game.on("block_removed", function(e)
+    if e.block == game.blocks.planks then
+        game.graphics.set_effect("lab:ice", false)
+    end
+end)
+```
+
+Run this block from the repository root in a macOS or Linux shell. The commands verify the input, replace the ten gameplay packs with Frost in a **new copy**, then reattach the original Cinema reel. Use a fresh output folder. Each step protects existing files.
 
 ```sh
+python3 -IB tools/split-cinema.py OpenSP-Cinema-0.4.0.gba -o build/frost
+python3 -IB tools/ospc.py compile mods/frost -o build/frost/Frost.ospk
+python3 -IB tools/modpack.py repack build/frost/base.gba build/frost/Frost.ospk -o build/frost/game.gba
+python3 -IB tools/modpack.py inspect build/frost/game.gba
+python3 -IB tools/cinema.py attach build/frost/reel.oscn --rom build/frost/game.gba -o build/frost/Frost.gba
+```
+
+1. Open **build/frost/Frost.gba** in mGBA with a fresh save. Leave seed **4217** selected and press **Start** for volatile play.
+2. Once the valley appears, press **Start → Up → A** to open Mods. Press **Right** for Frost, **A** to switch it on, then **B** twice to return.
+3. Keep the default **Planks** selected. Stand still, hold **R + Down** for a second to look at the ground, then release both buttons. Tap **A**. Look for **PLACED** and cyan grass. Without moving, tap **B** to remove the plank and restore the colours.
+
+The most recent plank event wins, even if other planks remain. The effect changes a shared gameplay palette. Terrain and photographic materials stay intact. To try a different tint, change `0x7fe0` to `0x7c1f` for magenta and use a fresh output folder throughout the commands.
+
+Frost needs no world read or write permission. Other scripts declare capabilities in their manifests. The ROM verifies the pack and runs bounded, deterministic callbacks in a fixed order. Each API 2 callback can reserve at most 64 instructions and 224 weighted units. There is no runtime Lua interpreter or filesystem access.
+
+[Lua subset](docs/Lua.md) · [World API and permissions](docs/WorldAPI.md) · [VM limits](docs/Wire03.md) · [Pulse](mods/pulse/init.lua) · [Architect](mods/architect/init.lua) · [Bridge builder](mods/span/init.lua) · [All examples](mods)
+<!-- tutorial:frost:end -->
+
+## Engineering measurements and limitations
+
+| 0.4.0 test | Result |
+|---|---|
+| Walking, turning, swimming | 10.15, 12.13, 17.92 changed images/s |
+| Experimental+ bridge reference | 39 min 02 s, previously 69 min 40 s |
+| Experimental+ sunrise, frame 09390 | 4,915,200 primary samples in 54 min 42 s |
+| Static external RAM · linked internal RAM | 245,940 B · 23,208 B |
+| Sampled system / IRQ stack headroom | 4,160 B / 308 B |
+| Directed replay | 12,600 ticks, 354 edits, five checked groups per tick |
+
+Display refresh, simulation updates, completed drawings and video presentation are separate clocks. mGBA fast-forward reduces waiting on the host. It does not increase physical console speed. The Gameplay view samples an 80 × 54 moving image on the native screen. Four-sample focus pulls can look grainy. Submerged views can be dark, and fine camera moves show quantisation. A long exposure can exceed an hour. Use external power. No physical timings are claimed.
+
+[Verification methods](docs/Verification.md) · [ARM tracing experiments](docs/Tracer04.md) · [Edit indexing](reports/EditIndex04.md) · [Release measurements](docs/Measurements.md)
+
+## Building from source
+
+For the reference build use an Apple silicon Mac with command-line developer tools, Python, Make and the pinned linker. The setup scripts put dependencies in `.local/` inside the checkout. They require no global installation. See [tool versions and licences](docs/Dependencies.md).
+
+```sh
+git clone https://github.com/aljoni/blockcraft-sp.git OpenSP
+cd OpenSP
 sh tools/linker.sh
 make -j1 cinema
 python3 -IB tools/validate.py
-make -j1 test optics mod-test script-test world-test
 ```
 
-The validator checks [the complete binary list](SHA256SUMS). The independent rebuild uses a fresh source ZIP and only the external linker from the parent checkout. To repeat emulator tests install the optional isolated core or provide the exact headers and static library. Run the integrated suite in a disposable extraction of the full package, which includes the comparison cartridge and reference exposures.
+The playable output is **OpenSP-Cinema.gba**. The 1 MiB **OpenSP.gba** is the repackable engine without the reel. Exact cartridge checks require the [reference toolchain](docs/Verification.md). For the bounded regression suite on the development branch, prepare the optional mGBA core with `sh tools/mgba.sh`, then run `sh tools/verify-source.sh`. Tests use synthetic saves and require no film archive.
 
-```sh
-sh tools/mgba.sh
-make -j1 cinema build/capture build/slate
-python3 -IB tests/reel04.py
-sh tests/regress04.sh comparison/OpenSP-World-Optics-0.3.0.gba
-python3 -IB tools/validate.py --media
-node tests/dashboard04.cjs media/index.html
-```
+## Documentation and contributing
 
-The media audit needs FFmpeg and ffprobe. For a local Git checkout use the supplied bundle with git clone and check out tag **cinema-0.4.0**. Historical 0.3 reports, tools and gallery files retain their original measurements. The 0.4 results below supersede those measurements for this release.
+[Architecture](docs/Architecture.md) · [Mod format](docs/Wire03.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [History and provenance](docs/History.md) · [AI disclosure](docs/AI_DISCLOSURE.md)
 
-## Run a small production job
-
-```sh
-python3 -IB tools/farm.py render --out build/repeat --preset film --frames 9390:9394 --workers 1 --limit 2
-python3 -IB tools/farm.py status --out build/repeat
-python3 -IB tools/farm.py resume --out build/repeat --workers 1
-python3 -IB tools/farm.py verify --out build/repeat
-```
-
-Ranges are zero-based with an exclusive end. Use pause from another shell to finish outstanding exposures before stopping. A queue locks its output directory and pins its ROM, preset and frame list. Resume verifies committed records, skips intact results and reconstructs missing or damaged frames. Each worker receives the same pinned cartridge. The scheduler publishes raw, state and PNG files atomically, then publishes the JSON receipt last. Three failed attempts stop dispatch. A paused in-flight frame can finish even if a limit was just reached.
-
-One worker is the conservative default. Auto permits a second worker only when a matching local benchmark exceeded 1.2× and the one-minute load is below 85% of logical CPU count. Set --workers 1 for a busy Mac. Use --reserve-mib (default 4096), --rest (seconds between exposures) and --limit (new frames before pause). Limits on new frames are soft with concurrent workers. Check disk space and host load during a job. The scheduler has no global authority over other workloads.
-
-In a fresh **source** build the following commands recreate the finite review queues and silent cuts. Budget several minutes of active computation. Do not run these over the release records. The benchmark writes new local measurements. Timing, PID, video containers and other provenance details vary between runs. Compare logical state and native image bytes.
-
-```sh
-python3 -IB tests/throughput04.py
-python3 -IB tools/produce.py handoff animatic stills draft depth normals ultra plus sunrise story pull --workers 1
-python3 -IB tools/cut.py animatic sunrise awakens
-python3 -IB tools/dashboard.py media -o media/index.html
-python3 -IB tools/validate.py --media
-```
-
-[Desk controls](docs/Dashboard04.md) · [Technical report](reports/Cinema04.md) · [Production projections](reports/cinema/Feasibility.md) · [ARM tracer](docs/Tracer04.md) · [Edit index](reports/EditIndex04.md) · [Integrated test record](reports/cinema/Qualification.txt) · [Production audit](reports/cinema/Validation.txt) · [Production manifest](media/manifest.json)
+OpenSP and BlockCraft SP are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for Alex Nicholson’s copyright, the inherited tooling and attribution. No Nintendo SDK, commercial game assets or BIOS image is required.

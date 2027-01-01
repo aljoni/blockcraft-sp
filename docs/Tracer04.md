@@ -1,7 +1,5 @@
 # Cinema • A shorter walk to the same light
 
-![The verified 128-sample lantern bridge](../gallery/plates/plus.png)
-
 The lantern bridge uses 4,915,200 primary samples. Even a tiny saving inside the loop that crosses each individual voxel can be worth minutes here.
 
 ## Isolating the change
@@ -62,7 +60,7 @@ The same ROM took four-sample measurements at 4,320 fixed sensor locations. One 
 
 ## Repeat locally
 
-With the same toolchain as the main build and the local static mGBA core, run the following from the project root. The first test needs only the source tree. The next two use the tagged history in the bundle. The final command performs the long reference exposure in an isolated build directory.
+With the same toolchain as the main build and the local static mGBA core, run the following from the project root. The first test needs only the source tree. The next two use the world-optics-0.3.0 tag in a full Git clone. The final command performs the long reference exposure in an isolated build directory.
 
 ```sh
 make -f tests/lens04.mk TEST_REST_US=0 lens04
@@ -70,4 +68,4 @@ make -f tests/lens04.mk TEST_REST_US=0 lens04-historical
 sh tests/lens04_bridge.sh full
 ```
 
-The historical comparisons use the archived 0.3 gallery and the same PNG writer. If compression library versions differ, also compare decoded pixel samples before diagnosing a shader change. No production frame is sourced from these engineering fixtures.
+The historical comparisons use [hashes of the archived 0.3 captures](../tests/plates.sha256) and the same PNG writer. If compression library versions differ, also compare decoded pixel samples before diagnosing a shader change. No production frame is sourced from these engineering fixtures.

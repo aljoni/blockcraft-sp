@@ -4,8 +4,6 @@
 
 You need Python 3.9 or newer, the included [compiler](../tools/modpack.py), two JSON files and a trusted **Scripting 0.2.0** ROM. No GBA toolchain, internet or Python packages are needed to change content. Work on your computer in a new copy of this project. All example commands run from its root. Keep your alpha and any real saves elsewhere.
 
-![Original](../gallery/original-dusk.png) ![Miami Nights](../gallery/miami-dusk.png)
-
 ## Take Miami for a spin
 
 Press **Start** on the title for a volatile test. Once you see the world, press **Start → Up → A** to enter Mods. Right selects Miami Nights. Press **R** for a sunset preview, then alternate Left and Right to compare the same view. **A** applies the highlighted palette and returns to camp. **B** resumes play. To change the real time of day, use the separate Time row in camp. Five steps right from the fresh starting time takes you near sunset.
@@ -18,8 +16,6 @@ Press **Start** on the title for a volatile test. Once you see the world, press 
 | B or Start | Discard the palette preview and return to the pause menu. Script toggles stick until changed or reset |
 
 The strip below the view samples the actual palette. **IN USE** marks the committed choice. **PREVIEW** is temporary. **SKIPPED** counts invalid or duplicate records. The world clock stays paused. Restarting always restores Original. The materials tray uses the chosen palette at phase 24. The camera uses its own true-colour optics.
-
-![Mods](../gallery/mods-camp.png) ![Preview](../gallery/mods-sky.png)
 
 ## Turn the lanterns pink
 
@@ -54,8 +50,6 @@ python3 -IB tools/modpack.py inspect My-Valley.gba
 ```
 
 Boot My-Valley.gba. Look for three choices including Original. Choose Pink Lanterns. The lamp tops nearest the player and the distant lights should turn pink. A static palette fixes the colours throughout the day. The moon, sun and directional shading still move.
-
-![Two-pack menu](../gallery/tutorial-menu.png) ![Modified lanterns](../gallery/tutorial-play.png)
 
 **Repacking sets the entire list.** Supply every pack you want to keep. The order on the command line becomes the menu order. To remove all packs, supply none.
 

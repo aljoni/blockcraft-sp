@@ -1,14 +1,14 @@
 # OpenSP Scripting 0.2.0 · engineering results
 
-**Private hardware candidate.** The original bridge lights respond to two independently compiled Lua-subset programs in headless mGBA 0.10.5. A third variant changes both the period and colour by editing Lua and repacking the same engine. No one has qualified this version on a physical SP or EverDrive. [Try it](../../README.md) · [Watch the lamps](../../gallery/scripts.html) · [Hardware checklist](../../docs/Hardware.md)
+> Historical engineering record. Some measurements refer to original commit IDs and local artefacts excluded from the [source export](../../docs/History.md).
 
-![The unmodified Miami palette](../../gallery/script/base.png) ![Pulse after a timer expiry](../../gallery/script/lit.png)
+**Private hardware candidate.** The original bridge lights respond to two independently compiled Lua-subset programs in headless mGBA 0.10.5. A third variant changes both the period and colour by editing Lua and repacking the same engine. No one has qualified this version on a physical SP or EverDrive. [Try it](../../README.md) · Watch the lamps · [Hardware checklist](../../docs/Hardware.md)
 
 ## Starting point
 
 The [preserved release](../loader/Release.sha256) is tag mod-loader-0.1.0, commit fac3bfe294096e211277c66cadcbaef4d0e4eae8. The independent scripting repository retains this tag and licensed-alpha-source. The new working branch is scripting-0.2.0. The earlier project directories were left in place. Before changing the engine, a clean local export rebuilt the game, empty engine and Miami pack byte for byte. The ROM SHA-256 was f39ea69a0ae2964528273f5881b6493b06d7f0d48f3baa4de551023477d60e53. The original palette pack hash appears below.
 
-The [baseline run](../loader/Run.log) covered native tests, the old mod suite, headless game tests, paired palette scenes, the test shelter and exposures 0 and 2. The [previous report](../loader/Results.md), [loader measurements](../loader/metrics.txt) and [legacy save test](../loader/ModSave.txt) provide the context. All automated saves were synthetic, memory-backed images. The cartridge, microSD and existing saves were never used.
+The baseline run covered native tests, the old mod suite, headless game tests, paired palette scenes, the test shelter and exposures 0 and 2. The [previous report](../loader/Results.md), [loader measurements](../loader/metrics.txt) and [legacy save test](../loader/ModSave.txt) provide the context. All automated saves were synthetic, memory-backed images. The cartridge, microSD and existing saves were never used.
 
 ## Resource ledger
 
@@ -80,7 +80,7 @@ The [first integration](ScriptFirst.txt) took 0.8450% on the same movement windo
 - In mGBA, a repacked experiment edited only Lua to drive green lamps every 30 ticks. A duplicate, an unmet palette dependency and a CRC-correct backwards jump occupied the other slots and were skipped. A different bank verified that a zero divisor stopped just the failing script. The [standard film run](ScriptDemo.txt) applied Miami, enabled both scripts, observed the first transition on tick 121, placed a lantern, verified a yellow override and restoration, repeated six on/off cycles, reset at the lookout, saved and rebooted.
 - The [original native suite](Native.txt), [legacy loader tools](ModHost.txt), [palette pairs](ModPairs.txt), [synthetic save faults](save.txt), [alpha round trip](ModSave.txt), [shelter](Shelter.txt) and [cancellation and mute](cancel.txt) passed. The earlier one-palette tests use build/palette.gba, the new engine repacked with just Miami to retain the original menu assumptions. A [direct 0.1.0 → 0.2.0 → 0.1.0 round trip](ScriptSave.txt) read an old edit, ran both scripts, verified every SRAM byte before explicit save and reloaded the updated terrain on the older engine.
 - [Preview](lens-0.txt) again took 809 scans for 38,400 samples, 13.545 emulated seconds. [Fine test exposure](lens-2.txt) again took 4,409 scans for 153,600 samples, 73.819 seconds. See the [previous preview](../loader/lens-0.txt) and [previous sunset](../loader/lens-2.txt). The additional paired scene cancelled an exposure and then completed one in 782 scans per run. During photography the active script stayed on tick 184. The complete 240 × 160 output matched exactly between active and disabled trials. Only presets 0 and 2 were rerun to completion in this qualification.
-- [Nine script captures](../../gallery/scripts.html) are native emulator frames. [Movie metadata](Film.txt) records 662 video frames in 22.17 seconds at half LCD cadence, nearest-neighbour 4× scaling with game audio. The full package contains media/OpenSP-Scripting.mp4. The separate photo in the gallery comes from the matched test.
+- Nine script captures are native emulator frames. [Movie metadata](Film.txt) records 662 video frames in 22.17 seconds at half LCD cadence, nearest-neighbour 4× scaling with game audio. The full package contains media/OpenSP-Scripting.mp4. The separate photo in the gallery comes from the matched test.
 
 ## Release identity
 

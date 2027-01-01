@@ -1,7 +1,5 @@
 # One plank, thirteen more blocks
 
-![A frame in progress](../gallery/world/posts.png) ![The generated arch](../gallery/world/arch.png)
-
 ## Your first building tool
 
 Work in a fresh copy of the full package on your computer. All you need is Python 3.9+ and a text editor. Save two files in a new directory named `mods/beacon`. No Lua installation is needed. The first file, `manifest.json`, grants the program permission to read and edit the nearby world.

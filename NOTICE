@@ -24,3 +24,9 @@ OpenSP Scripting 0.2.0 adds the OSVM interpreter, scheduler, desktop compiler,
 Pulse and Signal packs, validation, documentation and local test tooling.
 These modifications are also under Apache 2.0. No Lua runtime is included.
 The demonstration captures in-game audio from this build. See docs/Dependencies.md.
+
+OpenSP World & Optics 0.3.0 adds programmable edits, terrain packs and
+photographic diagnostics. Cinema 0.4.0 adds cinematic sequencing, replay
+verification, cartridge-side frame reproduction and supporting tools.
+These extensions retain the Apache License, Version 2.0. See docs/History.md
+for source provenance and docs/AI_DISCLOSURE.md for development credits.

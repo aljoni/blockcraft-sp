@@ -1,8 +1,5 @@
 # OpenSP 0.3 • A depth camera without a depth buffer
 
-![The bridge at phase 64](../gallery/plates/colour.png) ![First surface range](../gallery/plates/range.png)
-![Distance bands](../gallery/plates/false.png) ![Face normals](../gallery/plates/normal.png)
-
 The lantern bridge is a useful optical target. The two lamps, the far bank and the hills all fit in one exposure. At the centre of this composition the tracer finds a surface about 32.16 blocks away. The dark sky on the right-hand plates is a miss. The bright lamps on the colour plate are real world blocks.
 
 These are native 240 × 160 mGBA captures. The cartridge computes them with [the voxel tracer](../src/tracer.c) and [the camera controller](../src/camera.c). Game time and the scripting scheduler stay paused from composition through the final exposure. No save writes, external images, SD access or off-console rendering are involved.
@@ -17,8 +14,6 @@ These are native 240 × 160 mGBA captures. The cartridge computes them with [the
 When enabled, a lens preset pack supplies the initial quality, focal length, focus, aperture, exposure, phase, plate and finish on camera entry. The controls can override those defaults for the current visit. The comparisons below use built-in camera defaults.
 
 The [original lens guide](Optics.md) explains the base camera and ray paths. This supplement describes the 0.3 changes. Diagnostic plates display a coarse version of their own result during composition. Colour and greyscale use the fast preview shader there.
-
-![Shoulder plate selection](../gallery/plates/settings.png) ![Long exposure](../gallery/plates/plus-settings.png)
 
 ## What each pixel means
 
@@ -38,8 +33,6 @@ All eight survey plates cast the same normalized pinhole ray through each pixel 
 | Forward Z | Ray range times the direction projected onto camera forward, then the linear mapping. A front-facing wall stays constant across the frame |
 
 The colour plates can integrate off-centre and finite-aperture samples, including the view through a water surface. A depth plate always reports the geometric interface on the centre ray. A submerged ray passes through contiguous water until its first solid or water-to-air transition. A zero-range boundary hit uses the smallest positive depth code to keep misses distinct. As with the old camera, ignore measurements made inside a solid voxel.
-
-![Occlusion](../gallery/plates/ao.png) ![Illumination](../gallery/plates/light.png)
 
 ## Spending time instead of RAM
 
@@ -65,8 +58,6 @@ This sums the two ARM object files' sections before link-time string folding, pa
 
 ## Light through a moving pupil
 
-![Fine with zero aperture](../gallery/plates/fine.png) ![Fine with aperture four](../gallery/plates/focus.png)
-
 Both shots above use the same pose, clock, focal length of 144 pixels, focus of nine blocks, and four samples. Opening the aperture to four samples a pupil with a radius of about 0.1875 blocks. Each ray starts on the disk and aims at the selected focal plane. The nearest lamps remain relatively sharp. Distant hills blur. Four samples leave visible grain. The effect comes from tracing different geometric paths. A screen-space blur would lose details behind silhouettes and through gaps.
 
 **Experimental+** extends the 64-sample setting to 128 samples at all 38,400 pixels, or 4,915,200 primary rays. Two interleaved 8 × 8 sensor lattices use complementary subpixel offsets and alternate mirror signs. A bit-reversed sequence stratifies pupil area with a per-pixel angular rotation. A disk in the tangent plane of the light direction replaces the cheaper box jitter for penumbrae. For diffuse surfaces the tracer follows up to two indirect encounters. A contact value below 238/256 requests a second estimate of the indirect path at that shading point. This is an adaptive secondary-ray heuristic. It leaves the primary count deterministic, with no image-wide variance map or queue. Rays still use finite cutoffs, tuned colour-transfer weights, a compact ambient model and display-space averaging. This is a biased approximation to indirect illumination. The apparent sun and the soft-shadow emitter have separate artistic radii.
@@ -74,8 +65,6 @@ Both shots above use the same pose, clock, focal length of 144 pixels, focus of 
 The first sample covers the display before refinement begins. Four-row strips then resolve at 4, 16, 64 and 128 samples as applicable. The SPP readout is the sample being developed **within the current strip**. The bar counts primary samples and optionally another 38,400 centre-depth queries for finishing. Secondary rays and neighbourhood work vary by scene, so progress is not a prediction of time remaining. Rendering polls for cancellation every 16 primary samples, with additional checks during filtering. One primary sample can involve many visibility rays. Cancellation latency depends on the scene.
 
 **Smooth** mixes in a 3 × 3 neighbourhood with a centre weight of 12, also including the centre among eligible neighbours. Squared RGB555 differences of 72 or larger are rejected. **Glow** adds a radius-weighted highlight term over 5 × 5 using brightness above R + 2G + B = 89 in five-bit units. Both accept only nearby depths within about 0.4 blocks plus 1/16 of the centre range. Sky samples mix only with sky. These are artistic filters, particularly useful after a grainy exposure. The gate uses pinhole geometry, so defocused boundaries can still produce artifacts. The default stays clean.
-
-![Beneath the bridge](../gallery/plates/underwater.png) ![The view up through water](../gallery/plates/surface.png)
 
 The inherited above-water reflection remains a real secondary ray, including a small procedural perturbation on horizontal faces. Bottom transmission uses a flat-interface refractive-index ratio of 3/4. Submerged paths apply separate rational transmission curves approaching the selected phase's blue-green ambient colour. Red attenuates fastest. At an exit toward air the tangent component scales by 341/256. An invalid transmitted direction produces total internal reflection. Otherwise a reflected ray and a transmitted ray mix with a view-dependent weight. Secondary paths have distance caps, skip further interface recursion and use simple shading. Water and air extinction are artistic fits. No absolute radiometry, multiple scattering or caustic transport is claimed.
 
@@ -115,8 +104,6 @@ The [final ten-pack qualification](../reports/FinalPlates.txt) repeated the long
 | Experimental+ complete | 249,645 | 4,179.73 |
 
 Photo took 19.5% longer than in 0.2 and Fine took 18.9% longer. Smooth and Glow cost an additional traversal plus a neighbourhood kernel. The scene changed 4,506 pixels under Smooth and 1,803 under Glow. In this shot each changed the full-image mean channel value by about 0.056 absolute five-bit steps. Both remain optional. Opening the aperture changed 19,686 pixels, much more conspicuously. Under the water, Photo took 1,060 scans toward the piers or 1,830 looking up at the sky through the surface. None of these timings include entering the viewfinder. One scan here is 280,896 emulated CPU cycles at 16,777,216 Hz. Host fast-forward time and physical hardware measurements are separate quantities.
-
-![First pass](../gallery/plates/plus-first.png) ![Half of the primary rays](../gallery/plates/plus-half.png) ![Resolved 128 sample plate](../gallery/plates/plus.png)
 
 The long exposure completed in **69 minutes 39.7 seconds of emulated time**. The first 76 rows in the halfway frame already matched the final result. Mean absolute channel differences from the finished plate fell from 0.598 to 0.323 five-bit steps between first pass and half progress, excluding the progress sprite's rows. That describes convergence to this renderer's final RGB555 output. It is not a measure of physical accuracy. The host shader and mGBA agreed on all 115,200 displayed channel codes for each of 18 clean captures, including the 128-sample final image.
 

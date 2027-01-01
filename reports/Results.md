@@ -1,14 +1,14 @@
 # World & Optics · 0.3.0 engineering record
 
-![The summit](../gallery/world/summit.png) ![The islands](../gallery/world/atoll.png) ![The lamp](../gallery/world/portico.png)
+> Historical engineering record. Some measurements refer to original commit IDs and local artefacts excluded from the [source export](../docs/History.md).
 
-**Private experimental candidate.** The strongest end-to-end result is the arch. An ordinary Lua-subset pack reacts to a plank, places 13 more blocks over successive callbacks and stops. The camera then sees the same lintel in [colour](../gallery/world/portico.png) and [measured depth](../gallery/world/portico-range.png). The edit can survive a cartridge save. No special builder or scripted image was added to the engine.
+**Private experimental candidate.** The strongest end-to-end result is the arch. An ordinary Lua-subset pack reacts to a plank, places 13 more blocks over successive callbacks and stops. The camera then sees the same lintel in colour and measured depth. The edit can survive a cartridge save. No special builder or scripted image was added to the engine.
 
-[Interactive darkroom](../gallery/world.html) · [Guide](../README.md) · [API](../docs/WorldAPI.md) · [Hardware tests](../docs/Hardware03.md)
+Interactive darkroom · [Guide](../README.md) · [API](../docs/WorldAPI.md) · [Hardware tests](../docs/Hardware03.md)
 
 ## Provenance
 
-The isolated branch world-optics descends from tag scripting-0.2.0 at `b9170e82b23855eb98dd92c7c08e5011821acf9a`. The source was recovered locally with its earlier history and releases left intact. The [original report](v02/Results.md), [hashes](v02/SHA256SUMS) and [reproduction log](v02/reproduce.log) describe the starting point. The baseline ROM is `abeb6b10abd470d24f8f8e43d0340b406266b9681a7c1303818f14970a4a425a`. Before engine work the isolated rebuild matched it, the empty ROM and all three packs. Its native tests passed. A subsequent [repeat in mGBA](v02/Repeat.txt) matched every line of its archived motion benchmark. The same three original packs still compile byte for byte.
+The isolated branch world-optics descends from tag scripting-0.2.0 at `b9170e82b23855eb98dd92c7c08e5011821acf9a`. The source was recovered locally with its earlier history and releases left intact. The [original report](v02/Results.md), [hashes](v02/SHA256SUMS) and reproduction log describe the starting point. The baseline ROM is `abeb6b10abd470d24f8f8e43d0340b406266b9681a7c1303818f14970a4a425a`. Before engine work the isolated rebuild matched it, the empty ROM and all three packs. Its native tests passed. A subsequent [repeat in mGBA](v02/Repeat.txt) matched every line of its archived motion benchmark. The same three original packs still compile byte for byte.
 
 The 0.3 candidate SHA-256 is `8481c7480215021dff640f38e3be4d5800eebb788d922a963b41cb4601b8f21f`. [Build hashes](../SHA256SUMS) cover all ten packs. Original code remains Apache 2.0. Measurements below are from the headless mGBA 0.10.5 core using synthetic saves or from native tests as indicated. No physical timing, power consumption, cartridge save retention or AGS-001 screen quality has been verified.
 

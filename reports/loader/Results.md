@@ -1,5 +1,7 @@
 # OpenSP Mod Loader 0.1.0 · qualification
 
+> Historical engineering record. Some measurements refer to original commit IDs and local artefacts excluded from the [source export](../../docs/History.md).
+
 **Private experimental candidate.** Native host checks and headless mGBA 0.10.5 with its high-level BIOS passed. The loader has not been tested on a physical GBA SP or EverDrive. The owner-reported run of an earlier alpha does not qualify this ROM.
 
 | Item | SHA-256 |
@@ -72,7 +74,7 @@ On the straight route, stationary refinement remained 49 scans. The last pass us
 - [Native regression log](Native.txt) covers 1,272 guarded renders, 152,770,176 voxel comparisons, collision and edits, 371,658 optics calls, 1,120 save bit faults, 256 cold reloads and all 16,377 prefixes of a full save transaction.
 - [Mod host tests](ModHost.txt) exercise standalone compilation, independent binary fixtures, determinism, malformed inputs including repaired CRCs, duplicates and file protection. Address, bounds and undefined-behaviour sanitizers exercised 607 exact short prefixes of a one-row pack, 608 single-bit changes, long-row boundary cuts, registry capacity and 256 select/restore cycles.
 - [Emulated bank tests](ModBanks.txt) include malformed magic, unsupported API and format, an erased tail, invalid bit 15 with repaired CRC, duplicate IDs, zero to four valid packs, repeated application and restoration, preview cancellation and protected controls. The tests compare background palette RAM against actual ROM words and all sixteen used OBJ colours against stock. A desktop compiler can refuse a record that the runtime must still safely handle.
-- [Paired runs](ModPairs.txt) compared 38,400 indexed pixels at six matched moments, totalling 230,400 identical indices. Position, view, edits, equipped item, time and scale also agreed. On each pair 37,538 output pixels changed colour. Both independent 641-scan Preview shots were pixel-identical. [The comparison gallery](../../gallery/index.html) uses the measured mGBA framebuffers.
+- [Paired runs](ModPairs.txt) compared 38,400 indexed pixels at six matched moments, totalling 230,400 identical indices. Position, view, edits, equipped item, time and scale also agreed. On each pair 37,538 output pixels changed colour. Both independent 641-scan Preview shots were pixel-identical. The comparison gallery uses the measured mGBA framebuffers.
 - [Save interchange](ModSave.txt) starts with an alpha save containing one placed block, checks that switching does not mutate it, reboots into Original, removes the block under Miami, saves and loads the edit in the alpha. [Ordinary saves](save.txt) also cover fallback and protected media. No physical save was opened.
 - [Preview](lens-0.txt), [Fine at sunset](lens-2.txt), the [1,148-edit test cabin](Shelter.txt) and [cancel and mute checks](cancel.txt) passed. The new Fine shot completed in 4,409 refreshes, 73.819 emulated seconds. The earlier Ultra and Experiment full exposures remain historical evidence only.
 - The [tutorial captures](Tutorial.txt) use the two-pack output of the beginner exercise. Removing both packs and reinserting only Miami rebuilt the exact one-pack ROM without recompiling any C.

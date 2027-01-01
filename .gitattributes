@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.bin binary
+*.raw binary
+*.events -text
+*.gba binary
+*.ospk binary
+*.oscn binary
+*.sha256 text eol=lf
+SHA256SUMS text eol=lf

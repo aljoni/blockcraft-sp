@@ -1,5 +1,5 @@
 #!/bin/sh
-# Optional. The historical comparison needs the Git history bundle.
+# Optional. The historical comparison needs the world-optics-0.3.0 tag.
 # Isolate the change by rebuilding 0.3 with just the Cinema tracer.
 # Run from the project root with the same local dependencies as make.
 set -eu
@@ -32,6 +32,8 @@ if [ "${1:-}" = full ]; then
 fi
 for f in $set_names; do
     python3 -IB tools/png.py "plates/$f"
-    cmp "gallery/plates/$f.png" "../../../gallery/plates/$f.png"
+    expected=$(awk -v file="$f.png" '$2==file {print $1}' ../../../tests/plates.sha256)
+    test -n "$expected"
+    printf '%s  %s\n' "$expected" "gallery/plates/$f.png" | shasum -a 256 -c -
     echo "PASS $f"
 done

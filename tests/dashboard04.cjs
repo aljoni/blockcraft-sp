@@ -86,7 +86,7 @@ else{
       save(stem+'.json',{preset,frame:n,tick:n+1,samples:1,edits:5,verified:!(n===0&&preset==='preview'),
         emulated_cycles:123000,render_seconds:3,world_state_sha256:n===1?'equal':'other'+dir})
       if(n===4&&preset==='preview')continue
-      fs.copyFileSync('gallery/world/portico.png',path.join(root,stem+'.png'))
+      fs.copyFileSync('docs/assets/hamlet.png',path.join(root,stem+'.png'))
       fs.writeFileSync(path.join(root,stem+'.rgb555'),Buffer.alloc(76800))
     }
   }

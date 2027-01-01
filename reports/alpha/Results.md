@@ -1,5 +1,7 @@
 # Preserved alpha • Estuary qualification
 
+> Historical engineering record. Some measurements refer to original commit IDs and local artefacts excluded from the [source export](../../docs/History.md).
+
 Historical report for the alpha engine. See [the loader measurements](../Results.md) for the experimental build. The alpha video remains in the separately preserved release.
 
 Candidate SHA-256 `8efd2b49a7b8dfa2f27f976cd887d385fd93f9836632721165f07405fc46d189`. **Emulator and native qualification only.** No physical console timing or EverDrive persistence claim is made.
@@ -58,8 +60,6 @@ All five presets were run to completion with normal controller input. Preview, P
 | [Experiment](lens-4.txt) | 64 | 21.263 s | **1,357.884 s** |
 
 The last photograph used 2,457,600 primary samples and took 22 min 38 s of emulated GBA time. The full image is visible well before the last rows finish. Equivalent results for a different angle cannot be assumed. The status bar counts primary samples. Total secondary ray counts have not been measured.
-
-![First sample](../../gallery/sample4.png) ![Half developed](../../gallery/half4.png) ![Final exposure](../../gallery/finished4.png)
 
 The near tree edges, lamp highlights and waterline settle, and the stochastic illumination grain diminishes. Comparing the initial and final sunset crops changed 19,420 of 27,840 pixels in Experiment. See [crop and change statistics](Refinement.txt). It measures the magnitude of change, not photometric accuracy. The interactive gallery slider uses the original first-sample capture, including its status strip. In the three [cancellation trials](cancel.txt), B returned control to the composition state in one refresh, including during setup. This measures detection. Redrawing the finder takes more time.
 

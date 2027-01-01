@@ -1,10 +1,12 @@
 # Can the SP make a film?
 
+> Historical engineering record. Some measurements refer to original commit IDs and local artefacts excluded from the [source export](../../docs/History.md).
+
 ## Measured on the Mac
 
 The pilot established composition and cost before starting a finite 600-frame shot. Timing uses monotonic wall seconds for the host and LCD counts for emulated time. Two independent mGBA 0.10.5 processes shared an ascending queue. They ran at utility QoS with no visible emulator, no external BIOS and no mixed audio output to the host. Tests used synthetic SRAM. The worker suppresses intermediate LCD presentation while leaving display timing and the ROM active.
 
-The same [16 Film exposures](workers.json) took 9.779 s with one worker and 5.325 s with two, including process startup, output checks and publication. This is 1.636 vs 3.005 photos per second, a 1.84× speedup. Raw images and world records matched byte for byte. This short comparison does not justify an extrapolation to all cores.
+The same 16 Film exposures took 9.779 s with one worker and 5.325 s with two, including process startup, output checks and publication. This is 1.636 vs 3.005 photos per second, a 1.84× speedup. Raw images and world records matched byte for byte. This short comparison does not justify an extrapolation to all cores.
 
 | Queue | Frames | Active wall | Output/s | Total GBA exposure | Mean GBA seconds | Distinct buffers |
 |---|---:|---:|---:|---:|---:|---:|

@@ -1,32 +1,32 @@
 # OpenSP Cinema · A World Awakens
 
-The most convincing test of this film is to stop it. Pick **09390**, develop the sunrise and press **Start**. Walk down to the bridge and take a plank out. The planks, piers, lamps and cottages came from 354 edits committed by the engine. They are still there when the camera hands control back to the player.
+> Historical engineering record. Some measurements refer to original commit IDs and local artefacts excluded from the [source export](../docs/History.md).
 
-![Cold boot test](../gallery/receipt.png) ![Released into the world](../gallery/playback.png)
+The most convincing test of this film is to stop it. Pick **09390**, develop the sunrise and press **Start**. Walk down to the bridge and take a plank out. The planks, piers, lamps and cottages came from 354 edits committed by the engine. They are still there when the camera hands control back to the player.
 
 **Scope.** This is an emulator-qualified private experiment for ARM7TDMI. All scene images came from the cartridge program running under mGBA 0.10.5, through controller inputs and readback. There was no physical testing, use of personal saves, SD access, external rendering or music production. The original projects and releases remain separate. [Hardware procedure and patience warning](../docs/Hardware04.md).
 
 ## What the experiment delivered
 
-The [210-second timeline](../cinema/awakens.json) has 12 shots, 6 acts and 12,600 addressable frames at 60 fps. The [cue sheet](../media/timing.json) and [edit decisions](../cinema/edit.json) are separate. The first short is a sevenfold time compression at 12 fps with two extra title cards. Its 350 photographic images include a 34-frame four-sample lens study. Ten moving-renderer views complete the handoff. The [full animatic](../media/animatic.mp4) is at real timeline speed and 6 fps. [First Sun](../media/sunrise.mp4) is a consecutive 60 fps photographic run, 9120 through 9719. Its 600 RGB555 outputs are all distinct. One-sample Film retained fine texture, the lamps and the water at acceptable cost. The costly reference uses 128 samples per pixel.
+The [210-second timeline](../cinema/awakens.json) has 12 shots, 6 acts and 12,600 addressable frames at 60 fps. The cue sheet and [edit decisions](../cinema/edit.json) are separate. The first short is a sevenfold time compression at 12 fps with two extra title cards. Its 350 photographic images include a 34-frame four-sample lens study. Ten moving-renderer views complete the handoff. The full animatic is at real timeline speed and 6 fps. First Sun is a consecutive 60 fps photographic run, 9120 through 9719. Its 600 RGB555 outputs are all distinct. One-sample Film retained fine texture, the lamps and the water at acceptable cost. The costly reference uses 128 samples per pixel.
 
 | Moment | Source frame | What to inspect |
 |---|---:|---|
-| Before Dawn | [00000](../media/stills/00000.png) | River without the original built-in crossing |
-| Foundations | [02770](../media/stills/02770.png) | Underwater pilings, 63 committed edits |
-| First Light | [04120](../media/stills/04120.png) | Growing deck, 109 edits |
-| A Settlement | [05930](../media/stills/05930.png) | Lantern row, 198 edits |
-| Sunrise | [09390](../media/plus/09390.png) | The 128-sample reference, 354 edits |
-| Reveal | [10890](../media/stills/10890.png) | The valley from above |
-| Handoff | [12330](../media/handoff/12330.png) | Compare the [same state through the lens](../media/stills/12330.png) |
+| Before Dawn | [00000](../docs/assets/dawn.png) | River without the original built-in crossing |
+| Foundations | 02770 | Underwater pilings, 63 committed edits |
+| First Light | 04120 | Growing deck, 109 edits |
+| A Settlement | [05930](../docs/assets/hamlet.png) | Lantern row, 198 edits |
+| Sunrise | [09390](../docs/assets/bridge-photo.png) | The 128-sample reference, 354 edits |
+| Reveal | [10890](../docs/assets/valley.png) | The valley from above |
+| Handoff | 12330 | Compare the same state through the lens |
 
 Span and Hamlet are separately compiled OSPK scripts, scheduled at 22 and 84 seconds. The terrain generator omits its stock bridge only in this stage. No exposed shot depends on a preconstructed final model or a desktop image. The desktop evaluates camera splines, chooses keys, coordinates mGBA, expands channels, extracts and checks frames and encodes the results. An author can replace the entire second MiB using the [director's guide](../docs/Cinema04.md). The world is a small set. The settlement consists of two cottages, paths and planted greenery. Tracking follows keyframed targets. There is one sequence per cartridge and two builder slots. A user selects the sequence by mounting a different reel.
 
 ## Baseline and controlled changes
 
-0.3.0 tag **world-optics-0.3.0**, commit **2bd9e6df5fdd8214de7e79f7b4991b7da72be37f**. The independent [baseline rebuild](v03/rebuild.log) matched the [original checksums](v03/check.txt) including ten packs and the empty bank. SHA-256 of the 0.3 comparison ROM is **8481c7480215021dff640f38e3be4d5800eebb788d922a963b41cb4601b8f21f**. The comparison copy is under comparison/ in the complete ZIP. The [current ROM hash and all twelve packs](../SHA256SUMS) are checked again during source extraction. All ten previous pack binaries still match.
+0.3.0 tag **world-optics-0.3.0**, commit **2bd9e6df5fdd8214de7e79f7b4991b7da72be37f**. The independent baseline rebuild matched the [original checksums](v03/check.txt) including ten packs and the empty bank. SHA-256 of the 0.3 comparison ROM is **8481c7480215021dff640f38e3be4d5800eebb788d922a963b41cb4601b8f21f**. The comparison copy is under comparison/ in the complete ZIP. The [current ROM hash and all twelve packs](../SHA256SUMS) are checked again during source extraction. All ten previous pack binaries still match.
 
-The [0.3 metrics](v03/metrics.txt) and [0.4 integration run](cinema/Qualification.txt) use the same synthetic fixture. The timing unit is one LCD period, 280,896 emulated GBA cycles. Gameplay numbers count visibly changed images, excluding repeated presentations.
+The [0.3 metrics](v03/metrics.txt) and 0.4 integration run use the same synthetic fixture. The timing unit is one LCD period, 280,896 emulated GBA cycles. Gameplay numbers count visibly changed images, excluding repeated presentations.
 
 | Measurement | 0.3 | 0.4 |
 |---|---:|---:|
@@ -50,7 +50,7 @@ Two isolated comparisons distinguish engine work from scene selection.
 
 ## Memory
 
-The [link map](cinema/Link.map) and [linker limits](../src/cart.ld) cover the complete cartridge. Initialized IWRAM occupies ROM storage too.
+The link map and [linker limits](../src/cart.ld) cover the complete cartridge. Initialized IWRAM occupies ROM storage too.
 
 | Allocation in bytes | 0.3 | 0.4 | Change |
 |---|---:|---:|---:|
@@ -64,17 +64,17 @@ This leaves 16,204 EWRAM bytes, 3,416 bytes under the 26 KiB fast-section limit 
 
 ## Reproduction and failure tests
 
-The scout originally caught solid camera positions. After adjusting the path, the [final scout](cinema/Scout.txt) checked all 12,600 camera centres with zero solid contacts or refused mutations and reproduced the 252,000-byte calibration file. The release compares five logical groups on every replayed tick. It rechecks state after every exposure. A cold start to the last tick matched all 63,000 group digests. A second experiment interrupted the builder with photographs, rewound into the river and repeated the sunrise from cold boot. Two live recordings each replayed 158 controller samples. The [test log](cinema/Qualification.txt) covers deliberately changed checksums in each group, input range faults, geometry and cancellation. [Named differences](cinema/Fields.txt) are available when full states survive.
+The scout originally caught solid camera positions. After adjusting the path, the [final scout](cinema/Scout.txt) checked all 12,600 camera centres with zero solid contacts or refused mutations and reproduced the 252,000-byte calibration file. The release compares five logical groups on every replayed tick. It rechecks state after every exposure. A cold start to the last tick matched all 63,000 group digests. A second experiment interrupted the builder with photographs, rewound into the river and repeated the sunrise from cold boot. Two live recordings each replayed 158 controller samples. The test log covers deliberately changed checksums in each group, input range faults, geometry and cancellation. [Named differences](cinema/Fields.txt) are available when full states survive.
 
-The [independent 09390 test](cinema/ColdHero.txt) launched a fresh process on the sealed ROM. It matched all 1,760 state bytes and 76,800 framebuffer bytes from production. It executed 4,915,200 primary samples and measured 55,060,391,232 emulated exposure cycles, equivalent to 3,281.855 seconds. The independent worker measured 117.523 s including seek and readback. The first unsealed [pilot](cinema/Pilot.jsonl) and [128-sample test](cinema/PlusPilot.json) were calibration runs only. Their outputs are excluded from production.
+The [independent 09390 test](cinema/ColdHero.txt) launched a fresh process on the sealed ROM. It matched all 1,760 state bytes and 76,800 framebuffer bytes from production. It executed 4,915,200 primary samples and measured 55,060,391,232 emulated exposure cycles, equivalent to 3,281.855 seconds. The independent worker measured 117.523 s including seek and readback. The first unsealed pilot and 128-sample test were calibration runs only. Their outputs are excluded from production.
 
-The [frame audit](cinema/Validation.txt) checked 2,354 captures covering 1,973 different timeline indices, including comparisons. Their exposure totals represent about 6 h 25 min 31 s of GBA computation. On matching indices the serialized simulation and camera agree across available renderers. The ROM's Gameplay pass uses the ordinary moving renderer at that pose. Its lower internal resolution is visible. A real free-play handoff is separately available. This does not establish identical trajectories through arbitrary pause menus or the entire streaming world. The shot camera stays inside a fixed resident window. The [wire and clock notes](../docs/Replay04.md) define the tested boundary.
+The frame audit checked 2,354 captures covering 1,973 different timeline indices, including comparisons. Their exposure totals represent about 6 h 25 min 31 s of GBA computation. On matching indices the serialized simulation and camera agree across available renderers. The ROM's Gameplay pass uses the ordinary moving renderer at that pose. Its lower internal resolution is visible. A real free-play handoff is separately available. This does not establish identical trajectories through arbitrary pause menus or the entire streaming world. The shot camera stays inside a fixed resident window. The [wire and clock notes](../docs/Replay04.md) define the tested boundary.
 
-The [checkpoint test](cinema/Checkpoint.txt) restored a temporary 397,312-byte mGBA snapshot in a new core after 18,400 of 38,400 samples, and separately at a tick boundary. A clean replay agreed in both cases. Production uses portable frame-level retries. A power loss during an exposure costs that exposure. The [restart drill](cinema/FarmTest.txt) also recovered torn RGB data, a missing PNG and corrupt state without changing an intact record. The [offline desk](../media/index.html) supports matched comparisons at 265 positions. [Automated UI tests](cinema/Dashboard.txt) exercised the client with a DOM shim. They do not qualify layout on every browser.
+The [checkpoint test](cinema/Checkpoint.txt) restored a temporary 397,312-byte mGBA snapshot in a new core after 18,400 of 38,400 samples, and separately at a tick boundary. A clean replay agreed in both cases. Production uses portable frame-level retries. A power loss during an exposure costs that exposure. The restart drill also recovered torn RGB data, a missing PNG and corrupt state without changing an intact record. The offline desk supports matched comparisons at 265 positions. [Automated UI tests](cinema/Dashboard.txt) exercised the client with a DOM shim. They do not qualify layout on every browser.
 
 ## Decision for the next cut
 
-The [presentation A/B](cinema/Presentation04.json) compared the same three Film frames with normal LCD work and suppressed presentation in the direct mGBA core. Host time fell from 1.957 to 1.695 seconds and both buffers and states matched. No graphical emulator was launched. Two workers delivered 1.84× one-worker throughput on 16 dispersed Film frames. The consecutive sunrise took 167.23 wall seconds for 2.63 hours of emulated exposure. [All scene timings, short-job estimates and full projections](cinema/Feasibility.md) distinguish those measurements from extrapolations.
+The presentation A/B compared the same three Film frames with normal LCD work and suppressed presentation in the direct mGBA core. Host time fell from 1.957 to 1.695 seconds and both buffers and states matched. No graphical emulator was launched. Two workers delivered 1.84× one-worker throughput on 16 dispersed Film frames. The consecutive sunrise took 167.23 wall seconds for 2.63 hours of emulated exposure. [All scene timings, short-job estimates and full projections](cinema/Feasibility.md) distinguish those measurements from extrapolations.
 
 Use Film for movement. Budget approximately **1.16 hours** at two-worker benchmark throughput for 12,600 Film frames. Use Ultra selectively for focus changes and retain Experiment+ for hero prints. At the single measured sunrise cost, Experiment+ throughout would be about 17.17 Mac days on one worker. No such job is pending.
 
