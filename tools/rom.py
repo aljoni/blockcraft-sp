@@ -46,7 +46,7 @@ if __name__=='__main__':
         r=pack(Path(sys.argv[2]).read_bytes())
         if len(r)!=262144 or r[-48:]!=b'\xff'*48:
             sys.exit("engine exceeds the reserved cartridge area")
-        r[-48:-32]=b"OpenSP/ROMBANK/1"
+        r[-48:-32]=b"OpenSP/ROMBANK/2"
         r[-32:]=hashlib.sha256(r[:-32]).digest()
         r.extend(b'\xff'*262144)
         target.write_bytes(r)

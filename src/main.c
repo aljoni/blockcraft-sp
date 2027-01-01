@@ -160,7 +160,7 @@ static void pauseMenu(void){
             if(n==6)sfxOn^=1;
             if(n==7)stats^=1;
             if(n==8)clean^=1;
-            if(n==9){home();loadMap();return;}
+            if(n==9){home();loadMap();scriptsReset();return;}
             if(n==10)modMenu();
         }
         fx(SWAP,0);
@@ -207,11 +207,15 @@ static void play(void){
         while(last!=now){
             last++;int k=heldHistory[last&255];
             if(stepPlayer(k,last==old+1?press:0))dirty=1;
+            if(liveScripts)scriptsStep();
         }
         if(notice&&(int)(now-messageEnd)>=0){notice=0;dirty=1;}
         if(press&(B|A)){
             int build=!(press&B);notice=0;
-            if(interact(!build&&(input&R)?2:build))notice=build?4:5;
+            if(interact(!build&&(input&R)?2:build)){
+                notice=build?4:5;
+                if(liveScripts)scriptsEdit(build,lastMaterial);
+            }
             dirty=1;messageEnd=now+60;
         }
         meter[7]=cycles()-start;
@@ -225,6 +229,7 @@ static void play(void){
             meter[6]=cycles()-start;overlay();meter[38]=cycles()-start-meter[6];worldFlip(3,cam.phase);
             meter[5]++;meter[21]=3;settle=meter[1];continue;
         }
+        if(pendingPalette)refreshEffects();
         if(!refine&&now-settle>5){refine=2;col=0;started=settle;}
         if(refine==1||refine==2){
             start=cycles();

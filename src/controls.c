@@ -1,5 +1,5 @@
 #include "game.h"
-int vy,grounded,wet,notice;
+int lastMaterial,vy,grounded,wet,notice;
 static int stride;
 void home(void){
     int x,y,z;worldSpawn(game.seed,&x,&y,&z);
@@ -77,7 +77,8 @@ int interact(int build){
         if(!notice)notice=2;
         return 0;
     }
-    fx(build?PLACE:BREAK,build?m:h.m);return 1;
+    lastMaterial=build?m:h.m;
+    fx(build?PLACE:BREAK,lastMaterial);return 1;
 }
 void locate(void){
     if(game.x<HALF)game.x=HALF;

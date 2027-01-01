@@ -22,14 +22,23 @@ build/divide.o: src/runtime.s | build
 	$(CC) $(ARM) -c $< -o $@
 BASE = build/boot.o build/hw.o build/paint.o build/runtime.o build/divide.o
 OBJ = $(BASE) $(addprefix build/,main.o controls.o world.o audio.o save.o)
-OBJ += build/camera.o build/tracer.o build/mods.o build/modmenu.o
+OBJ += build/camera.o build/tracer.o build/mods.o build/modmenu.o build/vm.o
 build/opensp.elf: $(OBJ) src/cart.ld
 	$(LINK) $(OBJ) -o $@ -Map=build/opensp.map
 build/empty.gba: build/opensp.elf tools/rom.py
 	python3 -IB tools/rom.py --loader $< $@
 build/Miami-Nights.ospk: mods/miami-nights/manifest.json mods/miami-nights/palette.json tools/modpack.py | build
 	python3 -IB tools/modpack.py compile mods/miami-nights -o $@ --force
-$(ROM): build/empty.gba build/Miami-Nights.ospk tools/modpack.py
+SCRIPT_TOOLS = tools/ospc.py tools/bytecode.py tools/modpack.py
+build/Pulse.ospk: mods/pulse/init.lua mods/pulse/manifest.json $(SCRIPT_TOOLS) | build
+	python3 -IB tools/ospc.py compile mods/pulse -o $@ --force
+build/Signal.ospk: mods/signal/init.lua mods/signal/manifest.json $(SCRIPT_TOOLS) | build
+	python3 -IB tools/ospc.py compile mods/signal -o $@ --force
+PACKS = build/Miami-Nights.ospk build/Pulse.ospk build/Signal.ospk
+$(ROM): build/empty.gba $(PACKS) $(SCRIPT_TOOLS)
+	python3 -IB tools/modpack.py repack $< $(PACKS) -o $@ --force
+	python3 -IB tools/rom.py $@
+build/palette.gba: build/empty.gba build/Miami-Nights.ospk tools/modpack.py
 	python3 -IB tools/modpack.py repack $< build/Miami-Nights.ospk -o $@ --force
 	python3 -IB tools/rom.py $@
 milestones/01-Cube.gba: $(BASE) build/cube.o src/cart.ld tools/rom.py
@@ -73,10 +82,41 @@ exposures: all build/suite
 
 build/mod-play: tests/mod_play.c tests/suite.c tests/core.h build/art.inc .local/libmgba.a
 	$(CC) $(MGBA) -Ibuild $< .local/libmgba.a -framework CoreFoundation -o $@
-mod-test: all
-	$(CC) $(SAN) -fsanitize=address tests/mod_registry.c src/mods.c -o build/mod-registry
+mod-test: all build/palette.gba
+	$(CC) $(SAN) -fsanitize=address tests/mod_registry.c src/mods.c src/vm.c -o build/mod-registry
 	build/mod-registry
 	python3 -IB tests/mod_tool.py
 mod-check: mod-test build/mod-play
 	sh tools/mod-check.sh
 .PHONY: mod-test mod-check
+
+build/vmtrace: tests/vmtrace.c src/vm.c src/mods.c src/vm.h src/mods.h | build
+	$(CC) $(SAN) -fsanitize=address tests/vmtrace.c src/mods.c src/vm.c -o $@
+build/script-play: tests/script_play.c tests/suite.c tests/core.h build/art.inc .local/libmgba.a
+	$(CC) $(MGBA) -Ibuild $< .local/libmgba.a -framework CoreFoundation -o $@
+script-test: all build/vmtrace
+	mkdir -p build/hostile
+	python3 -IB tests/compiler.py
+	python3 -IB tests/script_cases.py
+	$(CC) $(SAN) -fsanitize=address tests/script_registry.c src/mods.c src/vm.c -o build/hostile/registry
+	python3 -IB tests/script_banks.py build/hostile/registry
+	$(CC) $(SAN) -fsanitize=address tests/scheduler.c src/mods.c src/vm.c -o build/scheduler
+	build/scheduler
+	python3 -IB tests/reference_vm.py
+.PHONY: script-test
+
+script-check: script-test build/script-play
+	mkdir -p gallery/script build/script
+	build/script-play fixtures >reports/ScriptBanks.txt
+	build/script-play >reports/ScriptPairs.txt
+	build/script-play film >reports/ScriptDemo.txt
+	python3 -IB tools/png.py $(addprefix script/,pulse-off pulse-on signal bridge pink flare base lit photo)
+	sh tools/script-film.sh >reports/Film.txt
+.PHONY: script-check
+build/legacy: tests/legacy.c tests/suite.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+LOADER_ROM ?= .local/loader-release/OpenSP-ModLoader-0.1.0.gba
+legacy-check: all build/legacy
+	test "$$(shasum -a 256 "$(LOADER_ROM)" | cut -c1-64)" = "$$(head -1 reports/loader/Release.sha256 | cut -c1-64)"
+	build/legacy "$(LOADER_ROM)" >reports/ScriptSave.txt
+.PHONY: legacy-check

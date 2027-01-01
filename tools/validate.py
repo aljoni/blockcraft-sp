@@ -28,7 +28,8 @@ class Links(HTMLParser):
 
 for md in [Path("README.md"), *Path("reports").rglob("*.md"),
            *Path("docs").glob("*.md"), *Path("mods").rglob("*.md")]:
-    for ref in re.findall(r"\]\(([^)]+)\)", md.read_text()):
+    prose = re.sub(r"\x60[^\x60\n]*\x60", "", md.read_text())
+    for ref in re.findall(r"\]\(([^)]+)\)", prose):
         link(md, ref)
 for html in Path("gallery").glob("*.html"):
     Links().feed(html.read_text())
@@ -57,10 +58,27 @@ rom = Path("OpenSP.gba").read_bytes()
 empty = Path("build/empty.gba").read_bytes()
 pack = Path("build/Miami-Nights.ospk").read_bytes()
 assert pack == modpack.compile_pack("mods/miami-nights")
-assert modpack.repackage(rom, []) == empty and modpack.repackage(empty, [pack]) == rom
+scripts = [Path("build/"+name+".ospk").read_bytes() for name in ("Pulse", "Signal")]
+assert modpack.repackage(rom, []) == empty and modpack.repackage(empty, [pack]+scripts) == rom
+import ospc
+assert [ospc.compile_mod("mods/"+name) for name in ("pulse", "signal")] == scripts
+shots = {p.stem: pixels(p) for p in Path("gallery/script").glob("*.png")}
+assert len(shots)==9 and shots["pulse-on"] != shots["pulse-off"]
+for a,b in (("bridge","pink"), ("base","lit")):
+    magenta = bytes((255,0,255))
+    pink = sum(shots[b][i:i+3]==magenta for i in range(0,len(shots[b]),3))
+    assert pink > 100 and shots[a]!=shots[b], (b,pink)
+    print(b,pink,"pink pixels in emulated LCD output")
+assert shots["flare"].count(bytes((255,255,99))) > 500
+for name in ("ScriptHost", "ScriptBanks", "ScriptPairs", "ScriptDemo", "ScriptSave"):
+    log = Path("reports/"+name+".txt").read_text()
+    assert "PASS" in log and "failed" not in log.lower()
+assert "30/30" in Path("reports/ScriptHost.txt").read_text()
+assert "identical Mode 3" in Path("reports/ScriptPairs.txt").read_text()
+assert "four scripts under overload" in Path("reports/ScriptBanks.txt").read_text()
 assert len(modpack.compile_pack("mods/starter")) == 608
 report = Path("reports/Results.md").read_text()
-for data in (empty, rom, pack):
+for data in (empty, rom, pack, *scripts):
     assert hashlib.sha256(data).hexdigest() in report
 assert hashlib.sha256(rom).hexdigest() in Path("reports/Cartridge.txt").read_text()
 for log in ["ModHost", "ModBanks", "ModPairs", "ModSave", "Native", "save"]:

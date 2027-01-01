@@ -39,7 +39,7 @@ class ModTools(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.empty = Path("build/empty.gba").read_bytes()
-        cls.demo = Path("OpenSP.gba").read_bytes()
+        cls.demo = Path("build/palette.gba").read_bytes()
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(dir="build")
@@ -120,7 +120,7 @@ class ModTools(unittest.TestCase):
         demo = self.dir / "Demo.gba"
         self.assertIn("61568", cli("compile", "mods/miami-nights", "-o", pack))
         self.assertIn("Miami Nights", cli("inspect", pack))
-        cli("repack", "OpenSP.gba", "-o", blank)
+        cli("repack", "build/palette.gba", "-o", blank)
         self.assertEqual(blank.read_bytes(), self.empty)
         cli("repack", blank, pack, "-o", demo)
         self.assertEqual(demo.read_bytes(), self.demo)

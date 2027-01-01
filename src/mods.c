@@ -1,5 +1,6 @@
 // Data only. The registry stores ROM references, never pointers supplied by packs.
 #include "mods.h"
+#include "vm.h"
 #if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
 #error "Memory-mapped RGB555 requires a little-endian target"
 #endif
@@ -36,7 +37,7 @@ static int intact(const uint8_t *p, unsigned length) {
         }
         if (!part) top=0;
     }
-    return !(top&0x80008000u) && ~c==get32(p+124);
+    return (p[10]==2 || !(top&0x80008000u)) && ~c==get32(p+124);
 }
 
 static int field(const uint8_t *p, int id) {
@@ -62,35 +63,58 @@ static int field(const uint8_t *p, int id) {
 
 static int valid(const uint8_t *p, size_t available) {
     if (available<MOD_HEADER || get32(p)!=0x4b50534fu || get16(p+4)!=1 ||
-        get16(p+6)!=MOD_HEADER || get16(p+8)!=1 || get16(p+10)!=1 ||
-        get16(p+18)!=MOD_COLORS || p[23] || get32(p+120)) return 0;
-    unsigned frames=get16(p+MOD_FRAMES);
+        get16(p+6)!=MOD_HEADER || p[23] || get32(p+120)) return 0;
     uint32_t length=get32(p+12);
-    if ((frames!=1 && frames!=128) || length!=frames*MOD_COLORS*2 ||
-        length>available-MOD_HEADER) return 0;
-    if (!field(p+MOD_ID,1) || !field(p+MOD_NAME,0) || !field(p+MOD_AUTHOR,0)) return 0;
-    return intact(p,length);
+    unsigned kind=get16(p+10);
+    if (length>available-MOD_HEADER || get16(p+8)!=kind || !field(p+MOD_ID,1) ||
+        !field(p+MOD_NAME,0) || !field(p+MOD_AUTHOR,0)) return 0;
+    if (kind==2) {
+        if (get32(p+16) || length>816 || (length&3)) return 0;
+        unsigned dots=0;
+        for (int j=0;j<32;j++) dots+=p[MOD_ID+j]=='.';
+        return dots==1 && intact(p,length) && vmValid(p+MOD_HEADER,length);
+    }
+    unsigned frames=get16(p+MOD_FRAMES);
+    return kind==1 && get16(p+18)==MOD_COLORS && (frames==1 || frames==128) &&
+           length==frames*MOD_COLORS*2 && intact(p,length);
 }
 
-static int duplicate(const ModRegistry *r, const uint8_t *p) {
-    for (unsigned i=0; i<r->count; ++i) {
-        unsigned j=0;
-        while (j<32 && p[MOD_ID+j]==r->packs[i][MOD_ID+j]) ++j;
-        if (j==32) return 1;
-    }
+static int same(const uint8_t *a,const uint8_t *b) {
+    for (unsigned j=0;j<32;j++) if (a[j]!=b[j]) return 0;
+    return 1;
+}
+static int contains(const uint8_t *const *list,unsigned count,const uint8_t *id) {
+    for (unsigned i=0;i<count;i++) if (same(list[i]+MOD_ID,id)) return 1;
     return 0;
 }
-
+static int resolved(const ModRegistry *r,const uint8_t *p) {
+    if (contains(r->packs,r->count,p+MOD_ID) ||
+        contains(r->scripts,r->scriptCount,p+MOD_ID)) return 0;
+    const uint8_t *payload=p+MOD_HEADER;
+    for (unsigned j=0;j<payload[14];j++) {
+        const uint8_t *id=payload+32+32*j;
+        if ((j && same(id,id-32)) || !contains(r->packs,r->count,id)) return 0;
+    }
+    return 1;
+}
 void modsScan(ModRegistry *r, const uint8_t *bank, size_t bytes) {
     *r=(ModRegistry){0};
     if (!bank || ((uintptr_t)bank&3)) return;
+    const uint8_t *pending[MOD_SLOTS];
+    unsigned count=0;
     for (size_t at=0; at<MOD_SLOTS*MOD_SLOT_BYTES && at<bytes; at+=MOD_SLOT_BYTES) {
         const uint8_t *p=bank+at;
         size_t n=bytes-at;
         if (n>MOD_SLOT_BYTES) n=MOD_SLOT_BYTES;
         if (n>=4 && get32(p)==UINT32_MAX) continue;
-        if (!valid(p,n) || duplicate(r,p)) ++r->rejected;
+        if (!valid(p,n)) ++r->rejected;
+        else if (p[10]==2) pending[count++]=p;
+        else if (contains(r->packs,r->count,p+MOD_ID)) ++r->rejected;
         else r->packs[r->count++]=p;
+    }
+    for (unsigned i=0;i<count;i++) {
+        if (resolved(r,pending[i])) r->scripts[r->scriptCount++]=pending[i];
+        else ++r->rejected;
     }
 }
 

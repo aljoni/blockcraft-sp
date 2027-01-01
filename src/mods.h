@@ -10,7 +10,8 @@ enum {
 };
 typedef struct {
     const uint8_t *packs[MOD_SLOTS];
-    uint8_t count, rejected, active;
+    const uint8_t *scripts[MOD_SLOTS];
+    uint8_t count, rejected, active, scriptCount;
 } ModRegistry;
 
 // Scan a bounded ROM window. Isolated invalid slots and later duplicates are skipped.

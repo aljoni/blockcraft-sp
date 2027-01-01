@@ -69,7 +69,7 @@ static void trials(void) {
 }
 
 static void browse(void) {
-    launch("OpenSP.gba",1,0);
+    launch("build/palette.gba",1,0);
     palette(-1);
     menu(0);tap(UP);run(0,8);snap("mods-camp");tap(A);until(10,130);run(0,4);
     unsigned frozen=probe(20);
@@ -123,7 +123,7 @@ static void jumpTime(int steps) {
     tap(B);until(5,40);run(0,84);
 }
 static void paired(int custom) {
-    launch("OpenSP.gba",1,0);rack();tap(RIGHT);tap(LEFT);
+    launch("build/palette.gba",1,0);rack();tap(RIGHT);tap(LEFT);
     // Return to Original. Commit one final step
     // in the custom trial and wait the same number of scans on the stock run.
     tap(custom?RIGHT:0);apply(custom);
@@ -149,16 +149,16 @@ static void savePair(const char *alpha) {
     rom=alpha;opening();begin(A);run(R|DOWN,45);run(0,90);
     tap(A);run(0,90);assert(probe(18)==1);saveGame();closeCore();
     unsigned char snapshot[32768];memcpy(snapshot,ram,sizeof ram);
-    launch("OpenSP.gba",1,0);assert(probe(13)==1 && probe(18)==1);
+    launch("build/palette.gba",1,0);assert(probe(13)==1 && probe(18)==1);
     rack();tap(RIGHT);apply(1);closeCore();assert(!memcmp(snapshot,ram,sizeof ram));
-    launch("OpenSP.gba",1,0);assert(probe(13)==1 && probe(18)==1);palette(-1);
+    launch("build/palette.gba",1,0);assert(probe(13)==1 && probe(18)==1);palette(-1);
     rack();tap(RIGHT);apply(1);tap(B);run(0,90);assert(!probe(18));saveGame();closeCore();
     rom=alpha;opening();assert(probe(13)==1);begin(A);assert(!probe(18));closeCore();
     puts("PASS synthetic SRAM round trip, session selection reset and no writes during switching");
 }
 
 static void speed(int custom) {
-    launch("OpenSP.gba",1,0);rack();tap(custom?RIGHT:0);apply(custom);palette(custom?0:-1);
+    launch("build/palette.gba",1,0);rack();tap(custom?RIGHT:0);apply(custom);palette(custom?0:-1);
     record(RIGHT,256,"turn");run(0,90);
     record(R|UP,58,"tilt up");run(0,90);
     record(LEFT,256,"open sky");run(0,90);

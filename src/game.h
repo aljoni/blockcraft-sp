@@ -3,7 +3,7 @@
 #include "paint.h"
 #include "save.h"
 #include "audio.h"
-extern int vy, grounded, wet, notice;
+extern int lastMaterial,vy, grounded, wet, notice;
 void fresh(unsigned seed);
 void home(void);
 int stepPlayer(unsigned held,unsigned edge);

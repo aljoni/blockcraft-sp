@@ -1,0 +1,23 @@
+// Round-trip a disposable two-generation world through the actual 0.1.0 ROM.
+#define main oldTests
+#include "suite.c"
+#undef main
+
+int main(int argc,char **argv) {
+    assert(argc==2);memset(ram,255,sizeof ram);
+    rom=argv[1]; opening();begin(A);
+    run(R|DOWN,45);run(0,84);tap(A);run(0,92);assert(probe(18)==1);
+    saveGame();closeCore();
+    unsigned char copy[32768];memcpy(copy,ram,sizeof copy);
+    rom="OpenSP.gba";opening();begin(A);
+    assert(probe(13)==1 && probe(18)==1 && probe(45)==2);
+    menu(0);tap(UP);tap(A);until(10,130);run(0,6);
+    tap(RIGHT);tap(RIGHT);tap(A);tap(RIGHT);tap(A);tap(B);until(2,30);
+    tap(B);until(5,40);run(0,150);assert(probe(46)==3 && probe(47)==1);
+    tap(B);run(0,90);assert(!probe(18));
+    void *mem=NULL;assert(g->savedataClone(g,&mem)==sizeof ram);
+    assert(!memcmp(copy,mem,sizeof ram));free(mem);
+    saveGame();closeCore();
+    rom=argv[1];opening();begin(A);assert(probe(13)==1 && !probe(18));closeCore();
+    puts("PASS 0.1.0 edit -> 0.2.0 active scripts unchanged SRAM until Save World -> 0.1.0 reload");
+}

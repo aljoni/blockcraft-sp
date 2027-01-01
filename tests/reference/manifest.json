@@ -1,0 +1,8 @@
+{
+  "id": "lab:arithmetic",
+  "name": "Arithmetic and schedule probe",
+  "author": "OpenSP",
+  "version": "1.0.0",
+  "type": "script",
+  "api": 1
+}

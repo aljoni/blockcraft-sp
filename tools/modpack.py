@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenSP Mod Loader 0.1.0. Offline compiler, inspector and ROM packager."""
+"""OpenSP Scripting 0.2.0. Offline compiler, inspector and ROM packager."""
 import argparse
 import hashlib
 import json
@@ -10,10 +10,13 @@ import struct
 import sys
 import tempfile
 import zlib
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+if __name__ == '__main__':
+    sys.modules['modpack'] = sys.modules[__name__]
 
 BANK, SLOT, LIMIT = 262144, 65536, 4
 HEADER = struct.Struct("<4sHHHHIHHBBB1x32s32s32s4xI")
-ABI = b"OpenSP/ROMBANK/1"
+ABI = b"OpenSP/ROMBANK/2"
 SEGMENT = r"[a-z](?:[a-z0-9-]*[a-z0-9])?"
 IDENT = re.compile(SEGMENT + r"(?:\." + SEGMENT + r")+")
 LABEL = re.compile(r"[a-zA-Z0-9 +./'!#-]+")
@@ -96,6 +99,9 @@ def compile_pack(directory):
 def decode(data):
     require(len(data) >= 128, "short pack header")
     magic, fmt, size, api, kind, length, frames, width, *rest = HEADER.unpack_from(data)
+    if kind == 2:
+        import bytecode
+        return bytecode.verify(data)
     require((magic, fmt, size, api, kind) == (b"OSPK", 1, 128, 1, 1), "incompatible pack header")
     require(not data[23] and data[120:124] == bytes(4), "reserved field is nonzero")
     require(frames in (1, 128) and width == 240 and length == frames * 480 and
@@ -111,7 +117,7 @@ def decode(data):
 
 def engine(rom):
     require(len(rom) == BANK * 2 and rom[BANK-48:BANK-32] == ABI,
-            "expected a 512 KiB OpenSP Mod Loader ROM, bank ABI 1")
+            "expected a 512 KiB OpenSP Mod Loader ROM, bank ABI 2")
     require(hashlib.sha256(rom[:BANK-32]).digest() == rom[BANK-32:BANK],
             "engine checksum mismatch")
     return rom[:BANK]
@@ -121,8 +127,12 @@ def repackage(rom, packs):
     require(len(packs) <= LIMIT, "at most four packs")
     data = bytearray(engine(rom))
     used = set()
-    for p in packs:
-        key = decode(p)["id"]
+    metadata = [decode(p) for p in packs]
+    palettes = {m["id"] for m in metadata if m["type"] == "palette"}
+    for p, m in zip(packs, metadata):
+        key = m["id"]
+        for dep in m.get("requires", []):
+            require(dep in palettes, f"{key} missing palette dependency {dep}")
         require(key not in used, f"duplicate pack id {key}")
         used.add(key)
         data.extend(p.ljust(SLOT, b"\xff"))
@@ -158,6 +168,10 @@ def write(path, data, inputs, force, extension):
 
 def describe(p):
     m = decode(p)
+    if m["type"] == "script":
+        import bytecode
+        print(bytecode.describe(p))
+        return
     print(f"{m['id']}  {m['name']} by {m['author']}  v{m['version']}  API 1 palette  "
           f"{p[16]} frame(s), {len(p)-128} payload + 128 header = {len(p)} bytes")
 
