@@ -1,0 +1,12 @@
+OpenSP.gba: OK
+build/Miami-Nights.ospk: OK
+build/Pulse.ospk: OK
+build/Signal.ospk: OK
+build/Living-Lights.ospk: OK
+build/Architect.ospk: OK
+build/Terraform.ospk: OK
+build/Tides.ospk: OK
+build/Alpine.ospk: OK
+build/Archipelago.ospk: OK
+build/Afterglow.ospk: OK
+build/empty.gba: OK
