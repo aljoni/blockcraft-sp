@@ -1,0 +1,12 @@
+Title after 277 scans, world init incl. progress 63173801 cycles, storage 0
+build/palette.gba registered 1 skipped 0 selected 0 discovery 632493 cycles
+Mods ready in 36 scans including 3 settling scans
+turn LCD=256 polls=256 new_draws=52 changed=52 changed_Hz=12.13 firstChanged=7 maxGap=7 mean/maxRender=1148000/1275465 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.370%
+tilt up LCD=58 polls=58 new_draws=13 changed=13 changed_Hz=13.39 firstChanged=6 maxGap=6 mean/maxRender=907185/1204781 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.375%
+open sky LCD=256 polls=256 new_draws=59 changed=50 changed_Hz=11.67 firstChanged=5 maxGap=5 mean/maxRender=925536/1158360 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.371%
+tilt down LCD=94 polls=94 new_draws=20 changed=20 changed_Hz=12.71 firstChanged=5 maxGap=6 mean/maxRender=1043206/1279151 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.374%
+ground LCD=256 polls=256 new_draws=71 changed=71 changed_Hz=16.57 firstChanged=6 maxGap=6 mean/maxRender=736911/1133218 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.374%
+walk LCD=200 polls=200 new_draws=34 changed=34 changed_Hz=10.15 firstChanged=7 maxGap=7 mean/maxRender=1234047/1393464 peakSim=100318 peakStreamBatch=249036 chunks=16 audio=0.377%
+swim LCD=200 polls=200 new_draws=60 changed=60 changed_Hz=17.92 firstChanged=6 maxGap=6 mean/maxRender=607311/1051889 peakSim=67040 peakStreamBatch=229316 chunks=24 audio=0.394%
+riverbed LCD=256 polls=256 new_draws=78 changed=78 changed_Hz=18.20 firstChanged=4 maxGap=6 mean/maxRender=626700/1278124 peakSim=18285 peakStreamBatch=0 chunks=0 audio=0.369%
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408

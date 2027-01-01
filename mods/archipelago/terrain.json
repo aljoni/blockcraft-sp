@@ -1,0 +1,16 @@
+{
+    "description":"Sand spits and green islands",
+    "source":"islands.terrain",
+    "boundary":"ocean",
+    "seed":7565,
+    "seaLevel":6,
+    "trees":90,
+    "scale":20,
+    "offset":1,
+    "snow":22,
+    "cliff":14,
+    "smoothing":1,
+    "beach":2,
+    "water":true,
+    "caves":true
+}

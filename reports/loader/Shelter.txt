@@ -1,0 +1,7 @@
+Synthetic construction fixture contains 1148 absolute overrides including air.
+Title after 304 scans, world init incl. progress 70505674 cycles, storage 1
+shelter at scan 467  state 5  pos 1025.50 14.00 1019.50  view 1016 -26  edits 1148  step 1
+shelter-focus at scan 733  state 6  pos 1025.50 14.00 1019.50  view 1016 -26  edits 1148  step 1
+shelter-print at scan 5069  state 9  pos 1025.50 14.00 1019.50  view 1016 -26  edits 1148  step 1
+Development 72.45s
+Deepest stack words, system 1208 of 5632 bytes  IRQ 100 of 408

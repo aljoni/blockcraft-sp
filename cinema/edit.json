@@ -1,0 +1,5 @@
+{
+ "animatic":{"fps":[6,1],"cuts":[["animatic",0,12240,10],["handoff",12240,12600,10]],"label":"Full timeline . 6 fps . Preview then gameplay"},
+ "sunrise":{"fps":[60,1],"cuts":[["sunrise",9120,9720,1]],"label":"First sun . Film . 60 fps . Real time"},
+ "awakens":{"fps":[12,1],"cuts":[["story",0,7945,35],["pull",7945,9135,35],["story",9135,12250,35],["handoff",12250,12600,35]],"label":"Seven times timeline speed . 12 fps . Film and Ultra then gameplay"}
+}

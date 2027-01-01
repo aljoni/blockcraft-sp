@@ -13,3 +13,14 @@ The trailer uses “The Way It Is” by Zane Little Music, dedicated to the
 public domain under CC0 1.0. The track is separate from the game.
 https://opengameart.org/content/the-way-it-is
 https://creativecommons.org/publicdomain/zero/1.0/
+
+Local experimental modifications to the licensed alpha
+OpenSP Mod Loader 0.1.0 adds a data-only ROM bank, a palette compiler,
+an in-game browser, the Miami Nights content pack and automated tests.
+The original project's Apache License, Version 2.0 applies to the extension.
+The historical trailer and music master are excluded from this package.
+
+OpenSP Scripting 0.2.0 adds the OSVM interpreter, scheduler, desktop compiler,
+Pulse and Signal packs, validation, documentation and local test tooling.
+These modifications are also under Apache 2.0. No Lua runtime is included.
+The demonstration captures in-game audio from this build. See docs/Dependencies.md.

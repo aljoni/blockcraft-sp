@@ -1,0 +1,28 @@
+PASS walking, strafing, yaw wrap, pitch clamps, jump and ceiling, step and wall collision, water and safe spawn
+PASS four world corners, legal edge reloads, movement limits, immutable floor
+PASS four cardinal pick directions at all scales, reach, water skip, top and underside, self-intersection, place and break
+PASS 64 mixed deltas, cold reconstruction and eviction, replacement, full 4080-edit cap, refund and reuse
+PASS 1272 guarded renders, scales 1/2/3, pitches +/-128, underground through above ceiling, whole vs split identity
+seed 00000000 spawn-region FNV-1a 07108d85
+seed 00000001 spawn-region FNV-1a b9c33311
+seed ffffffff spawn-region FNV-1a f5696c3a
+seed 00000011 spawn-region FNV-1a 37df98d4
+seed 012fa908 spawn-region FNV-1a 1cc12464
+seed 725d1433 spawn-region FNV-1a 4b026fd6
+seed 80000000 spawn-region FNV-1a 1bdde584
+seed 00001079 spawn-region FNV-1a ff41b24f
+Eight 128x128x24 spawn-region material counts: 1587076 94038 139379 1180753 31128 20918 2879 16127 424 0 1868 32 13 36059 13822 21212
+Radius-50 sweep: 152770176 cached voxel comparisons.
+PASS 13049314 checks. Seed separation, bounds, cache/top, reversals, edits, bridge, cave and spawn.
+PASS known CRC vector, locked demos, unsupported versions, changed and unstable SRAM
+PASS 1120 single-bit faults across both short records, semantic violations with valid CRC, both slots damaged
+PASS dropped first and last write, capacity, sequence wrap, 256 cold reloads, 16364-byte payload
+PASS virgin, 101 byte prefixes including final commit
+PASS full 4080-edit transaction, 16377 byte prefixes including final commit
+Sun / external blocker / local lamp: 59 21 48 (sum of RGB555 channels)
+Water / reflected clay / changed bed: 5e6a 3589 39aa
+Off-axis clay / snow: direct unchanged, experimental sums 2028 2097
+5.5 block plane 38400 rays, mean 0.0009760 max 0.0043745 blocks vs analytical range
+Submerged changing ceiling, steep 14c4 / 3566, shallow 41e5 / 41e5
+PASS mode separation, centre pinhole optics, plane Z, normals, ID, occlusion, submerged interface and 128 spp repeatability
+Optics 524520 pixel calls, deterministic, mutable lamp, pitch and parameter boundaries pass. Spawn e71cd194

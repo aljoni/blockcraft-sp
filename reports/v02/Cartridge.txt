@@ -1,0 +1,5 @@
+ID 2OSP / SRAM_V113 offset 00000164
+header OK, complement 38, 524288 bytes, SHA-256 abeb6b10abd470d24f8f8e43d0340b406266b9681a7c1303818f14970a4a425a
+ 8000000  8000000    33200     4 .text
+ 3000000  8033200     485c     4 .iwram
+ 2000000  2000000    3b1fc     4 .bss

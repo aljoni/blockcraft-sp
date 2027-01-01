@@ -1,0 +1,30 @@
+ 8000000  8000000    33200     4 .text
+ 3000000  8033200     485c     4 .iwram
+ 3004724  8037924      124     4         build/mods.o:(.iwram.mods)
+ 2000000  2000000    3b1fc     4 .bss
+ 200137c  200137c        4     4         build/controls.o:(.bss.lastMaterial)
+ 203af80  203af80      248     4         build/modmenu.o:(.bss.scripts)
+ 203b1c8  203b1c8       24     4         build/modmenu.o:(.bss.mods)
+ 203b1ec  203b1ec        4     4         build/modmenu.o:(.bss.liveScripts)
+ 203b1f0  203b1f0        4     4         build/modmenu.o:(.bss.pendingPalette)
+ 203b1f4  203b1f4        4     4         build/modmenu.o:(.bss.currentEffects)
+ 203b1f8  203b1f8        4     4         build/modmenu.o:(.bss.shownPhase)
+src/vm.c:17:vmValid	152	static
+src/vm.c:87:vmSet	32	static
+src/vm.c:103:vmEvent	8	static
+src/vm.c:173:vmTick	216	static
+src/modmenu.c:36:scriptsReset	40	static
+src/modmenu.c:41:scriptsEdit	0	static
+src/modmenu.c:44:scriptsStep	48	static
+src/modmenu.c:79:refreshEffects	24	static
+src/modmenu.c:64:composite	40	static
+src/modmenu.c:91:discoverMods	24	static
+src/modmenu.c:101:worldFlip	16	static
+src/modmenu.c:108:modsStatus	0	static
+src/modmenu.c:190:modMenu	192	static
+src/mods.c:100:modsScan	80	static
+src/mods.c:9:get32	0	static
+src/mods.c:121:modSelect	0	static
+src/mods.c:127:modColors	0	static
+src/mods.c:43:field	32	static
+src/mods.c:16:intact	1056	static

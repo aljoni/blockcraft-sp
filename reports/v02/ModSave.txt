@@ -1,0 +1,13 @@
+Licensed alpha SHA-256 8efd2b49a7b8dfa2f27f976cd887d385fd93f9836632721165f07405fc46d189
+Peer ROM .local/preserved/OpenSP.gba
+Title after 270 scans, world init incl. progress 61841654 cycles, storage 0
+verified at scan 693  state 2  pos 1024.50 12.00 1024.50  view 48 -128  edits 1  step 2
+Title after 278 scans, world init incl. progress 63673428 cycles, storage 1
+build/palette.gba registered 1 skipped 0 selected 0 discovery 626089 cycles
+Mods ready in 30 scans including 3 settling scans
+Title after 278 scans, world init incl. progress 63673428 cycles, storage 1
+build/palette.gba registered 1 skipped 0 selected 0 discovery 626089 cycles
+Mods ready in 30 scans including 3 settling scans
+verified at scan 2071  state 2  pos 1024.50 12.00 1024.50  view 48 -128  edits 0  step 2
+Title after 269 scans, world init incl. progress 61995626 cycles, storage 1
+PASS synthetic SRAM round trip, session selection reset and no writes during switching

@@ -1,0 +1,10 @@
+{
+  "id": "cairn:living-lights",
+  "name": "Living Lights",
+  "author": "OpenSP",
+  "version": "0.3.0",
+  "type": "script",
+  "api": 2,
+  "capabilities": [],
+  "description": "Lamps react to dusk and dives"
+}

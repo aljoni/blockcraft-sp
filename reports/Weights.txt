@@ -1,0 +1,34 @@
+idle 1 words 1 weight
+add 61 words 61 weight
+div 61 words 136 weight
+mul 61 words 61 weight
+get 61 words 145 weight
+restore 12 words 101 weight
+Title after 275 scans, world init incl. progress 63190889 cycles, storage 0
+idle LCD=256 polls=256 new_draws=50 changed=50 changed_Hz=11.67 firstChanged=6 maxGap=7 mean/maxRender=1148628/1276342 peakSim=68202 peakStreamBatch=0 chunks=0 audio=0.371%
+Workload idle, 301 ticks, mean 6044, peak 6098 cycles, charge 1, edits 0 cycles 0 peak 0 refusals 0
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Title after 275 scans, world init incl. progress 63134969 cycles, storage 0
+add LCD=256 polls=256 new_draws=45 changed=45 changed_Hz=10.50 firstChanged=6 maxGap=7 mean/maxRender=1148426/1282437 peakSim=160446 peakStreamBatch=0 chunks=0 audio=0.371%
+Workload add, 301 ticks, mean 19218, peak 20328 cycles, charge 61, edits 0 cycles 0 peak 0 refusals 0
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Title after 275 scans, world init incl. progress 63134969 cycles, storage 0
+mul LCD=256 polls=256 new_draws=45 changed=45 changed_Hz=10.50 firstChanged=6 maxGap=7 mean/maxRender=1148426/1282437 peakSim=160761 peakStreamBatch=0 chunks=0 audio=0.371%
+Workload mul, 301 ticks, mean 19263, peak 20373 cycles, charge 61, edits 0 cycles 0 peak 0 refusals 0
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Title after 275 scans, world init incl. progress 63134969 cycles, storage 0
+div LCD=256 polls=256 new_draws=45 changed=45 changed_Hz=10.50 firstChanged=6 maxGap=7 mean/maxRender=1148576/1282437 peakSim=188271 peakStreamBatch=0 chunks=0 audio=0.371%
+Workload div, 301 ticks, mean 23197, peak 24368 cycles, charge 136, edits 0 cycles 0 peak 0 refusals 0
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Title after 275 scans, world init incl. progress 63136337 cycles, storage 0
+get LCD=256 polls=256 new_draws=44 changed=44 changed_Hz=10.27 firstChanged=6 maxGap=7 mean/maxRender=1145991/1277851 peakSim=219822 peakStreamBatch=0 chunks=0 audio=0.371%
+Workload get, 301 ticks, mean 27712, peak 29316 cycles, charge 145, edits 0 cycles 0 peak 0 refusals 0
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Title after 275 scans, world init incl. progress 63180053 cycles, storage 0
+restore LCD=256 polls=256 new_draws=47 changed=46 changed_Hz=10.73 firstChanged=9 maxGap=7 mean/maxRender=1152542/1268239 peakSim=255519 peakStreamBatch=0 chunks=0 audio=0.371%
+Workload restore, 304 ticks, mean 20831, peak 183864 cycles, charge 101, edits 38 cycles 3332030 peak 173820 refusals 321
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Title after 314 scans, world init incl. progress 68682025 cycles, storage 1
+restore LCD=256 polls=256 new_draws=41 changed=40 changed_Hz=9.33 firstChanged=10 maxGap=8 mean/maxRender=1150038/1277177 peakSim=534357 peakStreamBatch=0 chunks=0 audio=0.370%
+Workload restore, 303 ticks, mean 52415, peak 435886 cycles, charge 101, edits 37 cycles 12891129 peak 425866 refusals 320
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408

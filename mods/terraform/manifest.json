@@ -1,0 +1,13 @@
+{
+  "id": "cairn:terraform",
+  "name": "Terraform",
+  "author": "OpenSP",
+  "version": "0.3.0",
+  "type": "script",
+  "api": 2,
+  "capabilities": [
+    "read",
+    "write"
+  ],
+  "description": "Clay cut / grass lift / brick"
+}

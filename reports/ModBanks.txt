@@ -1,0 +1,35 @@
+Title after 274 scans, world init incl. progress 62955725 cycles, storage 0
+build/empty.gba registered 0 skipped 0 selected 0 discovery 8694 cycles
+Mods ready in 36 scans including 3 settling scans
+Title after 279 scans, world init incl. progress 63112085 cycles, storage 0
+build/damaged.gba registered 0 skipped 4 selected 0 discovery 1256000 cycles
+Mods ready in 36 scans including 3 settling scans
+Title after 279 scans, world init incl. progress 63066893 cycles, storage 0
+build/mixed.gba registered 2 skipped 2 selected 0 discovery 1301190 cycles
+Mods ready in 36 scans including 3 settling scans
+Title after 277 scans, world init incl. progress 63131357 cycles, storage 0
+build/two.gba registered 2 skipped 0 selected 0 discovery 674936 cycles
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Title after 283 scans, world init incl. progress 62986421 cycles, storage 0
+build/full.gba registered 4 skipped 0 selected 0 discovery 2505243 cycles
+Mods ready in 36 scans including 3 settling scans
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+PASS empty, four malformed, duplicate and future with valid neighbours, static black, two and four packs
+Title after 277 scans, world init incl. progress 63173801 cycles, storage 0
+build/palette.gba registered 1 skipped 0 selected 0 discovery 632493 cycles
+Live to sunset preview 33 scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Mods ready in 36 scans including 3 settling scans
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+PASS 6 complete enable/restore cycles, preview-only light, B discards

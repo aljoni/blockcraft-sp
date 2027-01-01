@@ -1,0 +1,33 @@
+alpine
+raw 65536 bytes
+packed 40960 bytes
+delta 32831 bytes
+runs 23218 bytes
+arm
+raw     3801185 cycles =  58.00 cycles/height, digest e3a7218a PASS
+packed  7274623 cycles = 111.00 cycles/height, digest e3a7218a PASS
+delta   7016310 cycles = 107.06 cycles/height, digest e3a7218a PASS
+runs    3144480 cycles =  47.98 cycles/height, digest e3a7218a PASS
+thumb
+raw     2621016 cycles =  39.99 cycles/height, digest e3a7218a PASS
+packed  5013642 cycles =  76.50 cycles/height, digest e3a7218a PASS
+delta   5509028 cycles =  84.06 cycles/height, digest e3a7218a PASS
+runs    2405011 cycles =  36.70 cycles/height, digest e3a7218a PASS
+archipelago
+raw 65536 bytes
+packed 40960 bytes
+delta 32791 bytes
+runs 26565 bytes
+arm
+raw     3801185 cycles =  58.00 cycles/height, digest 8b47b0f9 PASS
+packed  7274623 cycles = 111.00 cycles/height, digest 8b47b0f9 PASS
+delta   7013910 cycles = 107.02 cycles/height, digest 8b47b0f9 PASS
+runs    3329570 cycles =  50.81 cycles/height, digest 8b47b0f9 PASS
+thumb
+raw     2621014 cycles =  39.99 cycles/height, digest 8b47b0f9 PASS
+packed  5013642 cycles =  76.50 cycles/height, digest 8b47b0f9 PASS
+delta   5506588 cycles =  84.02 cycles/height, digest 8b47b0f9 PASS
+runs    2580168 cycles =  39.37 cycles/height, digest 8b47b0f9 PASS
+landlab/stock cache 55478182 cycles, native frame 8397417 cycles
+landlab/alpine cache 30922552 cycles, native frame 7707400 cycles
+landlab/archipelago cache 32752458 cycles, native frame 8082196 cycles

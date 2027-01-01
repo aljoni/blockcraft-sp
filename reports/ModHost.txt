@@ -1,0 +1,17 @@
+opensp.miami.nights  Miami Nights by OpenSP  v0.1.0  API 1 palette  128 frame(s), 61440 payload + 128 header = 61568 bytes
+1/10 slots, 61568 bytes used in bank, 1048576 ROM bytes
+c5e3d35431b393045165d261db134c31e912db40f064f28303f830c9c379c0e7 build/palette.gba
+ID 2OSP / SRAM_V113 offset 00000164
+header OK, complement 38, 1048576 bytes, SHA-256 c5e3d35431b393045165d261db134c31e912db40f064f28303f830c9c379c0e7
+PASS exact truncated allocations, independent CRC, invalid fields and RGB555, duplicate isolation, capacity and 256 switch cycles
+test_cli_round_trip_and_guardrails (__main__.ModTools) ... ok
+test_integrity_and_schema (__main__.ModTools) ... ok
+test_lens (__main__.ModTools) ... ok
+test_portable_format_and_determinism (__main__.ModTools) ... ok
+test_repacking_is_bounded (__main__.ModTools) ... ok
+test_source_errors (__main__.ModTools) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.444s
+
+OK

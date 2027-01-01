@@ -1,0 +1,10 @@
+-- Island chains from value noise, with a sandy cove at the walk-in point.
+local ocean = noise(x,z,15) + noise(x,z,8) // 2 + noise(x,z,4) // 4
+local shelf = 42 + ocean + noise(x,z,32) // 2
+local cove = 155 - radius(x+3,z+3) * 11
+local islet = 126 - radius(x+5,z-19) * 12
+local west = 184 - radius(x-13,z-20) * 13
+local key = 102 - radius(x-8,z-12) * 14
+local chain = max(max(islet,west),max(cove,key))
+local sea = max(0,min(20,radius(x-5,z-14)-14))
+return max(chain + noise(x,z,3) // 9, min(shelf,10+sea*12))

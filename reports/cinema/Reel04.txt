@@ -1,0 +1,46 @@
+ROM SHA-256 2ea2a4ba66f99878ad076087b3559e65f1b505b7c4aacb0beed676fbb5d31827
+PASS two-shot analytic fixture, cubic, yaw wrap, animated lens, hard cut, orbit,
+     phase wrap, button edges, cues, nine rational rate and duration combinations
+PASS rejected 37 authoring errors and 6 invalid tick or proof inputs
+PASS two full CLI compilations and attach reproduce candidate, timing bytes agree,
+     bad magic and truncated independent reel rejected
+PASS independent OSC4 wire checks, 12600 frames, 12600 tick records, 17 receipts
+PASS last valid frame preview receipt and state
+PASS worker rejects upper bound frame out of range
+PASS worker rejects negative input frame out of range
+PASS bad checksum reel failed, group 9 at tick 0
+PASS invalid print count ignored preview receipt and state
+PASS length reel failed, group 9 at tick 0
+PASS huge frame count reel failed, group 9 at tick 0
+PASS tick count reel failed, group 9 at tick 0
+PASS rate reel failed, group 9 at tick 0
+PASS denominator reel failed, group 9 at tick 0
+PASS slate count reel failed, group 9 at tick 0
+PASS scout flag reel failed, group 9 at tick 0
+PASS title field reel failed, group 9 at tick 0
+PASS start frame reel failed, group 9 at tick 0
+PASS shot order reel failed, group 9 at tick 0
+PASS shot caption reel failed, group 9 at tick 0
+PASS x reel failed, group 9 at tick 0
+PASS eye reel failed, group 9 at tick 0
+PASS z reel failed, group 9 at tick 0
+PASS pitch reel failed, group 9 at tick 0
+PASS yaw reel failed, group 9 at tick 0
+PASS tick zero reel failed, group 9 at tick 0
+PASS tick beyond tape reel failed, group 9 at tick 0
+PASS rewind tick reel failed, group 9 at tick 0
+PASS focus reel failed, group 9 at tick 0
+PASS aperture reel failed, group 9 at tick 0
+PASS focal length reel failed, group 9 at tick 0
+PASS exposure reel failed, group 9 at tick 0
+PASS system key reel failed, group 9 at tick 0
+PASS builder CRC reel failed, group 9 at tick 0
+PASS duplicate builder reel failed, group 9 at tick 0
+PASS solid camera reel failed, group 7 at tick 1
+PASS repaired tick drift reel failed, group 1 at tick 5
+PASS repaired tick drift reel failed, group 2 at tick 5
+PASS repaired tick drift reel failed, group 3 at tick 5
+PASS repaired tick drift reel failed, group 4 at tick 5
+PASS repaired tick drift reel failed, group 5 at tick 5
+PASS 26 invalid structures, geometric guard and every first-divergence group
+PASS OSC4 native + cold mGBA, synthetic SRAM only

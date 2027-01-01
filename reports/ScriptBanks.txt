@@ -1,0 +1,13 @@
+Title after 275 scans, world init incl. progress 63041273 cycles, storage 0
+build/wrong.gba discovery=203241 cycles palettes=0 scripts=1 rejected=3
+Title after 275 scans, world init incl. progress 63135701 cycles, storage 0
+build/fault.gba discovery=108793 cycles palettes=0 scripts=2 rejected=0
+PASS missing dependency, CRC-correct invalid jump, duplicate and changed source, isolated zero-divisor fault
+Title after 275 scans, world init incl. progress 63175649 cycles, storage 0
+build/integer.gba discovery=68843 cycles palettes=0 scripts=1 rejected=0
+PASS 607 ARM signed wrap, DIV, MOD sample points through tick 648
+Title after 276 scans, world init incl. progress 63097853 cycles, storage 0
+build/load.gba discovery=427534 cycles palettes=0 scripts=4 rejected=0
+saturation LCD=240 polls=240 new_draws=41 changed=41 changed_Hz=10.20 firstChanged=8 maxGap=8 mean/maxRender=1140991/1296267 peakSim=275426 peakStreamBatch=0 chunks=0 audio=0.369%
+PASS four scripts under overload, 326 ticks, 20864 reserved slots, 1235 drops, mean 35513 cycles, peak 36640
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408

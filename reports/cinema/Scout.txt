@@ -1,0 +1,5 @@
+{"frame":12599,"tick":12600,"edits":354,"refused":0,"state_id":1984992181,"image_id":146216485,"print_id":0,"medium":0,"emulated_cycles":6741504,"scans":834,"render_seconds":0.179682,"stack":1432,"irq":100,"collisions":0,"last_collision":0}
+1ba28692f3db5aa3df0eeaf77e08e53d079d4e85664d9d060d7d682ff312aede  build/final-scout.gba
+12259daf9a3017d39f067ccf5a2113077b9b5da078ff45af6b9573e989f82c0d  build/director/ticks.bin
+12259daf9a3017d39f067ccf5a2113077b9b5da078ff45af6b9573e989f82c0d  cinema/ticks.bin
+2ddd2eb0c6943a3f9301adf589a14bd356557a9a24678448695eb68ff09de866  build/timing.json

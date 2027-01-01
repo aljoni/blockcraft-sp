@@ -1,0 +1,11 @@
+Title after 270 scans, world init incl. progress 61841654 cycles, storage 0
+settings at scan 642  state 7  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+Lens position 1026.77 15.75 1023.79 phase 64
+compose4 at scan 1162  state 6  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+develop4 at scan 1711  state 8  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+sample4 at scan 2463  state 8  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+half4 at scan 37731  state 8  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+finished4 at scan 82271  state 9  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+preset 4 / 2457600 samples / first 1270 scans 21.263s / total 81103 scans 1357.884s
+stats4 at scan 82286  state 9  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+Deepest stack words, system 844 of 5632 bytes  IRQ 100 of 408

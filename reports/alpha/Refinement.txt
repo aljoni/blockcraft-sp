@@ -1,0 +1,5 @@
+RGB, 0..255. Crop all columns, rows 12 through 127 excluding overlay and first bands.
+Preset 2, first sample to finished: 15065/27840 pixels changed, RGB RMS change 7.914
+Preset 3, first sample to finished: 20757/27840 pixels changed, RGB RMS change 14.450
+Preset 4, first sample to finished: 19420/27840 pixels changed, RGB RMS change 11.007
+Different lighting/sampling estimators. This measures change, not accuracy.

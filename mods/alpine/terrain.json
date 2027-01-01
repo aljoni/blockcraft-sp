@@ -1,0 +1,19 @@
+{
+    "description":"Glacier lake and pine ridges",
+    "source":"ridges.png",
+    "boundary":"wrap",
+    "seed":58743,
+    "seaLevel":9,
+    "scale":20,
+    "offset":1,
+    "surface":"grass",
+    "rock":"stone",
+    "soil":"loam",
+    "cliff":15,
+    "snow":17,
+    "beach":1,
+    "water":true,
+    "trees":95,
+    "smoothing":1,
+    "caves":true
+}

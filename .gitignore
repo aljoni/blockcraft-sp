@@ -1,0 +1,11 @@
+.local/
+build/
+release/
+*.DS_Store
+*.sav
+__pycache__/
+
+/OpenSP.gba
+
+/media/
+/OpenSP-Cinema.gba

@@ -1,0 +1,39 @@
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+Discovery 10 packs 2136126 cycles
+world/estuary at scan 375  state 5  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+Map 1 init incl. progress 37654441 cycles
+world/alpine at scan 912  state 5  pos 1024.50 13.00 1024.50  view 48 -21  edits 0  step 1
+alpine LCD=19 polls=19 new_draws=3 changed=3 changed_Hz=9.43 firstChanged=6 maxGap=6 mean/maxRender=1315365/1343338 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.373%
+world/ridge at scan 1111  state 5  pos 1024.50 13.00 1024.50  view 996 -21  edits 0  step 1
+Map 2 init incl. progress 40463408 cycles
+world/archipelago at scan 1581  state 5  pos 1024.50 11.00 1024.50  view 48 -21  edits 0  step 1
+islands LCD=80 polls=80 new_draws=15 changed=15 changed_Hz=11.20 firstChanged=6 maxGap=6 mean/maxRender=1220780/1311913 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.362%
+world/reef at scan 1826  state 5  pos 1024.50 11.00 1024.50  view 752 -21  edits 0  step 1
+world/rack at scan 2457  state 10  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+world/aim at scan 2803  state 5  pos 1024.50 12.00 1024.50  view 48 -128  edits 0  step 1
+world/base at scan 2834  state 5  pos 1024.50 12.00 1024.50  view 48 -128  edits 2  step 3
+world/posts at scan 2934  state 5  pos 1022.45 13.00 1021.41  view 100 -2  edits 9  step 3
+world/lintel at scan 3001  state 5  pos 1022.45 13.00 1021.41  view 100 -2  edits 14  step 3
+world/arch at scan 3131  state 5  pos 1022.45 13.00 1021.41  view 100 -2  edits 14  step 1
+Architect writes 13 refusals 0 delta count 14 cycles 22973 high 2161
+six active LCD=256 polls=256 new_draws=50 changed=50 changed_Hz=11.67 firstChanged=6 maxGap=6 mean/maxRender=1125277/1231136 peakSim=61359 peakStreamBatch=0 chunks=0 audio=0.371%
+6 active 823 scans VM 5323842 palette 115540 cost 2.3529% peak tick 25775 weighted 2246 drops 0
+world/dusk at scan 3706  state 5  pos 1022.45 13.00 1021.41  view 100 -2  edits 14  step 1
+world/night at scan 4020  state 5  pos 1022.45 13.00 1021.41  view 100 -2  edits 14  step 1
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+PASS replay 4314 scans. 80 meters, final framebuffer and 32768 SRAM bytes identical
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+Map 1 init incl. progress 37654379 cycles
+Title after 276 scans, world init incl. progress 62982041 cycles, storage -2
+world/missing at scan 5858  state 1  pos 0.00 0.00 0.00  view 0 0  edits 0  step 0
+Title after 195 scans, world init incl. progress 39958683 cycles, storage 1
+Map 2 init incl. progress 40462702 cycles
+PASS saved Alpine edits, protected missing pack, restored matching terrain, replacement volatile
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+world/ebb at scan 7784  state 5  pos 1024.50 12.00 1024.50  view 48 -128  edits 1  step 1
+world/flood at scan 7904  state 5  pos 1024.50 12.00 1024.50  view 48 -128  edits 2  step 1
+Tides 2 commits 0 refused, cycles total 175236 peak 173819
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+world/lens at scan 8478  state 10  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+world/afterglow at scan 8732  state 7  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+PASS ten slots, Afterglow load, cancellation, default lens restoration

@@ -1,0 +1,18 @@
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+Map 1 init incl. progress 37654379 cycles
+world/summit at scan 2714  state 9  pos 1024.50 13.00 1024.50  view 48 -21  edits 0  step 1
+Tripod 262272 4218 262272 angles 48 -21 phase 56 centre 97470 scans 1290
+world/summit-range at scan 3855  state 9  pos 1024.50 13.00 1024.50  view 48 -21  edits 0  step 1
+Tripod 262272 4218 262272 angles 48 -21 phase 56 centre 97470 scans 880
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+Map 2 init incl. progress 40463317 cycles
+world/atoll at scan 6690  state 9  pos 1024.50 11.00 1024.50  view 48 -21  edits 0  step 1
+Tripod 262272 3706 262272 angles 48 -21 phase 44 centre 151865 scans 1324
+world/atoll-range at scan 7912  state 9  pos 1024.50 11.00 1024.50  view 48 -21  edits 0  step 1
+Tripod 262272 3706 262272 angles 48 -21 phase 44 centre 151865 scans 961
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+settings at scan 9327  state 7  pos 1022.45 13.00 1021.41  view 100 -2  edits 14  step 1
+world/portico at scan 10574  state 9  pos 1022.45 13.00 1021.41  view 100 -2  edits 14  step 1
+Tripod 261746 3728 261481 angles 100 -2 phase 69 centre 33100 scans 1139
+world/portico-range at scan 11752  state 9  pos 1022.45 13.00 1021.41  view 100 -2  edits 14  step 1
+Tripod 261746 3728 261481 angles 100 -2 phase 69 centre 33100 scans 917

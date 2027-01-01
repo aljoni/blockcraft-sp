@@ -1,0 +1,17 @@
+Discovery trials. Seed 4217, one Miami Nights 0.1.0 pack. mGBA 0.10.5.
+Timer interval starts just before modsScan and ends just after it returns.
+Recorded on development ROMs before the final preview crop adjustments.
+
+variant             target cycles   title scans   linked IWRAM   system stack
+nibble                9515969           304           18224           676
+stack-rom             2353011           279           18224          1208
+stack                  590997           272           18640          1208
+min                   1071052           274           18496          1208
+combo                  623897           273           18512          1208
+
+Intermediate ROM SHA-256, kept as local experimental builds outside the candidate package.
+52c35257b2f482698d2c72906f023e9704d98b98f4024109087e4e84d649acec  .local/trials/combo.gba
+180be868f03bceaa75e48f49c5125fba3f26611e3c9756d027b7021012a94904  .local/trials/min.gba
+7bba0dade9f70c474a8c5f80298dc3aa625f28a8ca55a487a14ee2f3b6667744  .local/trials/nibble.gba
+6e023bfaf2439707a6698e56dca0d878b4ef62c5e0e7e2c2712cf87c73c3bb67  .local/trials/stack-rom.gba
+3655f7c349262d4406f873ec17fe639db7e4f650dbd08160c72928e06c90f7b3  .local/trials/stack.gba
