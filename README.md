@@ -15,15 +15,15 @@ Explore a voxel valley, build a lantern bridge and photograph the sunrise on a G
 
 **[Frame 09390 matched on a physical GBA SP](#first-sun-on-original-hardware)** · [Hardware checklist](docs/Hardware04.md) · [Release notes](https://github.com/aljoni/blockcraft-sp/releases/tag/cinema-0.4.0) · [SHA-256](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba.sha256) · [Original alpha](https://github.com/aljoni/blockcraft-sp/releases/tag/v0.1.0-alpha)
 
-| Real-time gameplay | Experimental+ photography |
-|:---:|:---:|
-| ![Sunrise over the lantern bridge through the moving gameplay renderer](docs/assets/bridge-play.png) | ![Same sunrise with light reflecting off the river and shadows across the illuminated bridge](docs/assets/bridge-photo.png) |
-| Interactive voxel rendering | 128 samples per pixel |
-| Live gameplay · about 10–18 changed images/s in tests | Offline · 54 min 42 s in mGBA · 55 min 39 s on SP |
+| Real-time gameplay | Experimental+ photography | Original GBA SP |
+|:---:|:---:|:---:|
+| ![Sunrise over the lantern bridge through the moving gameplay renderer](docs/assets/bridge-play.png) | ![Same sunrise with light reflecting off the river and shadows across the illuminated bridge](docs/assets/bridge-photo.png) | [<img src="docs/hardware/sp-09390.jpg" width="212" alt="Physical GBA SP showing frame 09390 and the matching checksums">](docs/hardware/sp-09390.jpg) |
+| Interactive voxel rendering | 128 samples per pixel | [Both checksums matched](#first-sun-on-original-hardware) |
+| 10–18 changed images/s in tests | 54 min 42 s in mGBA | 55 min 39 s on hardware |
 
 ## Reproduce it yourself
 
-**Try the 16-second version first.** Both views above show frame **09390**, the same bridge at the same instant, tick 9391. The ROM reconstructs the world and calculates every pixel. mGBA runs the GBA instructions. The left image freezes the moving gameplay renderer at the cinematic camera position. On the right, the world waits while the camera traces 128 samples per pixel.
+**Try the 16-second version first.** All three images show frame **09390** at simulation tick **9391**. The left image freezes the gameplay renderer at the cinematic camera position. The centre shows the 128-sample exposure rendered by the ROM in mGBA. The right shows the same exposure and verification receipt on a physical Game Boy Advance SP.
 
 1. **[Download OpenSP Cinema 0.4.0](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** and open the file in [mGBA](https://mgba.io/). On an SP with a compatible flash cartridge, back up saves, copy the ROM under its own name and boot it from the cartridge menu. Use external power for long exposures. [See the hardware test and remaining checks.](docs/Hardware04.md)
 2. **Press Select at the title** for Cinema. Start from **00000 · Preview** on a fresh boot. Tap and release each button separately. **Start ×8** jumps to First Sun at **09120**. Now tap **Select → Down ×3 → Select → Up ×3**. Check for **09390**.
