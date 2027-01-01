@@ -1,0 +1,112 @@
+042b84980be8e02b84ecc3e7263914dfec1d60225b88fb665b8613025241a48a  build/optical.gba
+capture plates/gameplay  scan 375  state 5  done 0 / 0  strip spp 0
+Lens Q8 262770 4032 262116 phase 64 yaw 48 pitch -21 at clock 12640 script tick 0
+capture plates/compose  scan 1223  state 6  done 0 / 0  strip spp 0
+plate 0 q1  centre Q12 131717  first 1297 scans  total 1297 scans = 21.715s
+capture plates/colour  scan 2527  state 9  done 38400 / 38400  strip spp 1
+plate 1 q1  centre Q12 131717  first 1297 scans  total 1297 scans = 21.715s
+capture plates/mono  scan 4036  state 9  done 38400 / 38400  strip spp 1
+plate 2 q1  centre Q12 131717  first 962 scans  total 962 scans = 16.106s
+capture plates/range  scan 5209  state 9  done 38400 / 38400  strip spp 1
+plate 3 q1  centre Q12 131717  first 974 scans  total 974 scans = 16.307s
+capture plates/inverse  scan 6394  state 9  done 38400 / 38400  strip spp 1
+capture plates/settings  scan 6498  state 7  done 38400 / 38400  strip spp 1
+plate 4 q1  centre Q12 131717  first 997 scans  total 997 scans = 16.692s
+capture plates/false  scan 7602  state 9  done 38400 / 38400  strip spp 1
+plate 5 q1  centre Q12 131717  first 973 scans  total 973 scans = 16.291s
+capture plates/normal  scan 8786  state 9  done 38400 / 38400  strip spp 1
+plate 6 q1  centre Q12 131717  first 971 scans  total 971 scans = 16.257s
+capture plates/material  scan 9968  state 9  done 38400 / 38400  strip spp 1
+plate 7 q1  centre Q12 131717  first 2308 scans  total 2308 scans = 38.642s
+capture plates/ao  scan 12488  state 9  done 38400 / 38400  strip spp 1
+plate 8 q1  centre Q12 131717  first 1219 scans  total 1219 scans = 20.409s
+capture plates/light  scan 13918  state 9  done 38400 / 38400  strip spp 1
+plate 9 q1  centre Q12 131717  first 974 scans  total 974 scans = 16.307s
+capture plates/forward  scan 15103  state 9  done 38400 / 38400  strip spp 1
+plate 0 q1  centre Q12 131717  first 1293 scans  total 3852 scans = 64.493s
+capture plates/smooth  scan 19176  state 9  done 76800 / 76800  strip spp 0
+plate 0 q1  centre Q12 131717  first 1293 scans  total 3680 scans = 61.613s
+capture plates/glow  scan 23068  state 9  done 76800 / 76800  strip spp 0
+capture plates/filter  scan 24802  state 8  done 42239 / 76800  strip spp 0
+Cancelled after 42239 work units in 4 LCD scans
+capture plates/fine-first  scan 26366  state 8  done 40208 / 153600  strip spp 3
+capture plates/fine-half  scan 27537  state 8  done 76960 / 153600  strip spp 3
+plate 0 q2  centre Q12 131717  first 1301 scans  total 5226 scans = 87.497s
+capture plates/fine  scan 30254  state 9  done 153600 / 153600  strip spp 4
+plate 0 q2  centre Q12 131717  first 1350 scans  total 5437 scans = 91.030s
+capture plates/focus  scan 35930  state 9  done 153600 / 153600  strip spp 4
+plate 0 q1  centre Q12 131717  first 1399 scans  total 1399 scans = 23.423s
+capture plates/night  scan 37623  state 9  done 38400 / 38400  strip spp 1
+plate 0 q1  centre Q12 131717  first 1441 scans  total 1441 scans = 24.126s
+capture plates/day  scan 39403  state 9  done 38400 / 38400  strip spp 1
+Matched measurements pass, forward Z 974 scans
+Lens Q8 263066 1424 265451 phase 27 yaw 48 pitch 27 at clock 14324 script tick 0
+plate 0 q1  centre Q12 9905  first 1060 scans  total 1060 scans = 17.747s
+capture plates/underwater  scan 41492  state 9  done 38400 / 38400  strip spp 1
+plate 4 q1  centre Q12 9905  first 418 scans  total 418 scans = 6.998s
+capture plates/water-range  scan 42149  state 9  done 38400 / 38400  strip spp 1
+Lens Q8 263066 1424 265451 phase 27 yaw 48 pitch 128 at clock 14324 script tick 0
+plate 0 q1  centre Q12 2703  first 1830 scans  total 1830 scans = 30.639s
+capture plates/surface  scan 45034  state 9  done 38400 / 38400  strip spp 1
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+PASS frozen world, exposure checks, stack canaries, unchanged synthetic SRAM
+capture plates/gameplay  scan 375  state 5  done 0 / 0  strip spp 0
+Lens Q8 262770 4032 262116 phase 64 yaw 48 pitch -21 at clock 12640 script tick 0
+capture plates/compose  scan 1223  state 6  done 0 / 0  strip spp 0
+capture plates/plus-settings  scan 1257  state 7  done 0 / 0  strip spp 0
+Cancelled after 1104 work units in 1 LCD scans
+capture plates/plus-develop  scan 2460  state 8  done 21104 / 4915200  strip spp 1
+capture plates/plus-first  scan 3480  state 8  done 39232 / 4915200  strip spp 2
+capture plates/plus-strip  scan 6976  state 8  done 163216 / 4915200  strip spp 5
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Plus first 1950 scans, sampled 163216 rays after 5467 scans
+capture plates/plus-half  scan 107940  state 8  done 2457680 / 4915200  strip spp 109
+plate 0 q5  centre Q12 131717  first 1950 scans  total 249645 scans = 4179.733s
+capture plates/plus  scan 251156  state 9  done 4915200 / 4915200  strip spp 128
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+PASS frozen world, exposure checks, stack canaries, unchanged synthetic SRAM
+abeb6b10abd470d24f8f8e43d0340b406266b9681a7c1303818f14970a4a425a  .local/baseline.gba
+Lens Q8 262770 4032 262116 phase 64 yaw 48 pitch -21 at clock 12640 script tick 0
+plate 0 q1  centre Q12 0  first 1085 scans  total 1085 scans = 18.166s
+capture plates/base-colour  scan 2265  state 9  done 38400 / 38400  strip spp 0
+plate 0 q2  centre Q12 0  first 1090 scans  total 4395 scans = 73.584s
+capture plates/base-fine  scan 6872  state 9  done 153600 / 153600  strip spp 0
+Deepest stack words, system 1248 of 5632 bytes  IRQ 100 of 408
+PASS frozen world, exposure checks, stack canaries, unchanged synthetic SRAM
+PASS byte-identical RGB24 captures for sunset Photo and Fine
+Host / ARM colour        1 spp, 0 channel differences out of 115200
+Host / ARM mono          1 spp, 0 channel differences out of 115200
+Host / ARM range         1 spp, 0 channel differences out of 115200
+Bridge 26283 surface hits, hypothetical uniform range codes reserving one for sky
+15 codes, mean 0.996519 max 2.000000 additional error in blocks
+255 codes, mean 0.055066 max 0.110232 additional error in blocks
+65535 codes, mean 0.000213 max 0.000427 additional error in blocks
+Host / ARM inverse       1 spp, 0 channel differences out of 115200
+Host / ARM false         1 spp, 0 channel differences out of 115200
+Host / ARM normal        1 spp, 0 channel differences out of 115200
+Host / ARM material      1 spp, 0 channel differences out of 115200
+Host / ARM ao            1 spp, 0 channel differences out of 115200
+Host / ARM light         1 spp, 0 channel differences out of 115200
+Host / ARM forward       1 spp, 0 channel differences out of 115200
+Host / ARM fine          4 spp, 0 channel differences out of 115200
+Host / ARM focus         4 spp, 0 channel differences out of 115200
+Host / ARM night         1 spp, 0 channel differences out of 115200
+Host / ARM day           1 spp, 0 channel differences out of 115200
+Host / ARM underwater    1 spp, 0 channel differences out of 115200
+Host / ARM water-range   1 spp, 0 channel differences out of 115200
+Host / ARM surface       1 spp, 0 channel differences out of 115200
+Host / ARM plus        128 spp, 0 channel differences out of 115200
+PASS 18 full mGBA frames compared with native shader
+colour -> smooth, changed 4506 of 38400 pixels, mean absolute channel difference 0.05526
+colour -> glow, changed 1803 of 38400 pixels, mean absolute channel difference 0.05637
+colour -> fine, changed 21613 of 38400 pixels, mean absolute channel difference 0.40653
+fine -> focus, changed 19686 of 38400 pixels, mean absolute channel difference 0.41647
+range -> forward, changed 22986 of 38400 pixels, mean absolute channel difference 1.07482
+range -> inverse, changed 26251 of 38400 pixels, mean absolute channel difference 8.67099
+Refinement compared to completed plate, excluding progress rows 143..156
+fine-first -> fine, changed 18702 of 35040 pixels, mean absolute channel difference 0.41816
+fine-half -> fine, changed 12644 of 35040 pixels, mean absolute channel difference 0.30452
+PASS first 48 rows of fine-half already final
+plus-first -> plus, changed 24274 of 35040 pixels, mean absolute channel difference 0.59804
+plus-half -> plus, changed 11811 of 35040 pixels, mean absolute channel difference 0.32265
+PASS first 76 rows of plus-half already final

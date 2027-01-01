@@ -1,5 +1,7 @@
 # A valley in 209 KiB
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 On seed 4217, the camera opens above a river. Walk down from **(1024,12,1024)** to the deck at X=1030, Z=1030–1050. There is a two-block gap between the water and the central span. Follow the far bank to the west for the hillside gallery near X=1018. The snowy ridge above it is part of the editable world.
 
 ## What exists

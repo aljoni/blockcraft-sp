@@ -1,10 +1,10 @@
-Title after 273 scans, world init incl. progress 61958910 cycles, storage 0
-settings at scan 546  state 7  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+settings at scan 555  state 7  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
 Cancel 0 took 1 scans
 Cancel 1 took 1 scans
 Cancel 2 took 1 scans
 Both channels muted / changes 0
-verified at scan 1535  state 2  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
-Deepest stack words, system 1248 of 5632 bytes  IRQ 100 of 408
-Title after 272 scans, world init incl. progress 61890866 cycles, storage 1
+verified at scan 1544  state 2  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Title after 281 scans, world init incl. progress 63006205 cycles, storage 1
 Saved mute reload: 0 total mixer transitions at boot

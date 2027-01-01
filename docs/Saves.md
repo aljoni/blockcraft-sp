@@ -1,5 +1,7 @@
 # OpenSP local world saves
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 ## On the SP
 
 The cartridge image identifies itself as `OPENSP`, code `2OSP`. The intended setting is **32 KiB SRAM** (`SRAM_V113`, 256 kilobits). Confirm the loader's save type and use a unique ROM filename. Keep your existing games and backups separate. The game only accesses the conventional GBA save bus with byte operations. Its code does not mount a filesystem, issue flash commands, transfer assets over SD, set a clock or depend on an emulator save state. The loader has its own backup behaviour. Use the hardware checklist before trusting an important world to it.

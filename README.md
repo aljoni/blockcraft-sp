@@ -1,77 +1,84 @@
-# BlockCraft SP · OpenSP Scripting 0.2.0
+# OpenSP 0.3.0 · World & Optics
 
-**Two tiny Lua programs light the bridge.** Pulse changes the lanterns every 120 simulation ticks. Signal responds when you place one, briefly covering the pulse with a warm flash. Both run on a bounded VM inside the game. Miami Nights is the original, unmodified 0.1.0 palette pack.
+Private experimental build for Game Boy Advance. The ROM generates and edits a three-dimensional world, runs bounded event programs and develops still photographs on ARM7TDMI. No SD access, external compute, BIOS image or runtime Lua installation. **Tested in mGBA 0.10.5. Physical qualification is pending.**
 
-![Bridge under Miami Nights](gallery/script/bridge.png) ![Pulse on](gallery/script/pink.png)
+![The ridge](gallery/world/summit.png) ![An arch built by Lua](gallery/world/portico.png) ![Experimental plus](gallery/plates/plus.png)
 
-[Write a script](docs/Lua.md) · [Create a palette](docs/Modding.md) · [Native captures](gallery/scripts.html) · [Engineering results](reports/Results.md) · [Hardware checklist](docs/Hardware.md)
+**[Open the 35-study gallery](gallery/world.html)** · [Measurements and verification](reports/Results.md) · [Hardware checklist](docs/Hardware03.md) · [Licences](docs/Dependencies.md)
 
-Private experimental cartridge. Tested in mGBA 0.10.5 and on the desktop. Physical testing on Alex's SP and EverDrive remains pending. The full package includes the playable **OpenSP.gba**, three individually reusable packs in **build/**, the empty scripting engine, source and **media/OpenSP-Scripting.mp4**. The separate OpenSP-Scripting-0.2.0.gba is the same game. The source-only export requires a build.
+## First five minutes
 
-## First light in a minute
+Use the 0.3.0 ROM in the package. On the title screen press **Start** for a disposable copy, or **A** to explore or continue with saving when available. Use seed 4217 for the demonstrations. From the game, **Start → Up → A** opens Mods. Left and Right browse. B backs out. All scripts start off.
 
-1. Choose **Start** at the title for volatile play. Use the default seed 4217. Face the bridge.
-2. **Start → Up → A** opens Mods. Press **Right → A** to apply Miami Nights. This returns to camp with Mods selected.
-3. Press **A** to reopen, **Right → A** to enable Pulse, then **Right → A** to enable Signal. Both should read ON. **B twice** returns to the world. Look for pink and cyan lights.
-4. Press **Select → Right → Right → A** to equip a lantern from the starting inventory. Aim at nearby ground with **R + Down**. Press **A** to place. Watch every lamp flash yellow, then return to Pulse.
-5. Browse to either script and press **A** again to switch it off. Original restores the stock palette. Each script has its own switch. Camera, inventory and camp suspend the scheduler. To Lookout restarts enabled scripts. Power cycling clears all mod choices.
+1. **Find a new valley.** Left from Original Colours goes to Afterglow. Keep going past Original Terrain to Archipelago and Alpine. On an imported map press A and read the warning. Start confirms a new world, B cancels. Switching throws away unsaved edits. If a different terrain is already saved the replacement stays volatile. From a genuinely empty writable save the first terrain you save becomes its identity.
+2. **Build an arch.** On the original terrace, open Mods and choose Architect. Press A, then Start to permit world edits. B twice returns to play. Equip Planks, hold R + Down until looking well down, then tap A to place a plank on nearby open ground. Look up with R + Up and back away. Leave four blocks clear to the east and above. Wait about 3¼ seconds for the lamp. Enable Living Lights too, then change Time in the pause menu.
+3. **Take a photograph.** Start → Camera. Select opens the darkroom. L/R there cycle the output plate, Start changes the finish and the D-pad adjusts the six settings. A returns to composition. A again exposes. B cancels. Start with Photo. Only select Experimental+ if you can leave the game developing for a long time. The tested bridge took about 70 minutes of emulated GBA time. The world stays frozen. Select hides progress. There is no on-cartridge photo storage.
 
-![The script page](gallery/script/pulse-on.png) ![Signal at placement](gallery/script/flare.png)
+![Mods](gallery/world/rack.png) ![Posts](gallery/world/posts.png) ![Night](gallery/world/night.png)
 
-The D-pad moves and turns. L jumps, A places and B digs. [Field guide](docs/FieldGuide.md) covers swimming, building and photography. The saved game layout is unchanged. Only Save World writes SRAM. Keep the experimental game and existing worlds separate. [Storage and backups](docs/Saves.md)
+| World control | Action |
+|---|---|
+| Up / Down, Left / Right | Walk and turn |
+| R + D-pad | Look up/down or strafe |
+| L | Jump or swim up |
+| A / B / R + B | Place, dig, scoop water |
+| Select | Materials, A equips |
+| Start | Pause, save, controls, camera, time, sound, diagnostics, return to lookout and Mods |
 
-## Repack without rebuilding the engine
+A successful **Save World** commits current terrain and ordinary player data including completed mod edits. Mod choices, script state and unfinished timers last for this session. No autosave. Keep a copy of the ROM and exact packs with a terrain save. If the game cannot match the pack, it offers a protected stock demo. Do not initialise or overwrite unrecognised data.
 
-In a fresh full package run the following commands from the project root. The supplied compiler reads manifest.json and init.lua as data. The second command lets you see the instructions before packaging.
+## Where to start making things
 
-~~~sh
-python3 -IB tools/ospc.py compile mods/pulse -o MyPulse.ospk
-python3 -IB tools/ospc.py disasm MyPulse.ospk
-python3 -IB tools/modpack.py repack OpenSP.gba build/Miami-Nights.ospk MyPulse.ospk build/Signal.ospk -o Custom.gba
-python3 -IB tools/modpack.py inspect Custom.gba
-~~~
+* [World API and first Lua mod](docs/WorldAPI.md) covers permissions, timing, materials and the example packs.
+* [Make a landscape](docs/Terrain03.md) covers PNG, RAW and restricted formula input.
+* [Lens and development guide](docs/Optics03.md) covers all ten outputs and the costs of the new effects.
+* [Bank, bytecode and save specification](docs/Wire03.md) includes deterministic replay.
+* [Earlier engineering notes](docs/Architecture.md) cover terrain streaming, the renderer and audio. For changed limits use the 0.3 documents above.
 
-Repacking replaces the entire list of up to four packs. Omit a pack to remove it. Supply a trusted ABI 2 ROM. Earlier palette files work unchanged. Earlier engines lack the VM. The [language card and examples](docs/Lua.md) describe the deliberately restricted Lua dialect and its differences from Lua 5.4.
-
-## Rebuild from the source archive
-
-Use a fresh extraction on Apple Silicon with command-line tools, Make, Python and Clang's ARM backend. The measured configuration used Apple Clang 21.0.0 and LLD 18.1.6 via Zig 0.13.0. The optional first line downloads the checksum-pinned linker to .local only. Skip it if already installed locally. With another suitable linker pass `LDARM=ld.lld` to Make. Other versions may change the ROM bytes.
+Use the included packager to assemble a different ROM **without rebuilding C**. The list replaces the bank. Work from the extracted full package or a built source tree.
 
 ```sh
-sh tools/linker.sh
-make -j1
-python3 -IB tools/rom.py OpenSP.gba
 python3 -IB tools/modpack.py inspect OpenSP.gba
-shasum -a 256 -c SHA256SUMS
-make -j1 test optics mod-test script-test
+python3 -IB tools/modpack.py repack OpenSP.gba build/Alpine.ospk build/Architect.ospk build/Living-Lights.ospk -o AlpineLab.gba
 ```
 
-The engine is freestanding ARM7TDMI code. No proprietary SDK, external assets or dumped BIOS are required. The Makefile builds an empty loader in build/empty.gba, compiles Miami Nights, Pulse and Signal into separate packs and writes OpenSP.gba. The [design generator](mods/miami-nights/design.py) is optional. To avoid stale object files, use a new extraction after changing compilers or compiler flags.
+## Reproduce the cartridge
 
-For optional macOS headless tests, the first line below downloads and builds a pinned local mGBA 0.10.5 core if you need it. The remaining commands run offline, with button sequences and synthetic memory-only save images. Run them on a working copy as they regenerate reports and captures.
+Use a fresh extraction of the source ZIP. The full distribution includes prebuilt files. Reproduction used Apple Silicon, Apple Clang 21.0.0 with ARM support, Python 3.9.6, GNU Make and LLD 18.1.6 via Zig 0.13.0. Provide the local linker as in the Makefile or use the optional checksum-pinned linker bootstrap. With an existing standalone linker pass `LDARM=ld.lld` or its absolute path to Make. Other versions may produce different bytes.
+
+```sh
+# Optional if the pinned project-local linker is absent
+sh tools/linker.sh
+make -j1
+shasum -a 256 -c SHA256SUMS
+python3 -IB tools/validate.py
+make -j1 test optics mod-test script-test world-test
+```
+
+The SHA list checks the populated and empty engine images and all 10 compiled packs. Validation also checks included captures, logs and links. The release directory has a second checksum list for the external files. The two optional bootstrap scripts obtain public tooling and keep it under .local. This development run used local tools.
+
+### Repeat the emulator experiments
+
+Use the supplied macOS harness with a local reduced mGBA library, FFmpeg with libx264/AAC, and ffprobe. The optional gallery check uses Node with built-ins only. Tests operate on memory-backed synthetic saves. Run in a disposable copy. Some tests replace the evidence files there.
 
 ```sh
 sh tools/mgba.sh
-make -j1 check
-make -j1 example
+make -j1 check example mod-check script-check
 sh tools/test-lens.sh 0 2
-make -j1 mod-check
-make -j1 script-check
+make -j1 world-play world-photos weight-check replay
+sh tests/terrain/run.sh
+sh tests/terrain/views.sh
+node tests/gallery.cjs
+sh tools/optical-play.sh OpenSP.gba proof reports/Proof.txt
+# In the full package, allow a long headless run
+make -j1 baseline-check SCRIPT_ROM=comparison/OpenSP-Scripting-0.2.0.gba
+sh tools/optical-play.sh OpenSP.gba full reports/Rerun.txt comparison/OpenSP-Scripting-0.2.0.gba
 ```
 
-To test both directions against the licensed alpha, set `ALPHA_ROM` to the absolute path of a **local copy of the alpha ROM** for the mod-check invocation. Its digest must match reports/alpha/Release.sha256. Without an alpha copy the cross-build test uses the empty loader and labels the result accordingly. Check also runs the historical comparisons when the separate milestone binaries are present. The source-only export excludes ROMs. Headless runs use utility priority on macOS, periodic sleeps and serial compilation.
+The full run checks both older exposures and compares the native shader to the emulated ARM image. The historical alpha and 0.1 ROMs are optional separate inputs for `ALPHA_ROM` and `make legacy-check LOADER_ROM=...`. Source-only exports omit milestone binaries. Movie targets temporarily require several hundred MB. [World.events](reports/World.events) is the recorded input tape. The archive contains the unmodified emulator PNGs. The full ZIP adds `media/OpenSP-World-Optics.mp4`, a real-time 62.45-second tour with the game audio.
 
-The script integration test also uses FFmpeg with libx264, AAC and ffprobe to record the demonstration. For the direct previous-loader save round trip, use make legacy-check with LOADER_ROM set to the verified 0.1.0 ROM path. The test hashes the ROM first and creates synthetic SRAM in memory. For the instruction layout experiment run sh tests/dispatch/run.sh. [Dependencies and licences](docs/Dependencies.md)
+## Private handoff
 
-## Engineering notes
+The standalone Git bundle includes the earlier tags and the isolated development branch. A local clone of the bundle recovers history. The private exporter `python3 -IB tools/build-release.py` expects a clean checkout, local linker, `.local/baseline.gba`, built images and recorded movie. It tests a fresh source extraction before producing release files.
 
-- [Renderer and menu](docs/Architecture.md), [world generation](docs/Terrain.md), [optics](docs/Optics.md) and [soundtrack](docs/Audio.md)
-- [Measured costs and regression evidence](reports/Results.md), [original alpha report](reports/alpha/Results.md) and [engine gallery](gallery/estuary.html)
-- [Bounded C parser](src/mods.c), [palette preview](src/modmenu.c), [video uploads](src/hw.c), [desktop tool](tools/modpack.py)
-- [Scripting architecture and next steps](docs/Scripting.md), [palette format](docs/PackFormat.md), [behaviour format](docs/Bytecode.md) and [dispatch experiments](reports/Dispatch.md).
-
-The private release exporter `python3 -IB tools/build-release.py` requires the local Git checkout, a clean tree, an existing build with its test evidence and a local ARM linker. It verifies a fresh source rebuild and writes only to project-local build and release directories.
-
-## Licence
-
-Copyright 2026–2027 Alex Nicholson. Original project code, the extension, examples and documentation are licensed under the [Apache License, Version 2.0](LICENSE). [NOTICE](NOTICE) records provenance. The earlier trailer and its music master are outside this experiment. Nothing is published by the build or packaging tools.
+Original code and assets retain the [Apache 2.0 licence](LICENSE). See [NOTICE](NOTICE). Nothing has been published.

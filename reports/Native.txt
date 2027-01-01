@@ -22,4 +22,7 @@ PASS full 4080-edit transaction, 16377 byte prefixes including final commit
 Sun / external blocker / local lamp: 59 21 48 (sum of RGB555 channels)
 Water / reflected clay / changed bed: 5e6a 3589 39aa
 Off-axis clay / snow: direct unchanged, experimental sums 2028 2097
-Optics 371658 pixel calls, deterministic, mutable lamp, pitch and parameter boundaries pass. Spawn e71cd194
+5.5 block plane 38400 rays, mean 0.0009760 max 0.0043745 blocks vs analytical range
+Submerged changing ceiling, steep 14c4 / 3566, shallow 41e5 / 41e5
+PASS mode separation, centre pinhole optics, plane Z, normals, ID, occlusion, submerged interface and 128 spp repeatability
+Optics 524520 pixel calls, deterministic, mutable lamp, pitch and parameter boundaries pass. Spawn e71cd194

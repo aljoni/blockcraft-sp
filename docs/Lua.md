@@ -1,5 +1,7 @@
 # Make a lantern blink
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 OpenSP Scripting 0.2.0 reads a small Lua dialect on your computer. A Game Boy Advance runs the resulting instructions. You can change what the lanterns do using just Python 3.9 or newer, a text editor, the supplied tools and a trusted **0.2.0 OpenSP.gba**. No Lua installation, ARM compiler or internet connection is needed for authoring.
 
 ## A two-second tour

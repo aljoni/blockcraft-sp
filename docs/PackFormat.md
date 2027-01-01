@@ -1,5 +1,7 @@
 # OpenSP content packs • format 1
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 OpenSP Scripting 0.2.0 keeps the Mod Loader 0.1.0 palette format. This page describes API 1, content type 1 (palette). A pack is a self-contained little-endian byte string. The compiler, the ROM packager and the console each check the parts they consume. The console knows nothing about the JSON authoring language. A different desktop front end can target these bytes directly.
 
 ## OSPK record

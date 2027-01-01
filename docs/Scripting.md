@@ -1,5 +1,7 @@
 # Why put a compiler between Lua and the valley?
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 The whole Pulse program, including its name and author, is 216 bytes. Its executable part is only 28 bytes. When you press A to turn it on, the engine needs a few pointers and one initial state word. It knows neither the name of the lamp nor what a pulse is.
 
 ## Design decision

@@ -1,5 +1,7 @@
 # Physical checklist • OpenSP Scripting 0.2.0
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 ## Alex's first run
 
 The alpha, Mod Loader 0.1.0 and this experiment share a header and save identity. The first loader handles palette packs only. Run the private experiment under a new filename such as **OpenSP-Scripting-0.2.0.gba** after backing up your existing files. Do not assume filename separation alone isolates saves. Start in volatile mode.

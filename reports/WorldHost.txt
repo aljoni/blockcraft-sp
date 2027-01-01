@@ -1,0 +1,94 @@
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 1   API 1
+glitchr:pulse   Pulse by GlitchR   v0.1.0   script
+ROM 216 bytes including 28 code, 12 constants, 4 effects
+Static requirements (bytes): state 4, locals 0, operand stack 4, heap 0
+2 functions, 1 handlers, max reserved ops 11/64 per callback
+Maximum weighted cost 11/224   permissions []
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 1   API 1
+glitchr:signal   Signal by GlitchR   v0.1.0   script
+ROM 212 bytes including 24 code, 16 constants, 4 effects
+Static requirements (bytes): state 0, locals 0, operand stack 8, heap 0
+2 functions, 1 handlers, max reserved ops 9/64 per callback
+Maximum weighted cost 9/224   permissions []
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 2   API 2
+cairn:living-lights   Living Lights by OpenSP   v0.3.0   script
+ROM 340 bytes including 104 code, 20 constants, 8 effects
+Static requirements (bytes): state 4, locals 4, operand stack 8, heap 0
+3 functions, 5 handlers, max reserved ops 22/64 per callback
+Maximum weighted cost 22/224   permissions []
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 2   API 2
+cairn:architect   Architect by OpenSP   v0.3.0   script
+ROM 524 bytes including 254 code, 40 constants, 0 effects
+Static requirements (bytes): state 20, locals 8, operand stack 16, heap 0
+4 functions, 1 handlers, max reserved ops 50/64 per callback
+Maximum weighted cost 136/224   permissions ['read', 'write']
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 2   API 2
+cairn:terraform   Terraform by OpenSP   v0.3.0   script
+ROM 384 bytes including 150 code, 20 constants, 0 effects
+Static requirements (bytes): state 12, locals 12, operand stack 16, heap 0
+2 functions, 1 handlers, max reserved ops 47/64 per callback
+Maximum weighted cost 212/224   permissions ['read', 'write']
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 2   API 2
+cairn:tides   Tides by OpenSP   v0.3.0   script
+ROM 332 bytes including 94 code, 20 constants, 0 effects
+Static requirements (bytes): state 16, locals 0, operand stack 16, heap 0
+2 functions, 1 handlers, max reserved ops 29/64 per callback
+Maximum weighted cost 201/224   permissions ['read', 'write']
+opensp.miami.nights  Miami Nights by OpenSP  v0.1.0  API 1 palette  128 frame(s), 61440 payload + 128 header = 61568 bytes
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 1   API 1
+glitchr:pulse   Pulse by GlitchR   v0.1.0   script
+ROM 216 bytes including 28 code, 12 constants, 4 effects
+Static requirements (bytes): state 4, locals 0, operand stack 4, heap 0
+2 functions, 1 handlers, max reserved ops 11/64 per callback
+Maximum weighted cost 11/224   permissions []
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 1   API 1
+glitchr:signal   Signal by GlitchR   v0.1.0   script
+ROM 212 bytes including 24 code, 16 constants, 4 effects
+Static requirements (bytes): state 0, locals 0, operand stack 8, heap 0
+2 functions, 1 handlers, max reserved ops 9/64 per callback
+Maximum weighted cost 9/224   permissions []
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 2   API 2
+cairn:living-lights   Living Lights by OpenSP   v0.3.0   script
+ROM 340 bytes including 104 code, 20 constants, 8 effects
+Static requirements (bytes): state 4, locals 4, operand stack 8, heap 0
+3 functions, 5 handlers, max reserved ops 22/64 per callback
+Maximum weighted cost 22/224   permissions []
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 2   API 2
+cairn:architect   Architect by OpenSP   v0.3.0   script
+ROM 524 bytes including 254 code, 40 constants, 0 effects
+Static requirements (bytes): state 20, locals 8, operand stack 16, heap 0
+4 functions, 1 handlers, max reserved ops 50/64 per callback
+Maximum weighted cost 136/224   permissions ['read', 'write']
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 2   API 2
+cairn:terraform   Terraform by OpenSP   v0.3.0   script
+ROM 384 bytes including 150 code, 20 constants, 0 effects
+Static requirements (bytes): state 12, locals 12, operand stack 16, heap 0
+2 functions, 1 handlers, max reserved ops 47/64 per callback
+Maximum weighted cost 212/224   permissions ['read', 'write']
+OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM 2   API 2
+cairn:tides   Tides by OpenSP   v0.3.0   script
+ROM 332 bytes including 94 code, 20 constants, 0 effects
+Static requirements (bytes): state 16, locals 0, operand stack 16, heap 0
+2 functions, 1 handlers, max reserved ops 29/64 per callback
+Maximum weighted cost 201/224   permissions ['read', 'write']
+field.alpine  Alpine by OpenSP  v0.3.0  terrain  41152 bytes
+field.archipelago  Archipelago by OpenSP  v0.3.0  terrain  41152 bytes
+field.afterglow  Afterglow by OpenSP  v0.3.0  lens  140 bytes
+10/10 slots, 146020 bytes used in bank, 1048576 ROM bytes
+8481c7480215021dff640f38e3be4d5800eebb788d922a963b41cb4601b8f21f OpenSP.gba
+ID 2OSP / SRAM_V113 offset 00000164
+header OK, complement 38, 1048576 bytes, SHA-256 8481c7480215021dff640f38e3be4d5800eebb788d922a963b41cb4601b8f21f
+PASS Lua permissions and diagnostics, 17 valid packs, 578 malformed packs with repaired CRC, 5024 prefix cuts
+PASS C VM and registry validation, 578 malformed, truncation, mixed and excess slots
+PASS independent Python RNG and checksum oracle, second events, 2880 draws including seed replay
+PASS event coordinates, conditions, five world queries, inclusive radius, invalid Y and player state
+PASS Y, radius, material and per-owner limits, FIFO compaction, fault cancellation and peer isolation
+PASS 640 weighted ticks, 80 grants each for 8 scripts, saturated queues, FIFO events and overload isolation
+PASS four simultaneous Lua examples, timed arch, preserved obstruction, cut, lift, paving, two tide cycles and lamp effects
+PASS terrain binding, removal, wrong ID, changed CRC, sticky lock, stock and terrain capacity
+PASS binding faults, mismatched valid slots, mixed formats, checksummed bad footer and length
+PASS terrain first save, 137 cut points through final commit
+PASS terrain 4071-edit overwrite, 16377 cut points through final commit
+build/landlab/alpine.ospk PASS 65536 heights / 1572864 voxels, spawn (1024,13,1024), 1365 trunk, 29917 cave, 38573 water voxels
+build/landlab/archipelago.ospk PASS 65536 heights / 1572864 voxels, spawn (1024,11,1024), 736 trunk, 9923 cave, 154241 water voxels
+PASS PNG, raw, formula, pack integrity, deterministic build, boundaries and cache eviction

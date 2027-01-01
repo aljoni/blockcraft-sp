@@ -1,5 +1,7 @@
 # OpenSP Scripting 0.2.0 · OSVM 1
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 An independent compiler can emit a complete script pack with the tables below. OpenSP reads the instructions directly from cartridge ROM. The pack contains no host paths, addresses, native code, Lua runtime data or save fields. The only mutable words available to a program belong to its own session state and current callback.
 
 All offsets are **decimal byte offsets** relative to the structure named in the heading. Multi-byte fields are little-endian. Counts and indices are unsigned, indices start at zero, and reserved bytes must be zero. A word in the VM is a signed 32-bit two's-complement integer.

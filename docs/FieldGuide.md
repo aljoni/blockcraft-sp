@@ -1,5 +1,7 @@
 # Field guide • Estuary
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 ![Opening view](../gallery/welcome.png) ![The first overlook](../gallery/outlook.png)
 
 Open **OpenSP.gba**. Four small changes of scenery are hidden inside one hillside. At the default seed **4217**, walk down through the trees, cross the lighted bridge, look for the cave on the left bank, then climb back up for sunset. Use **Start → To lookout** if you lose your bearings. This returns you to the original terrace with all your changes intact.

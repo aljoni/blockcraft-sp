@@ -1,33 +1,34 @@
-Title after 273 scans, world init incl. progress 61958910 cycles, storage 0
-OpenSP.gba discovery=724312 cycles palettes=1 scripts=2 rejected=0
-turn LCD=256 polls=256 new_draws=52 changed=52 changed_Hz=12.13 firstChanged=7 maxGap=7 mean/maxRender=1147994/1275289 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.370%
-tilt up LCD=58 polls=58 new_draws=13 changed=13 changed_Hz=13.39 firstChanged=7 maxGap=7 mean/maxRender=900439/1206712 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.372%
-open sky LCD=256 polls=256 new_draws=59 changed=50 changed_Hz=11.67 firstChanged=5 maxGap=5 mean/maxRender=925688/1158340 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.374%
-tilt down LCD=94 polls=94 new_draws=20 changed=20 changed_Hz=12.71 firstChanged=5 maxGap=6 mean/maxRender=1042752/1278975 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.365%
-ground LCD=256 polls=256 new_draws=70 changed=70 changed_Hz=16.33 firstChanged=7 maxGap=7 mean/maxRender=732416/1130799 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.374%
-return LCD=36 polls=36 new_draws=6 changed=7 changed_Hz=11.61 firstChanged=1 maxGap=6 mean/maxRender=1230260/1275719 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.374%
-walk LCD=200 polls=200 new_draws=34 changed=34 changed_Hz=10.15 firstChanged=7 maxGap=7 mean/maxRender=1233446/1393324 peakSim=100318 peakStreamBatch=247772 chunks=16 audio=0.374%
-swim LCD=200 polls=200 new_draws=60 changed=60 changed_Hz=17.92 firstChanged=6 maxGap=6 mean/maxRender=607362/1052287 peakSim=67040 peakStreamBatch=227893 chunks=24 audio=0.393%
-riverbed LCD=256 polls=256 new_draws=78 changed=78 changed_Hz=18.20 firstChanged=4 maxGap=6 mean/maxRender=626743/1278086 peakSim=18285 peakStreamBatch=0 chunks=0 audio=0.370%
+Title after 277 scans, world init incl. progress 63065009 cycles, storage 0
+build/compat.gba discovery=741274 cycles palettes=1 scripts=2 rejected=0
+turn LCD=256 polls=256 new_draws=52 changed=52 changed_Hz=12.13 firstChanged=7 maxGap=7 mean/maxRender=1147993/1276053 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.370%
+tilt up LCD=58 polls=58 new_draws=13 changed=13 changed_Hz=13.39 firstChanged=7 maxGap=7 mean/maxRender=900442/1205927 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.379%
+open sky LCD=256 polls=256 new_draws=59 changed=50 changed_Hz=11.67 firstChanged=5 maxGap=5 mean/maxRender=925698/1158296 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.374%
+tilt down LCD=94 polls=94 new_draws=20 changed=20 changed_Hz=12.71 firstChanged=5 maxGap=6 mean/maxRender=1042731/1279882 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.365%
+ground LCD=256 polls=256 new_draws=70 changed=70 changed_Hz=16.33 firstChanged=7 maxGap=7 mean/maxRender=732418/1131408 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.373%
+return LCD=36 polls=36 new_draws=6 changed=7 changed_Hz=11.61 firstChanged=1 maxGap=6 mean/maxRender=1229970/1275719 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.372%
+walk LCD=200 polls=200 new_draws=34 changed=34 changed_Hz=10.15 firstChanged=7 maxGap=7 mean/maxRender=1236141/1389928 peakSim=86049 peakStreamBatch=249036 chunks=16 audio=0.374%
+swim LCD=200 polls=200 new_draws=60 changed=60 changed_Hz=17.92 firstChanged=6 maxGap=6 mean/maxRender=607338/1050988 peakSim=67040 peakStreamBatch=229316 chunks=24 audio=0.393%
+riverbed LCD=256 polls=256 new_draws=78 changed=78 changed_Hz=18.20 firstChanged=4 maxGap=6 mean/maxRender=626718/1278083 peakSim=18285 peakStreamBatch=0 chunks=0 audio=0.370%
 active=0 scans=2512 vm=0 palette=0 cycles combined=0.0000% peakTick=0 drops=0
-settings at scan 3778  state 7  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
-cancel and completion, 782 scans for 38400 samples, script tick held at 0
-Deepest stack words, system 1248 of 5632 bytes  IRQ 100 of 408
-Title after 273 scans, world init incl. progress 61958910 cycles, storage 0
-OpenSP.gba discovery=724312 cycles palettes=1 scripts=2 rejected=0
-turn LCD=256 polls=256 new_draws=52 changed=52 changed_Hz=12.13 firstChanged=7 maxGap=7 mean/maxRender=1148568/1266914 peakSim=32781 peakStreamBatch=0 chunks=0 audio=0.370%
-tilt up LCD=58 polls=58 new_draws=13 changed=13 changed_Hz=13.39 firstChanged=7 maxGap=7 mean/maxRender=900527/1206712 peakSim=32781 peakStreamBatch=0 chunks=0 audio=0.372%
-open sky LCD=256 polls=256 new_draws=59 changed=50 changed_Hz=11.67 firstChanged=5 maxGap=5 mean/maxRender=925064/1156298 peakSim=27390 peakStreamBatch=0 chunks=0 audio=0.374%
-tilt down LCD=94 polls=94 new_draws=20 changed=20 changed_Hz=12.71 firstChanged=5 maxGap=6 mean/maxRender=1042807/1278975 peakSim=32781 peakStreamBatch=0 chunks=0 audio=0.365%
-ground LCD=256 polls=256 new_draws=71 changed=71 changed_Hz=16.57 firstChanged=6 maxGap=6 mean/maxRender=736840/1133042 peakSim=27390 peakStreamBatch=0 chunks=0 audio=0.374%
+settings at scan 3786  state 7  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+cancel and completion, 916 scans for 38400 samples, script tick held at 0
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Title after 277 scans, world init incl. progress 63065009 cycles, storage 0
+build/compat.gba discovery=741274 cycles palettes=1 scripts=2 rejected=0
+turn LCD=256 polls=256 new_draws=51 changed=51 changed_Hz=11.90 firstChanged=6 maxGap=6 mean/maxRender=1148654/1275712 peakSim=41241 peakStreamBatch=0 chunks=0 audio=0.370%
+tilt up LCD=58 polls=58 new_draws=13 changed=13 changed_Hz=13.39 firstChanged=7 maxGap=7 mean/maxRender=900530/1205927 peakSim=41241 peakStreamBatch=0 chunks=0 audio=0.379%
+open sky LCD=256 polls=256 new_draws=59 changed=50 changed_Hz=11.67 firstChanged=5 maxGap=5 mean/maxRender=925142/1156298 peakSim=34440 peakStreamBatch=0 chunks=0 audio=0.374%
+tilt down LCD=94 polls=94 new_draws=20 changed=20 changed_Hz=12.71 firstChanged=5 maxGap=6 mean/maxRender=1041052/1279882 peakSim=41241 peakStreamBatch=0 chunks=0 audio=0.365%
+point 4 transient clock delta -1 scans at LCD boundary
+ground LCD=256 polls=256 new_draws=70 changed=71 changed_Hz=16.57 firstChanged=1 maxGap=6 mean/maxRender=734187/1129095 peakSim=34440 peakStreamBatch=0 chunks=0 audio=0.373%
 point 5 transient clock delta 2 scans at LCD boundary
-return LCD=36 polls=36 new_draws=6 changed=6 changed_Hz=9.95 firstChanged=6 maxGap=6 mean/maxRender=1230260/1275719 peakSim=32781 peakStreamBatch=0 chunks=0 audio=0.374%
-walk LCD=200 polls=200 new_draws=34 changed=34 changed_Hz=10.15 firstChanged=7 maxGap=7 mean/maxRender=1232144/1380683 peakSim=111329 peakStreamBatch=247772 chunks=16 audio=0.374%
-swim LCD=200 polls=200 new_draws=59 changed=59 changed_Hz=17.62 firstChanged=6 maxGap=6 mean/maxRender=607613/1052287 peakSim=77065 peakStreamBatch=229182 chunks=24 audio=0.393%
-riverbed LCD=256 polls=256 new_draws=77 changed=78 changed_Hz=18.20 firstChanged=2 maxGap=6 mean/maxRender=627571/1288475 peakSim=30315 peakStreamBatch=0 chunks=0 audio=0.370%
-active=1 scans=2512 vm=4552446 palette=314391 cycles combined=0.6897% peakTick=6517 drops=0
-settings at scan 3778  state 7  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
-cancel and completion, 782 scans for 38400 samples, script tick held at 184
-script/photo at scan 4813  state 9  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
-Deepest stack words, system 1248 of 5632 bytes  IRQ 100 of 408
+return LCD=36 polls=36 new_draws=6 changed=6 changed_Hz=9.95 firstChanged=6 maxGap=6 mean/maxRender=1229970/1275719 peakSim=41241 peakStreamBatch=0 chunks=0 audio=0.372%
+walk LCD=200 polls=200 new_draws=34 changed=34 changed_Hz=10.15 firstChanged=7 maxGap=7 mean/maxRender=1232021/1382513 peakSim=121199 peakStreamBatch=249036 chunks=16 audio=0.375%
+swim LCD=200 polls=200 new_draws=59 changed=59 changed_Hz=17.62 firstChanged=6 maxGap=6 mean/maxRender=607495/1052473 peakSim=84115 peakStreamBatch=230605 chunks=24 audio=0.392%
+riverbed LCD=256 polls=256 new_draws=77 changed=77 changed_Hz=17.96 firstChanged=4 maxGap=6 mean/maxRender=627860/1288472 peakSim=38775 peakStreamBatch=0 chunks=0 audio=0.370%
+active=1 scans=2512 vm=8058985 palette=319727 cycles combined=1.1874% peakTick=8165 drops=0
+settings at scan 3786  state 7  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+cancel and completion, 916 scans for 38400 samples, script tick held at 184
+script/photo at scan 4955  state 9  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
 PASS matched inputs, player state, clock, camera pause, cancellation and identical Mode 3 pixels

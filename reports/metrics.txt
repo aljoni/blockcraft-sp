@@ -1,14 +1,14 @@
-Title after 273 scans, world init incl. progress 61958910 cycles, storage 0
-standing at scan 366  state 5  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
-Stationary settle 49 scans, final pass 8439301 cycles
-turn LCD=256 polls=256 new_draws=52 changed=52 changed_Hz=12.13 firstChanged=7 maxGap=7 mean/maxRender=1148204/1274997 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.374%
-tilt up LCD=58 polls=58 new_draws=13 changed=13 changed_Hz=13.39 firstChanged=6 maxGap=6 mean/maxRender=906988/1204456 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.370%
-open sky LCD=256 polls=256 new_draws=59 changed=50 changed_Hz=11.67 firstChanged=5 maxGap=5 mean/maxRender=925012/1158432 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.370%
-tilt down LCD=94 polls=94 new_draws=20 changed=20 changed_Hz=12.71 firstChanged=5 maxGap=6 mean/maxRender=1044618/1278977 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.371%
-ground LCD=256 polls=256 new_draws=71 changed=71 changed_Hz=16.57 firstChanged=6 maxGap=6 mean/maxRender=736917/1133334 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.372%
-walk LCD=200 polls=200 new_draws=34 changed=34 changed_Hz=10.15 firstChanged=7 maxGap=7 mean/maxRender=1236616/1393322 peakSim=100318 peakStreamBatch=247772 chunks=16 audio=0.373%
-waterside at scan 2197  state 5  pos 1027.60 4.00 1036.92  view 48 -20  edits 0  step 1
-swim LCD=200 polls=200 new_draws=60 changed=60 changed_Hz=17.92 firstChanged=6 maxGap=6 mean/maxRender=607344/1051729 peakSim=67040 peakStreamBatch=227893 chunks=24 audio=0.394%
-swim at scan 2487  state 5  pos 1030.46 4.00 1044.45  view 48 -20  edits 0  step 2
-riverbed LCD=256 polls=256 new_draws=78 changed=78 changed_Hz=18.20 firstChanged=4 maxGap=6 mean/maxRender=626660/1278124 peakSim=18285 peakStreamBatch=0 chunks=0 audio=0.367%
-Deepest stack words, system 1248 of 5632 bytes  IRQ 100 of 408
+Title after 282 scans, world init incl. progress 63074645 cycles, storage 0
+standing at scan 375  state 5  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+Stationary settle 49 scans, final pass 8439234 cycles
+turn LCD=256 polls=256 new_draws=52 changed=52 changed_Hz=12.13 firstChanged=7 maxGap=7 mean/maxRender=1148190/1275809 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.374%
+tilt up LCD=58 polls=58 new_draws=13 changed=13 changed_Hz=13.39 firstChanged=6 maxGap=6 mean/maxRender=906991/1204456 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.370%
+open sky LCD=256 polls=256 new_draws=59 changed=50 changed_Hz=11.67 firstChanged=5 maxGap=5 mean/maxRender=925023/1158756 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.372%
+tilt down LCD=94 polls=94 new_draws=20 changed=20 changed_Hz=12.71 firstChanged=5 maxGap=6 mean/maxRender=1044616/1278977 peakSim=20751 peakStreamBatch=0 chunks=0 audio=0.367%
+ground LCD=256 polls=256 new_draws=71 changed=71 changed_Hz=16.57 firstChanged=6 maxGap=6 mean/maxRender=736852/1132454 peakSim=17365 peakStreamBatch=0 chunks=0 audio=0.372%
+walk LCD=200 polls=200 new_draws=34 changed=34 changed_Hz=10.15 firstChanged=7 maxGap=7 mean/maxRender=1235261/1382552 peakSim=97294 peakStreamBatch=249036 chunks=16 audio=0.374%
+waterside at scan 2206  state 5  pos 1027.60 4.00 1036.92  view 48 -20  edits 0  step 1
+swim LCD=200 polls=200 new_draws=60 changed=60 changed_Hz=17.92 firstChanged=6 maxGap=6 mean/maxRender=607350/1051123 peakSim=67040 peakStreamBatch=229316 chunks=24 audio=0.394%
+swim at scan 2496  state 5  pos 1030.46 4.00 1044.45  view 48 -20  edits 0  step 2
+riverbed LCD=256 polls=256 new_draws=78 changed=78 changed_Hz=18.20 firstChanged=4 maxGap=6 mean/maxRender=626702/1278124 peakSim=18285 peakStreamBatch=0 chunks=0 audio=0.369%
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408

@@ -1,5 +1,7 @@
 # Make a first palette
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 You need Python 3.9 or newer, the included [compiler](../tools/modpack.py), two JSON files and a trusted **Scripting 0.2.0** ROM. No GBA toolchain, internet or Python packages are needed to change content. Work on your computer in a new copy of this project. All example commands run from its root. Keep your alpha and any real saves elsewhere.
 
 ![Original](../gallery/original-dusk.png) ![Miami Nights](../gallery/miami-dusk.png)

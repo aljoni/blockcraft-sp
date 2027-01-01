@@ -1,0 +1,1 @@
+PASS 35 gallery studies, links, groups, presets, navigation and 6x pixel coordinates (DOM shim)

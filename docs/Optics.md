@@ -1,5 +1,7 @@
 # OpenSP still camera
 
+> Earlier milestone reference. For 0.3.0 use the [current guide](../README.md), [world API](WorldAPI.md), [ABI 3 and OSVM 2](Wire03.md) and [optics updates](Optics03.md). The current packager targets the 1 MiB ROM.
+
 [tracer.c](../src/tracer.c) traces one RGB555 sample at a time through the current editable voxel cache. [camera.c](../src/camera.c) freezes the scene, handles the viewfinder, runs exposures and combines the results in Mode 3. Both use the GBA CPU. The ROM provides sine, reciprocal and small material-pattern tables. There are no stored scene photographs, reflection maps or prerecorded views.
 
 ## Taking a photograph

@@ -14,3 +14,5 @@ The development tools below remain external to both archives. They are listed to
 | Optional demo recording | FFmpeg and ffprobe, libx264 video and native AAC | Local build reports GPL v3 or later via ffmpeg -L. [FFmpeg licensing](https://ffmpeg.org/legal.html), [x264 GPL](https://www.videolan.org/developers/x264.html) |
 
 The [Lua manual](https://www.lua.org/manual/5.4/) is a language reference only. The parser, assembler, verifier, VM and examples were written for OpenSP. The demo soundtrack is the game's own output from mGBA. The historical trailer in the original notice is a separate work and is absent here.
+
+The 0.3 toolchain also has an optional gallery interaction test using only built-ins in Node.js 24.22.3 (MIT and [bundled component notices](https://github.com/nodejs/node/blob/main/LICENSE)). The gallery itself is offline HTML, CSS and JavaScript. Terrain conversion uses the Python standard library. No new third-party code or imagery is embedded in a pack.
