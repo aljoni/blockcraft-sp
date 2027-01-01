@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the Voxel · OpenSP optical laboratory</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#111517;--hair:#343d3f;--paper:#f4f0e8;--faint:#a7b5b6;--lit:#ffc28e;--mono:ui-monospace,"SF Mono",Consolas,monospace}
+body{background:var(--ink);color:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:auto;padding:0 4.3vw 3rem;max-width:1570px}
+header,nav,footer,.tools,.between,.links,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.between{justify-content:space-between}
+header{border-bottom:1px solid var(--hair);padding:22px 0}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:#778083}
+a:hover,button:hover{color:var(--lit)}
+small,.cap,h3,.data dt,.data dd,.links,.controls{font:12px/1.6 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+small,.cap,.data dt,footer{color:var(--faint)}
+nav a{font-size:14px}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.14;letter-spacing:-.035em}
+h1{font-size:clamp(36px,4.25vw,65px);margin:24px 0}
+h2{font-size:clamp(36px,3.4vw,54px);margin:14px 0 16px}
+h3{margin:32px 0 15px;color:var(--faint)}
+button,select{font:inherit;background:none;color:inherit;border:1px solid var(--hair);border-radius:4px;padding:7px 11px;cursor:pointer}
+button:hover,select:hover{border-color:#687473}
+button[aria-pressed=true]{color:var(--lit);border-color:var(--lit)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--lit);outline-offset:3px}
+.tools{gap:6px}
+.tools button{font-size:14px}
+strong,.accent,.data dd{color:var(--lit);font-weight:500}
+main{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(300px,1fr);gap:3.4vw;align-items:center}
+.stage{margin:0;min-width:0}
+.mat{display:grid;place-items:safe center;background:#080a0b;border:1px solid var(--hair);aspect-ratio:3/2;overflow:auto;max-width:100%}
+.print{width:100%;aspect-ratio:3/2;position:relative}
+.print img,.thumb img{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.print img{position:absolute;inset:0;pointer-events:none}
+.print #proof{clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;left:var(--position);width:2px;background:white;box-shadow:0 0 2px #000}
+#slide{position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;width:100%;height:100%}
+#divider:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:20px/32px sans-serif;width:32px;text-align:center;border-radius:50%;color:black;background:white}
+#split:focus-within #divider:after{outline:3px solid #ed8138}
+[hidden]{display:none!important}
+aside p{max-width:46ch;color:#c9d1ce}
+.controls{margin-top:13px;gap:8px}
+select{max-width:100%;color:var(--paper);background-color:var(--ink)}
+.data{margin:23px 0;display:grid;grid-template-columns:auto auto;row-gap:4px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:15px 0}
+.data dt,.data dd{letter-spacing:0}
+.data dd{text-align:right;margin:0}
+.data dd:nth-of-type(1){font-size:16px;line-height:1.15}
+.links{font-size:11px;gap:16px}
+.on{border:1px solid var(--lit)}
+#rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:19px 13px}
+.thumb{display:block;text-align:left;border:none;padding:0;font-size:14px}
+.thumb span{display:block;margin-top:6px}
+.thumb img{outline:1px solid transparent;outline-offset:2px}
+.thumb[aria-pressed=true] img{outline-color:var(--lit)}
+footer{margin-top:32px;padding-top:19px;border-top:1px solid var(--hair);font-size:14px}
+footer p{max-width:70ch;margin:0}
+@media(max-width:965px){main{grid-template-columns:1fr;gap:27px}aside p{max-width:none}#rail{grid-template-columns:repeat(4,minmax(0,1fr))}h1{margin:16px 0}.between{margin-bottom:15px}}
+@media(max-width:570px){#rail{grid-template-columns:repeat(2,minmax(0,1fr))}header{gap:6px}h1{font-size:36px;margin-bottom:0}.tools{margin:6px 0}.links{font-size:10px}body{padding:0 5vw 3em}}
+</style>
+<header><span class="cap"><span class="accent">OpenSP</span> &nbsp; / &nbsp; Optical laboratory</span><nav><a href="Report.html">Research report</a> <a href="Beyond.gba" download>Download ROM ↓</a></nav></header>
+<div class="between"><h1>Beyond the Voxel</h1><div class="tools"><button id="prev" aria-label="Previous photograph">← Previous</button><button id="next" aria-label="Next photograph">Next →</button></div></div>
+<main>
+<figure class="stage">
+<div class="mat" id="mat"><div class="print" id="print">
+<img id="image" alt="">
+<div id="split" hidden><img alt="" id="proof"><div id="divider"></div><input id="slide" aria-label="Width of single-sample comparison" type="range" min="0" max="100" value="38"></div>
+</div></div>
+<figcaption class="between controls">
+<div class="switch"><select id="quality" aria-label="Exposure"></select><button id="compare" aria-pressed="false">Compare proof</button></div>
+<select aria-label="Magnification" id="mag"><option value="0">Fit</option><option value="1">Native · 1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select>
+</figcaption>
+</figure>
+<aside aria-live="polite">
+<div class="cap accent" id="index"></div><h2 id="title"></h2>
+<p id="story"></p>
+<dl class="data">
+<dt>GBA time · mGBA</dt><dd id="time"></dd>
+<dt>Primary rays</dt><dd id="prim"></dd>
+<dt>Secondary rays</dt><dd id="sec"></dd>
+<dt>Shadow rays</dt><dd id="shadow"></dd>
+<dt id="extra"></dt><dd id="extval"></dd>
+<dt>Scene ID</dt><dd id="scene"></dd>
+<dt>Framebuffer</dt><dd id="rgb"></dd>
+</dl>
+<div class="links"><a id="native">Native PNG</a><a id="large">4× PNG</a><a id="raw">RGB555</a><a id="receipt">Receipt</a></div>
+</aside>
+</main>
+<h3>Contact sheet &nbsp; / &nbsp; 240 × 160</h3>
+<div id="rail"></div>
+<footer><p>Every photograph came from the ROM running in mGBA. Times count emulated refreshes during exposure. Physical testing of this cartridge is pending.</p><a href="manifest.json">Exposure manifest</a></footer>
+<script id="records" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id), records=JSON.parse($('records').textContent)
+let current=0
+const number=x=>x.toLocaleString('en-GB'), pad=x=>String(x).padStart(2,'0')
+const options=['Proof · 1','Study · 4','Print · 24','Plate · 128','Auto · 24–128']
+function expose(){
+ const v=records[current], r=v.takes[Number($('quality').value)]
+ const p='photographs/'+r.file
+ $('image').src=p+'.png'
+ $('image').alt=v.alt
+ $('proof').src='photographs/'+v.takes[0].file+'.png'
+ for(const [id,suffix] of Object.entries({native:'.png',large:'-4x.png',raw:'.rgb555',receipt:'.json'})) $(id).href=p+suffix
+ $('time').textContent=r.time
+ $('prim').textContent=number(r.primary_rays)
+ $('sec').textContent=number(r.secondary_rays)
+ $('shadow').textContent=number(r.shadow_rays)
+ $('scene').textContent=r.scene_checksum
+ $('rgb').textContent=r.framebuffer_checksum
+ const pair=r.light_paths?['Floor deposits',r.deposits]:r.refined_pixels?['Refined pixels',r.refined_pixels]:r.visibility_rays?['Occlusion rays',r.visibility_rays]:['Internal reflections',r.internal_reflections]
+ $('extra').textContent=pair[0];$('extval').textContent=number(pair[1])
+ $('compare').hidden=r.preset===0
+ if(r.preset===0)split(false)
+}
+function slide(){ $('print').style.setProperty('--position',$('slide').value+'%') }
+function split(active){
+ $('split').hidden=!active;$('compare').setAttribute('aria-pressed',String(active))
+ $('compare').textContent=active?'Proof ← → Result':'Compare proof'
+ slide()
+}
+function select(i){
+ current=(i+records.length)%records.length
+ const v=records[current]
+ $('index').textContent='Plate '+pad(current+1)+' / '+records.length+'    ·    '+v.study
+ $('title').textContent=v.title;$('story').textContent=v.story
+ $('quality').replaceChildren(...v.takes.map((r,j)=>new Option(options[r.preset]+' spp',String(j))))
+ $('quality').value=String(v.takes.findIndex(r=>r.preset===3))
+ ;[...$('rail').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(j===current)))
+ expose()
+}
+records.forEach((r,i)=>{
+ const b=document.createElement('button'),img=document.createElement('img'),label=document.createElement('span')
+ img.alt='';img.src='photographs/'+r.takes.find(t=>t.preset===3).file+'.png'
+ label.textContent=pad(i+1)+'  '+r.title;b.className='thumb';b.append(img,label)
+ b.onclick=()=>{select(i);$('mat').scrollIntoView({block:'nearest'})};$('rail').append(b)
+})
+$('next').onclick=()=>select(current+1);$('prev').onclick=()=>select(current-1)
+$('slide').oninput=slide;$('compare').onclick=()=>split($('split').hidden)
+$('mag').onchange=()=>{$('print').style.width=+$('mag').value?240*+$('mag').value+'px':'100%'}
+$('quality').onchange=expose
+window.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return
+ if(e.key==='ArrowRight')select(current+1)
+ if(e.key==='ArrowLeft')select(current-1)
+})
+select(0)
+</script>
+</html>
