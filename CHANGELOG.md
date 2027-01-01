@@ -1,12 +1,16 @@
 # OpenSP milestones
 
+## Beyond the Voxel R1 · 1 January 2027
+
+Added an independent optical laboratory cartridge with analytic solids, an indexed Klein bottle mesh, a finite-aperture camera, adaptive sampling and recoverable mGBA captures. [Explore eleven plates and their evidence](docs/research/README.md). Research hardware qualification is pending. The Cinema target and binary are unchanged.
+
 ## Repository infrastructure
 
 Integrated the public alpha with the [source-only milestone history](docs/History.md). Added bounded source verification, documented dependencies, curated cartridge captures, reproducible controller tests and a beginner Lua workflow. The Cinema engine and its reference ROM are unchanged.
 
 ## Cinema 0.4.0
 
-Reconstruct an indexed frame, verify the simulation and image, or walk into the reconstructed world. Added named shots, clock separation, deterministic replay, Span and Hamlet builders, faster edit restoration and a faster offline tracer. Physical qualification is pending. [Play and reproduce](README.md#reproduce-it-yourself)
+Reconstruct an indexed frame, verify the simulation and image, or walk into the reconstructed world. Added named shots, clock separation, deterministic replay, Span and Hamlet builders, faster edit restoration and a faster offline tracer. Frame 09390 matched on a [physical GBA SP](docs/Hardware04.md). [Play and reproduce](README.md#reproduce-it-yourself)
 
 ## World & Optics 0.3.0
 

@@ -2,8 +2,14 @@
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict')
 const root = process.argv[2]
 const load = name=>fs.readFileSync(path.join(root,name),'utf8')
-const page=load('index.html'), report=load('Report.html')
+const page=process.argv[3]?fs.readFileSync(process.argv[3],'utf8'):load('index.html'), report=load('Report.html')
 function file(name){
+  if(name.startsWith('data:')){
+    const bytes=Buffer.from(name.split(',')[1],'base64')
+    assert(bytes.length>0)
+    if(name.startsWith('data:application/json')) JSON.parse(bytes)
+    return
+  }
   assert(fs.statSync(path.join(root,name)).size>0, name)
 }
 for (const html of [page,report]){
@@ -46,7 +52,12 @@ for(let i=0;i<list.length;i++){
     ids.quality.value=String(j);ids.quality.onchange()
     assert.equal(ids.rgb.textContent,item.takes[j].framebuffer_checksum)
     assert.equal(ids.image.src,ids.native.href)
-    for(const id of ['native','large','raw','receipt'])file(ids[id].href)
+    for(const id of ['native','large','raw','receipt']){
+      const link=ids[id]
+      file(link.href)
+      if(process.argv[3])assert(fs.readFileSync(path.join(root,'photographs',link.download)).equals(Buffer.from(link.href.split(',')[1],'base64')))
+    }
+    if(process.argv[3])assert.equal(ids.proof.src.split(',')[1],fs.readFileSync(path.join(root,'photographs',item.takes[0].file+'.png')).toString('base64'))
     assert.equal(ids.compare.hidden,j===0)
     n++
   }

@@ -59,12 +59,12 @@ The host diagnostic reproduced all {len(allrows)} receipt checksums with matchin
 
 ## Reproducing the experiment
 
-Open [the gallery](index.html) locally and use Compare proof to inspect each plate. The [manifest](manifest.json) links the exposure information by filename. Use the [research build guide](source/lab/README.md) and [capture procedure](source/lab/capture.md) in the supplied source tree. Additional numerical detail appears in [solids](source/lab/solids.md) and [Klein geometry](source/lab/klein.md). The evidence folder includes compiler information, link map, original Cinema baseline, numerical results, interruption tests and the independent rebuild log.
+Open [the gallery](index.html) locally and use Compare proof to inspect each plate. The [manifest](manifest.json) links the exposure information by filename. Use the [research build guide](source/lab/README.md) and [capture procedure](source/lab/capture.md) in the supplied source tree. Additional numerical detail appears in [solids](source/lab/solids.md) and [Klein geometry](source/lab/klein.md). The evidence folder includes numerical results, interruption tests and the original independent rebuild log.
 
 **Research cartridge SHA-256**
 `{m['rom_sha256']}`
 
-**First physical check, if commissioned later.** Verify that exact ROM, then start on menu 01 with Proof and press A. Use Select after it finishes. Compare the ID and pixel code to 6ADB1C43 and C8C025D9. Record the display interval estimate and a separate wall time. Test B then A on a second Proof. Confirm the picture survives toggling Select. Return with B. Record any discrepancy before attempting a longer exposure. No physical verification of this research build is claimed.""")
+**Suggested first physical check.** Verify that exact ROM, then start on menu 01 with Proof and press A. Use Select after it finishes. Compare the ID and pixel code to 6ADB1C43 and C8C025D9. Record the display interval estimate and a separate wall time. Test B then A on a second Proof. Confirm the picture survives toggling Select. Return with B. Record any discrepancy before attempting a longer exposure. No physical verification of this research build is claimed.""")
 text=(H/'Research.md').read_text()
 address=text.index('## A terrace')
 text=text[:address]+'[Open the local gallery](index.html) · [Exposure register](#exposure-register) · [Reproduction](#reproducing-the-experiment)\n\n![Tidelight, a sunset study of glass and polished metal](photographs/tidelight-4x.png)\n\n'+text[address:]

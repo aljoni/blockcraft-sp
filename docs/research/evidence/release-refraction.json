@@ -1,0 +1,107 @@
+{
+  "reference_critical_angle_deg": 41.810314895778596,
+  "test_sets": {
+    "sweep": 9001,
+    "spatial": 12000,
+    "critical_band": 10000
+  },
+  "nearest_root_checks": 16388,
+  "ubsan_stress_probes_per_scene": 100000,
+  "optics_sha256": "85f58f9ce93a64f77edb69ed0fe0e6b2ed7325f71b3d34490cf72fe6659bf2b5",
+  "compiled_inputs_sha256": {
+    "lab/optics.c": "85f58f9ce93a64f77edb69ed0fe0e6b2ed7325f71b3d34490cf72fe6659bf2b5",
+    "lab/lab.h": "63704060064f08cc7ab23956463a5e79fd023fab6247e201ce78518288930f01",
+    "lab/solids.c": "5fec0fcb1f43d771d4499e4b93a22250c2346fd2aa2b4c2dcd51c6ebd4ee99f4",
+    "lab/klein.c": "afdb6da5bcd9b29b4ce34e23dcd574fc953c772a415588e2368f872286028a9b",
+    "build/survey.inc": "6d06e8ffadda82cdb1dbb2b04c5bd6f623ea61836a93406a5557acaee2781989",
+    "build/klein.inc": "14ff0c6949fcd52ae17d2f3d141f21323a7bc44ccb193ad0de1627505a4febf7"
+  },
+  "air_to_glass": {
+    "incident_directions": 31001,
+    "reference_tir": 0,
+    "classification_mismatches": 0,
+    "mismatches_by_set": {},
+    "furthest_mismatch_from_critical_deg": 0,
+    "mirror_error_deg": {
+      "count": 31001,
+      "maximum": 0.042158517908602755,
+      "p99": 0.026662297275176893,
+      "rms": 0.009812663552723134
+    },
+    "transmitted_error_deg": {
+      "count": 31001,
+      "maximum": 0.031408678437709635,
+      "p99": 0.021064235745016525,
+      "rms": 0.009108978787881056
+    },
+    "transmitted_error_outside_exit_band_deg": {
+      "count": 31001,
+      "maximum": 0.031408678437709635,
+      "p99": 0.021064235745016525,
+      "rms": 0.009108978787881056
+    },
+    "exit_band_half_width_deg": 0.25,
+    "absolute_length_error": {
+      "count": 62002,
+      "maximum": 0.0003606135173007674,
+      "p99": 0.00027263900889484827,
+      "rms": 0.00011346923323409834
+    },
+    "reflection_weight_error_vs_schlick": {
+      "count": 31001,
+      "maximum": 0.0009365252045414607,
+      "p99": 0.0003779675100331059,
+      "rms": 0.00012055436376867679
+    },
+    "reflection_weight_error_vs_exact_unpolarised": {
+      "count": 31001,
+      "maximum": 0.03629771657359626,
+      "p99": 0.0352534570010371,
+      "rms": 0.01157872907326989
+    }
+  },
+  "glass_to_air": {
+    "incident_directions": 31001,
+    "reference_tir": 16227,
+    "classification_mismatches": 0,
+    "mismatches_by_set": {},
+    "furthest_mismatch_from_critical_deg": 0,
+    "mirror_error_deg": {
+      "count": 31001,
+      "maximum": 0.042158517908602755,
+      "p99": 0.026662297275176893,
+      "rms": 0.009812663552723134
+    },
+    "transmitted_error_deg": {
+      "count": 14774,
+      "maximum": 0.050945940849915765,
+      "p99": 0.03278674069048966,
+      "rms": 0.012831392803838977
+    },
+    "transmitted_error_outside_exit_band_deg": {
+      "count": 9745,
+      "maximum": 0.045854692393750784,
+      "p99": 0.026907349411253185,
+      "rms": 0.011065984339714813
+    },
+    "exit_band_half_width_deg": 0.25,
+    "absolute_length_error": {
+      "count": 45775,
+      "maximum": 0.00036052407808451203,
+      "p99": 0.0002718937479256889,
+      "rms": 0.00011189846050273922
+    },
+    "reflection_weight_error_vs_schlick": {
+      "count": 14774,
+      "maximum": 0.0039792819586952355,
+      "p99": 0.0020781267876479603,
+      "rms": 0.0005690050573306248
+    },
+    "reflection_weight_error_vs_exact_unpolarised": {
+      "count": 14774,
+      "maximum": 0.0387297676412699,
+      "p99": 0.03713602882510836,
+      "rms": 0.02066228455595163
+    }
+  }
+}

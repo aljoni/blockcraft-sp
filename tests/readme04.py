@@ -7,12 +7,12 @@ import struct
 root = Path(__file__).resolve().parents[1]
 readme = (root / 'README.md').read_text()
 sections = re.findall(r'^## (.+)$', readme, re.M)
-assert sections[0] == 'Reproduce it yourself'
+assert sections[:2] == ['A World Awakens', 'Reproduce it yourself']
 assert readme.index('> [!NOTE]') < readme.index('Download the latest playable') < readme.index('![Sunrise')
 for target in re.findall(r'\]\((#[^)]+)\)', readme):
     assert target[1:] in [s.lower().replace(' ', '-') for s in sections], target
 docs = [f for f in root.glob('*.md')]
-for d in ('docs', 'reports', 'mods', 'cinema'):
+for d in ('docs', 'reports', 'mods', 'cinema', 'lab'):
     docs.extend((root / d).rglob('*.md'))
 checked = 0
 for doc in docs:
@@ -34,3 +34,6 @@ for line in (assets / 'SHA256SUMS').read_text().splitlines():
 assert names == set(re.findall(r'!\[[^\]]+\]\(docs/assets/([^)]+)\)', readme))
 assert names == {p.name for p in assets.glob('*.png')}
 print(f'PASS {len(docs)} documents, {checked} local targets, {len(names)} native PNGs and README navigation')
+
+import runpy
+runpy.run_path(str(root/'tests/research01.py'))

@@ -46,3 +46,16 @@ The milestone tags identify the corresponding source snapshots. Their historical
 |  | `0461ec744aeee5154d416654765e15c901c36852` | `264163fa34ad0e2cbc58fc4367488f7766633782` |
 |  | `62d356a729fc6566a0576d96271b55493f5f3c44` | `b42095baeb043ba7449a6631b78c9255089ed701` |
 | cinema-0.4.0 | `55feeefe8065ea72e194c2f16848821e891c5555` | `fc8d4465ccd8c9b66dd043dcda25ed57fad4b140` |
+
+## Beyond the Voxel R1
+
+The original four lab commits branched from the private Cinema base `55feeefe8065ea72e194c2f16848821e891c5555`. The table below maps them onto its published source counterpart `fc8d4465ccd8c9b66dd043dcda25ed57fad4b140`. Each exported lab tree matched the original Git tree ID. The export preserves author names, dates, order and subjects and uses the existing public no-reply address. The original commits and annotated tag remain in a private recovery bundle. This avoids publishing private contact information, historic media and generated files from that ancestry.
+
+The merge into main keeps the published game line as its first parent. The public tag `beyond-the-voxel-r1` includes the subsequent publication materials and the independently buildable lab. The [release](https://github.com/aljoni/blockcraft-sp/releases/tag/beyond-the-voxel-r1) uses a newly assembled, audited archive. Its cartridge and original framebuffer data are unchanged.
+
+| Change | Original commit | Public source commit |
+|---|---|---|
+| Build a separate ARM optical lab with analytic solids, a gridded Klein immersion and progressive RGB555 exposures | `67ff16951c872b8cd26a48d16be3fdae05a354e4` | `586d403163d97381c0c00055c70dc06a78388575` |
+| Check intersections, glass transport and exposure recovery against numerical probes and mGBA framebuffers | `ce672d4f10dcf364db6ca316a2dbe1ae93c850b0` | `f4735a8cb8e9f1bd06272fd92c8ed39a60b88509` |
+| Exercise controls across exposures and cross-check adaptive sampling in pixel-major order | `3a693b71de04fb226af0dcc1044ae353e23e5f0a` | `23146fb328d73d5558f94dc4233fc591cd8a2f74` |
+| Document the optical model and build an offline gallery from verified cartridge receipts | `85dad8865aa194fb1f2d1b0c6d2f89fdfb2751a1` | `a60992232ff836a9a67fbcd3dd3eac81d2641547` |

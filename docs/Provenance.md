@@ -37,3 +37,9 @@ The packer identifies [GBATEK’s cartridge header description](https://doc.kode
 | Cinema ROM SHA-256 | `2ea2a4ba66f99878ad076087b3559e65f1b505b7c4aacb0beed676fbb5d31827` |
 
 Anyone with an attribution question can contact [the maintainer](https://github.com/aljoni) with the path, revision and specific concern. Please avoid attaching commercial ROMs, firmware dumps, personal information or confidential materials.
+
+## Research R1
+
+The optical laboratory shares the boot code, arithmetic helpers, project font, toolchain and header packer. It has its own [link layout](../lab/cart.ld), [target](../lab/Research.mk) and [scene definitions](../lab/scenes.json). Its header title is `BEYOND`, game code `4OBV`. The logo field matches the digest above. No SRAM, EEPROM or Flash save marker was detected. The cartridge has no persistent save function.
+
+The published plates preserve the captured 240 × 160 PNGs. The enlargement files repeat each pixel four times in each direction. The surface descriptions, parametric mesh and environment functions are original project work. The independent references in the research report informed the mathematics. The [disclosure](AI_DISCLOSURE.md) describes AI participation. The gallery runs locally without loading external libraries. The release includes the research ROM and optical data separately from the source history.

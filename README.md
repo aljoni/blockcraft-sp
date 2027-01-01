@@ -1,6 +1,8 @@
 # OpenSP
 
-Explore a voxel valley, build a lantern bridge and photograph the sunrise on a Game Boy Advance. OpenSP powers **BlockCraft SP**, a sandbox where the same ARM7TDMI processor runs the game, executes compiled Lua mods and develops each photograph.
+*What can a Game Boy Advance render when time is no longer a constraint?*
+
+OpenSP is a homebrew graphics laboratory with two cartridges. **Cinema** lets you step into a film and change the world it shows. **Research** turns the same handheld into a camera for experiments with glass, light and curved surfaces.
 
 > [!NOTE]
 > **AI-assisted development.** Alex Nicholson conceived and directs OpenSP.
@@ -9,11 +11,34 @@ Explore a voxel valley, build a lantern bridge and photograph the sunrise on a G
 > numerical testing, verification, documentation and cinematic production.
 > [Read the full AI disclosure.](docs/AI_DISCLOSURE.md)
 
-**[Download the latest playable GBA ROM](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** · **[Getting Started](#getting-started)** · **[Create your first mod](#create-your-first-mod)** · **[Try photography](#photography-and-cinema)**
+**[Download the latest playable GBA ROM](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** · **[Download the Research ROM](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Beyond.gba)** · [Getting Started](#getting-started) · [Create your first mod](#create-your-first-mod) · [Try photography](#photography-and-cinema)
 
-**0.4.0 Cinema · Experimental prerelease · 2 MiB** · [Independent homebrew](#independence-and-trademarks)
+| OpenSP Cinema · 0.4.0 | OpenSP Research · R1 |
+|:---:|:---:|
+| [<img src="docs/assets/bridge-photo.png" width="480" alt="First Sun, a lantern-lit timber bridge at sunrise in an editable voxel world">](https://www.youtube.com/watch?v=0IcO8HjYVoE) | [<img src="docs/research/plates/veil.png" width="480" alt="Veil, a translucent Klein bottle against the evening sun, with its neck passing through its shoulder">](docs/research/README.md) |
+| **A World Awakens** · First Sun | **Beyond the Voxel** · Veil |
+| Watch a bridge grow across a river. After the exposure, press Start and walk across it. | Trace light through a folded surface. Follow the returning neck through the shoulder of a 10,272-triangle Klein bottle. |
+| **[Watch the film](https://www.youtube.com/watch?v=0IcO8HjYVoE)** · [Reproduce frame 09390](#reproduce-it-yourself) | **[Explore eleven photographs](docs/research/README.md)** · [Download interactive gallery](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Gallery.html) |
+| [Frame 09390 matched on an original SP](#first-sun-on-original-hardware) · 55 min 39 s | [mGBA measurements](docs/research/Report.md#exposure-register) · Physical qualification pending |
 
-**[Frame 09390 matched on a physical GBA SP](#first-sun-on-original-hardware)** · [Hardware checklist](docs/Hardware04.md) · [Release notes](https://github.com/aljoni/blockcraft-sp/releases/tag/cinema-0.4.0) · [SHA-256](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba.sha256) · [Original alpha](https://github.com/aljoni/blockcraft-sp/releases/tag/v0.1.0-alpha)
+| The Fold | Darkroom | Mercury |
+|:---:|:---:|:---:|
+| [![Opaque jade Klein surface beside sunlit water](docs/research/plates/the-fold.png)](docs/research/plates/the-fold.png) | [![A focused silver sphere against distant circles of light](docs/research/plates/darkroom.png)](docs/research/plates/darkroom.png) | [![Three mirrors in warm and cool light, each reflecting its neighbours](docs/research/plates/mercury.png)](docs/research/plates/mercury.png) |
+| One surface, two local sides | Finite-aperture photography | Recursive reflections |
+
+**Every photographic pixel in the Research collection was calculated by the GBA ROM running in mGBA.** Eleven finished plates at **128 samples per pixel** took **17 hours, 55 minutes and 47 seconds** of cumulative emulated GBA exposure. The 1 MiB cartridge uses zero runtime heap allocation.
+
+| Primary rays | Secondary paths | Shadow rays |
+|---:|---:|---:|
+| 54,067,200 | 71,153,601 | 37,131,738 |
+
+[Research ROM and complete experiment](https://github.com/aljoni/blockcraft-sp/releases/tag/beyond-the-voxel-r1) · [Illustrated report](docs/research/Report.md) · [Reproduce a plate](#reproduce-a-research-photograph) · [Build the laboratory](lab/README.md)
+
+## A World Awakens
+
+**[Watch the published film](https://www.youtube.com/watch?v=0IcO8HjYVoE)** · [Cinema 0.4.0 prerelease](https://github.com/aljoni/blockcraft-sp/releases/tag/cinema-0.4.0) · [2 MiB ROM](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba) · [SHA-256](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba.sha256) · [Original alpha](https://github.com/aljoni/blockcraft-sp/releases/tag/v0.1.0-alpha)
+
+Two Lua programs build a crossing and a settlement as the sun comes up. The film presents 12,600 timeline positions at 60 frames per second. The ROM developed the photographs offline under emulation. The moving sequence mostly uses one sample per pixel, rising to four during the focus pull. The last six seconds of the sequence return to the gameplay renderer. The 128-sample still below was a separate experiment.
 
 | Real-time gameplay | Experimental+ photography | Original GBA SP |
 |:---:|:---:|:---:|
@@ -64,9 +89,27 @@ For these four pictures, **press Select at the title** on a fresh boot, enter th
 
 [Native 240 × 160 captures, raw hashes and automated reproduction](docs/Screenshots.md) · [How the receipts work](docs/Replay04.md)
 
+## Reproduce a Research photograph
+
+[Download Beyond.gba](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Beyond.gba) and open it in [mGBA](https://mgba.io/). **A** at the opening menu develops a quick proof of *Tidelight*. Press **Select** when the image is complete to see the scene and pixel checks. **B** returns to the menu.
+
+For a finished plate, start from a fresh boot. Tap **Right** to choose the scene, **Up three times** to select **Plate**, then **A**. These are measured emulated times at the standard GBA clock.
+
+| Photograph | Right taps | Exposure | Scene ID | Framebuffer |
+|---|---:|---:|---|---|
+| Tidelight | 0 | 1 h 37 min 43 s | `6ADB1C43` | `CD790395` |
+| The Fold | 1 | 1 h 37 min 49 s | `F1485C8A` | `D24D5CB0` |
+| Veil | 2 | 3 h 05 min 31 s | `B0E533CD` | `1FE2BDD2` |
+| Mercury | 3 | 1 h 32 min 48 s | `685DF13E` | `F0862D94` |
+| Darkroom | 7 | 1 h 23 min 52 s | `EA4494CB` | `FB748C9A` |
+
+Use fast-forward in mGBA to shorten the wait. During an exposure, **B** pauses, **A** resumes and another **B** discards it. The ROM keeps progress in powered RAM. The [desktop capture worker](lab/capture.md) supports verified checkpoints. **Research has not yet been qualified on a physical GBA.**
+
+*Veil* models a translucent sheet of zero thickness. The torus, wedge and glass sphere bend rays through solid volumes. [See the optical assumptions](docs/research/Report.md) or [inspect the exposure records](docs/research/manifest.json). To use the interactive gallery, download [Gallery.html](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Gallery.html) and open it in a browser. It runs offline.
+
 ## What OpenSP is
 
-OpenSP is an experimental 3D engine and a playable homebrew game. The world is made of editable blocks, including caves, trees and water. Walk across a bridge, take a plank out, then look at the gap from underwater. The camera traces the geometry you just changed.
+OpenSP powers the playable **BlockCraft SP** sandbox and the independent Research cartridge. In the game, the world is made of editable blocks, including caves, trees and water. Walk across a bridge, take a plank out, then look at the gap from underwater. The camera traces the geometry you just changed.
 
 This is a homebrew engineering experiment and an invitation to learn. We use the original hardware’s tight memory and timing budgets to explore software rendering, computational photography and deterministic simulation. Reproducible tests and a beginner mod workflow let you explore the engineering of the handheld for yourself.
 
@@ -74,7 +117,7 @@ This is a homebrew engineering experiment and an invitation to learn. We use the
 
 ![First-person view of the original lookout with planks equipped](docs/assets/lookout.png)
 
-1. Download the **.gba** file above. No build tools are required to play. To check it, place the checksum beside the ROM and run `shasum -a 256 -c OpenSP-Cinema-0.4.0.gba.sha256`.
+1. For the sandbox, download [OpenSP Cinema 0.4.0](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba). For optical studies, [start here](#reproduce-a-research-photograph). No build tools are required to play. To check it, place the checksum beside the ROM and run `shasum -a 256 -c OpenSP-Cinema-0.4.0.gba.sha256`.
 2. In [mGBA](https://mgba.io/) open the ROM and press **Start** at the title for a disposable world. Seed **4217** opens on the terrace overlooking the river. Use **A** at the title for ordinary play with saving when available.
 3. On a GBA SP, use a separate filename and back up earlier saves first. The intended cartridge is the EverDrive GBA Mini with 32 KiB SRAM. Start in volatile mode. Read the [hardware checklist](docs/Hardware04.md) before testing persistence. Leave unfamiliar saves protected.
 4. For a quick tour, take a few steps towards the bridge, open **Start → Camera** and develop a Photo. To start with a script instead, open **Start → Mods**, select Architect, read the edit warning and follow the [building guide](docs/WorldAPI.md).
@@ -102,7 +145,7 @@ Use **Save World** manually. Completed edits persist with the terrain identity. 
 
 In the world, choose **Start → Camera**. Frame the scene with the D-pad and shoulder buttons. **Select** opens the darkroom. Try Photo before selecting Experimental+. Press **A** to leave settings, then **A** to develop. **B** cancels. The simulation holds still during exposure. [Lens controls and depth views](docs/Optics03.md)
 
-For the [reproducible bridge](#reproduce-it-yourself), open **Select** at the title. **Left / Right** step a frame. On the developed picture **Start** hands you the world and **L + Start** records a short take for verified replay. The [directing guide](docs/Cinema04.md) and [replay format](docs/Replay04.md) explain how the cartridge recreates an instant. The film and frame archive remain private.
+For the [reproducible bridge](#reproduce-it-yourself), open **Select** at the title. **Left / Right** step a frame. On the developed picture **Start** hands you the world and **L + Start** records a short take for verified replay. The [directing guide](docs/Cinema04.md) and [replay format](docs/Replay04.md) explain how the cartridge recreates an instant. The [film is on YouTube](https://www.youtube.com/watch?v=0IcO8HjYVoE). The bulk Cinema frame archive remains private.
 
 <!-- tutorial:frost:start -->
 ## Create your first mod
@@ -176,6 +219,8 @@ Display refresh, simulation updates, completed drawings and video presentation a
 [Verification methods](docs/Verification.md) · [ARM tracing experiments](docs/Tracer04.md) · [Edit indexing](reports/EditIndex04.md) · [Release measurements](docs/Measurements.md)
 
 ## Building from source
+
+For **Research R1**, use the same checkout and linker below, then run `make -j1 -f lab/Research.mk lab`. The result is `build/Beyond.gba`. [Research build and tests](lab/README.md)
 
 For the reference build use an Apple silicon Mac with command-line developer tools, Python, Make and the pinned linker. The setup scripts put dependencies in `.local/` inside the checkout. They require no global installation. See [tool versions and licences](docs/Dependencies.md).
 

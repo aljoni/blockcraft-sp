@@ -1,0 +1,20 @@
+Writing emulation tests to build/capture-check-cfu8jhkb
+start build/capture-check-cfu8jhkb/baseline scene 0 preset 0 at scan 26
+Completed build/capture-check-cfu8jhkb/baseline.png, scene 6ADB1C43, image C8C025D9, 38,400 primary rays, 45.523 emulated seconds.
+Verified existing exposure build/capture-check-cfu8jhkb/baseline
+start build/capture-check-cfu8jhkb/lcd scene 0 preset 0 at scan 26
+Completed build/capture-check-cfu8jhkb/lcd.png, scene 6ADB1C43, image C8C025D9, 38,400 primary rays, 45.523 emulated seconds.
+Matched scene, ray counts and all 76,800 native bytes. Exposure scans 2719 2719
+start build/capture-check-cfu8jhkb/recover scene 0 preset 0 at scan 26
+checkpoint build/capture-check-cfu8jhkb/recover 1.5% 593 samples, 0.0s elapsed, ~1s remaining
+interrupted build/capture-check-cfu8jhkb/recover 3.4% 1,307 samples, 0.0s elapsed, ~1s remaining
+Rejected as expected. Checkpoint identity mismatch
+Rejected as expected. Checkpoint checksum mismatch
+Restoring build/capture-check-cfu8jhkb/recover.checkpoint at 1,307 samples.
+resume build/capture-check-cfu8jhkb/recover scene 0 preset 0 at scan 0
+pause build/capture-check-cfu8jhkb/recover scene 0 preset 0 at scan 21
+unpause build/capture-check-cfu8jhkb/recover scene 0 preset 0 at scan 61
+Completed build/capture-check-cfu8jhkb/recover.png, scene 6ADB1C43, image C8C025D9, 38,400 primary rays, 45.540 emulated seconds.
+Matched scene, ray counts and all 76,800 native bytes. Exposure scans 2720 2719
+Rejected as expected. Native buffer or ROM checksum differs
+PASS. Three independent mGBA paths produced 2fcf92519420bdefaabf0bec0686519b139c435d4ad6e736bb8871feff84af57

@@ -1,0 +1,25 @@
+PASS research ROM matches the staged release
+fe6ca237032121c8f24c4cd27c9287b3a2e020331d4c06d3b53adda0b7fae6c7  build/Beyond.gba
+OpenSP-Cinema.gba: OK
+OpenSP.gba: OK
+build/empty.gba: OK
+build/Miami-Nights.ospk: OK
+build/Pulse.ospk: OK
+build/Signal.ospk: OK
+build/Living-Lights.ospk: OK
+build/Architect.ospk: OK
+build/Terraform.ospk: OK
+build/Tides.ospk: OK
+build/Alpine.ospk: OK
+build/Archipelago.ospk: OK
+build/Afterglow.ospk: OK
+build/Span.ospk: OK
+build/Hamlet.ospk: OK
+build/A-World-Awakens.oscn: OK
+PASS Cinema ROM matches the verified baseline
+2ea2a4ba66f99878ad076087b3559e65f1b505b7c4aacb0beed676fbb5d31827  OpenSP-Cinema.gba
+start build/independent scene 0 preset 0 at scan 26
+Completed build/independent.png, scene 6ADB1C43, image C8C025D9, 38,400 primary rays, 45.523 emulated seconds.
+Matched scene, ray counts and all 76,800 native bytes. Exposure scans 2719 2719
+PASS wrap, cancel, expose, overlay restoration, consecutive cold-equivalent pictures. C8C025D9 in 5737 scans.
+PASS fresh rebuild, menu, refraction suite and Klein tests.

@@ -1,0 +1,13 @@
+start build/print-resume scene 0 preset 2 at scan 35
+checkpoint build/print-resume 12.5% 115,154 samples, 5.3s elapsed, ~37s remaining
+checkpoint build/print-resume 25.0% 230,281 samples, 10.8s elapsed, ~32s remaining
+checkpoint build/print-resume 37.5% 345,314 samples, 16.3s elapsed, ~27s remaining
+interrupted build/print-resume 50.0% 460,465 samples, 21.9s elapsed, ~22s remaining
+Restoring build/print-resume.checkpoint at 460,465 samples.
+resume build/print-resume scene 0 preset 2 at scan 0
+checkpoint build/print-resume 62.5% 575,593 samples, 27.8s elapsed, ~17s remaining
+checkpoint build/print-resume 74.9% 690,695 samples, 33.3s elapsed, ~11s remaining
+checkpoint build/print-resume 87.4% 805,747 samples, 38.5s elapsed, ~6s remaining
+checkpoint build/print-resume 99.9% 920,837 samples, 43.6s elapsed, ~0s remaining
+Completed build/print-resume.png, scene 6ADB1C43, image D0A69C45, 921,600 primary rays, 1098.238 emulated seconds.
+Matched scene, ray counts and all 76,800 native bytes. Exposure scans 65595 65595

@@ -1,6 +1,6 @@
 # Beyond the Voxel
 
-Private OpenSP optical laboratory · first research cartridge
+**OpenSP Research R1 · 1 January 2027** · [Download Beyond.gba](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Beyond.gba) · [Plate gallery](../docs/research/README.md) · [Measurements](../docs/research/Report.md)
 
 Launch **Beyond.gba** in mGBA. Allow a few seconds for the first rows to appear. For a first look, leave **Tidelight** on **Proof** and press **A**. At normal clock speed that takes about 46 seconds. For the finished plate, press **Up** three times from Proof and press **A**. A complete exposure can take hours. There is no sound, network access, file browser, cartridge save or direct SD support.
 
@@ -20,7 +20,7 @@ The four uniform settings take 1, 4, 24 and 128 primary samples per pixel. Auto 
 
 ## Building the research target
 
-Use the root of the OpenSP research source tree. The inherited README documents Cinema. Its target and checksums still refer to that release. This target has its own link layout, boot identity and menu. The engine branch is based on Cinema commit `55feeefe8065ea72e194c2f16848821e891c5555`.
+Use the root of the OpenSP research source tree. The default Makefile and root checksum list cover Cinema. This target has its own link layout, boot identity and menu. The research source descends from the [Cinema 0.4.0 source export](../docs/History.md).
 
 The recorded build used Apple Silicon, Apple Clang 21.0.0 (clang-2100.5.3.3), the LLD linker supplied with Zig 0.13.0, Python 3.9.6 and Make. The optional emulator tests use the project's mGBA 0.10.5 headless build. The Python tools use standard-library modules only. See [tools and licences](../docs/Dependencies.md), [NOTICE](../NOTICE) and [Apache 2.0](../LICENSE). The fixed cartridge boot field is inherited from the original packer. The emulator, models from third parties, proprietary SDKs and BIOS files are absent from the cartridge. The geometry here is generated from the supplied descriptions.
 
@@ -83,8 +83,10 @@ python3 -IB lab/path_test.py --passes 128 > build/paths.log
 python3 -IB lab/path_test.py --read-log build/paths.log build/first.json
 ```
 
-See [solids](solids.md) and [Klein geometry](klein.md) for the equations, bounds and independent reference tests. A 4-pass host run is available for a quick check. The full release includes the archive of photographs, its measurements and a local gallery. To rebuild the gallery from archived exposures, run `python3 -IB lab/album.py /path/to/Beyond`. The folder should hold Beyond.gba and the photographs subdirectory with both Proof and Plate for each scene. It opens from disk without any service or connection.
+See [solids](solids.md) and [Klein geometry](klein.md) for the equations, bounds and independent reference tests. A 4-pass host run is available for a quick check. The [full download](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Beyond-the-Voxel-R1.zip) includes the archive of photographs, its measurements and a local gallery. To rebuild the gallery from archived exposures, run `python3 -IB lab/album.py /path/to/Beyond`. The folder should hold Beyond.gba and the photographs subdirectory with both Proof and Plate for each scene. It opens from disk without any service or connection.
 
 For an extra control test, run `make -f lab/Research.mk build/panel-test` followed by `build/panel-test build/Beyond.gba`. This uses mGBA to exercise wraparound, cancellation, the receipt strip and two consecutive exposures in the same session. The raw panel files in build are only for diagnostic use.
 
 To regenerate both reports and the gallery from an extracted release, run `python3 -IB lab/measure.py /path/to/Beyond`. The command checks every archived photograph against the ROM, raw bytes, exported PNGs and evidence/paths.log. The optional local UI test uses Node.js with no installed packages. Run `node lab/album_test.cjs /path/to/Beyond`.
+
+To build the [single-file gallery](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Gallery.html), use `python3 -IB lab/portable.py /path/to/Beyond Gallery.html` after generating the reports. Run `node lab/album_test.cjs /path/to/Beyond Gallery.html` to compare all embedded downloads against the archive. The photographs and comparison tools work offline. The two header links go to GitHub for the report and ROM.

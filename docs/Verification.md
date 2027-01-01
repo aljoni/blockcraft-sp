@@ -45,3 +45,9 @@ The driver takes the engine, Makefile, baseline manifests, compiler and fixtures
 [Source verification](../.github/workflows/source.yml) runs only in `aljoni/blockcraft-sp` on pushes to the current default branch or by manual dispatch. Forks, tag pushes and pull request events do not run this job. Dispatch only on a reviewed branch. Treat build logs as public. The macOS 15 arm64 runner has one job with a 12-minute cap, read-only repository permission and checkout pinned to a commit. A newer run on the same ref supersedes an older run. There is no scheduled production, upload, public deployment, persistent credential, storage secret or private SSH key requirement. No user SSH configuration is applied on the runner.
 
 The optional historical production suite needs its own private comparison ROM and capture archive. Source verification replaces those asset comparisons with deterministic checks against the committed tape and independent Preview observations. It does not claim to have reproduced the original film, the full exposure series or cross-version SRAM round trips. Keep long exposure and film tools outside automatic CI. Run them only as a separate, explicitly authorised manual task.
+
+## Research R1
+
+The [separate build and numerical checks](../lab/README.md) use the same pinned tools. The [exposure register](research/Report.md#exposure-register) contains the measured timings and cartridge checks. The [manifest](research/manifest.json) includes the 27 archived exposures. The 11 Plate rows alone form the published totals. The additional Proof, Study, Print and Auto settings support comparisons.
+
+Run `python3 -IB tests/research01.py` to check the published photographs, receipt totals and provenance locally. The regular documentation check invokes it as well. For an exact ROM comparison use the pinned build and the digest in the lab guide. No physical qualification of R1 is implied by a passing run.

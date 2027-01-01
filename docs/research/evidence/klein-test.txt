@@ -1,0 +1,8 @@
+Two neighbours per edge, connected, Euler characteristic 0, global winding impossible.
+Klein vertices 5136 triangles 10272 cells 8640 nonempty 2138 peak 55 det bound 1046992400
+Outer and return tube section crossings (x,y) at z=0: [(0.1921393251294925, 1.554530341093479), (0.45615837114246865, 1.3153100765510075)]
+Sampled parametric triangle centroid discrepancy max 0.00386931 scene units
+30618 rays against all 10272 triangles. Exact Q12 distances including misses. Hits 15828, within grid 6788, rounded ties 1373
+Cell visits 314007 (peak 54, no visits 1571). Triangle tests 877356 (peak 499) vs exhaustive 314508096.
+Maximum normal length error 0.955556 Q12 counts. Maximum untied normal-axis error 0.023255 degrees.
+Klein: 5136 vertices, 10272 triangles, 8640 cells, 30773 references, peak bin 55, geometry 482306 bytes, det bound 1046992400

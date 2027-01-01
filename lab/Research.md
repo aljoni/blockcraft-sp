@@ -1,6 +1,6 @@
 # Beyond the Voxel
 
-**OpenSP optical laboratory · private research cartridge 01**
+**OpenSP optical laboratory · research cartridge R1**
 Eleven photographs at 240 × 160. Original ARM7TDMI code under mGBA 0.10.5. Physical qualification is open.
 
 ## A terrace, two objects and a light
@@ -19,7 +19,7 @@ The first set also used the same seaside light for almost everything. **Mercury*
 
 ## Which part is OpenSP?
 
-The research branch descends from the private Cinema 0.4.0 tag. It shares the ARM start-up, interrupt and keypad support, integer division, memory routines, cartridge packer, toolchain, emulator integration and a small project font. The build has a separate entry point, scene format, renderer and linker script. There is no hook into the shipped game loop. The original game, save format and cinematic checksums are untouched.
+The research target descends from Cinema 0.4.0. It shares the ARM start-up, interrupt and keypad support, integer division, memory routines, cartridge packer, toolchain, emulator integration and a small project font. The build has a separate entry point, scene format, renderer and linker script. There is no hook into the shipped game loop. The original game, save format and cinematic checksums are untouched.
 
 The spatial idea has carried across. In the game a grid cell normally names a block. In the bottle experiment the cell names a short list of pieces of surface that might cross it. The local tests, rather than the faces of the cell, decide whether a ray hits anything. For the other compositions there are at most four objects. Checking that short list directly keeps a second large index out of RAM. This cartridge does not yet place arbitrary curved objects in editable Cinema worlds.
 
@@ -105,4 +105,4 @@ The baseline rebuild matched the archived Cinema ROM and its checksum list. The 
 - Robert L. Cook, Thomas Porter and Loren Carpenter, [Distributed Ray Tracing](https://graphics.pixar.com/library/DistributedRayTracing/paper.pdf), 1984. Sampling over the lens and light source.
 - Matt Pharr, Wenzel Jakob and Greg Humphreys, [Specular Reflection and Transmission](https://www.pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission), for the optical reference equations.
 
-Alex Nicholson directed the project and its artistic and scientific objectives. Codex implemented and tested this research cartridge, composed the scenes and prepared this account. AI assistance was substantial in the underlying OpenSP engineering as well. No generated illustrations, photographic textures, external shading or desktop-rendered scene pixels enter the plates. Original project code retains the Apache 2.0 licence. The release is private.
+Alex Nicholson directed the project and its artistic and scientific objectives. Codex implemented and tested this research cartridge, composed the scenes and prepared this account. AI assistance was substantial in the underlying OpenSP engineering as well. No generated illustrations, photographic textures, external shading or desktop-rendered scene pixels enter the plates. Original project code retains the Apache 2.0 licence.
