@@ -1,0 +1,20 @@
+Title after 273 scans, world init incl. progress 61958910 cycles, storage 0
+OpenSP.gba discovery=724312 cycles palettes=1 scripts=2 rejected=0
+script/pulse-off at scan 654  state 10  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+script/pulse-on at scan 727  state 10  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+script/signal at scan 835  state 10  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+script/bridge at scan 943  state 5  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+effect mask=1 at tick=121, state=1
+script/pink at scan 974  state 5  pos 1024.50 12.00 1024.50  view 48 -21  edits 0  step 1
+script/flare at scan 1251  state 5  pos 1024.50 12.00 1024.50  view 48 -128  edits 1  step 3
+effect mask=0 at tick=513, state=0
+script/base at scan 1464  state 5  pos 1024.50 12.00 1024.50  view 48 -71  edits 1  step 1
+effect mask=1 at tick=601, state=1
+script/lit at scan 1552  state 5  pos 1024.50 12.00 1024.50  view 48 -71  edits 1  step 1
+effect mask=0 at tick=721, state=0
+demo ticks=784 peak=6788 ops reserved=81
+verified at scan 2527  state 2  pos 1024.50 12.00 1024.50  view 48 -21  edits 1  step 1
+Deepest stack words, system 1248 of 5632 bytes  IRQ 100 of 408
+Title after 278 scans, world init incl. progress 63575184 cycles, storage 1
+OpenSP.gba discovery=724312 cycles palettes=1 scripts=2 rejected=0
+PASS presentation, placement, timer, 6 disable/enable cycles, lookout reset, SRAM reboot

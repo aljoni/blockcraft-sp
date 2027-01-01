@@ -1,0 +1,44 @@
+OpenSP Compiler 0.2.0   ARM7TDMI / GBA   OSVM 1   API 1
+glitchr:pulse   Pulse by GlitchR   v0.1.0   script
+ROM 216 bytes including 28 code, 12 constants, 4 effects
+Static requirements (bytes): state 4, locals 0, operand stack 4, heap 0
+2 functions, 1 handlers, max reserved ops 11/64 per callback
+constants (120, 1, 0)  state (0,)  effects [(11, 3, 31775)]
+events [load, place, remove, day] [0, 255, 255, 255]
+fn 0
+  00  CONST     0  ; 120
+  01  EVERY     1
+  02  RET       0
+fn 1
+  00  STATE     0
+  01  NOT       0
+  02  SAVE      0
+  03  STATE     0
+  04  JZ        8
+  05  CONST     1  ; 1
+  06  EFFECT    0
+  07  JMP      10
+  08  CONST     2  ; 0
+  09  EFFECT    0
+  10  RET       0
+OpenSP Compiler 0.2.0   ARM7TDMI / GBA   OSVM 1   API 1
+glitchr:signal   Signal by GlitchR   v0.1.0   script
+ROM 212 bytes including 24 code, 16 constants, 4 effects
+Static requirements (bytes): state 0, locals 0, operand stack 8, heap 0
+2 functions, 1 handlers, max reserved ops 9/64 per callback
+constants (11, 1, 45, 0)  state ()  effects [(11, 3, 13311)]
+events [load, place, remove, day] [255, 0, 255, 255]
+fn 0
+  00  BLOCK     0
+  01  CONST     0  ; 11
+  02  EQ        0
+  03  JZ        8
+  04  CONST     1  ; 1
+  05  EFFECT    0
+  06  CONST     2  ; 45
+  07  AFTER     1
+  08  RET       0
+fn 1
+  00  CONST     3  ; 0
+  01  EFFECT    0
+  02  RET       0

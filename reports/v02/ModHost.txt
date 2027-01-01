@@ -1,0 +1,11 @@
+PASS exact truncated allocations, independent CRC, invalid fields and RGB555, duplicate isolation, capacity and 256 switch cycles
+test_cli_round_trip_and_guardrails (__main__.ModTools) ... ok
+test_integrity_and_schema (__main__.ModTools) ... ok
+test_portable_format_and_determinism (__main__.ModTools) ... ok
+test_repacking_is_bounded (__main__.ModTools) ... ok
+test_source_errors (__main__.ModTools) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.390s
+
+OK

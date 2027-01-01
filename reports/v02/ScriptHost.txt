@@ -1,0 +1,16 @@
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.906s
+
+OK
+PASS desktop 211 truncated, 212 stale CRC, 73 CRC-repaired invalid scripts
+Desktop opcode and target sweep: 10 valid, 502 rejected
+PASS 1112 native registry scans, exact allocations, valid neighbour retention and ROM immutability
+PASS 128-slot cap, 4 x 64-op handlers, ordered deferral, queue saturation, no starvation
+PASS zero divisor, invalid timer bounds, isolated faults and signed DIV/MOD wrap
+PASS 100000 storm ticks, unaffected neighbour and 256 complete Pulse restarts
+PASS Pulse 600 ticks, effect mask and 1 state words per tick
+PASS Signal 600 ticks, effect mask and 0 state words per tick
+PASS Arithmetic 600 ticks, effect mask and 14 state words per tick
+Compared 1800 snapshots against a separate interpreter and source formulas.
+Executed 30/30 opcodes, missing []
