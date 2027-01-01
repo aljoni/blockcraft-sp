@@ -1,9 +1,9 @@
 """Build a private handoff from a clean tagged checkout. No publication or media creation."""
-import argparse, hashlib, json, os, shutil, subprocess as sp, sys, tempfile, zipfile
+import argparse, hashlib, shutil, subprocess as sp, sys, tempfile, zipfile
 from pathlib import Path
-sys.path.insert(0,str(Path('tools').resolve().parent))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import farm, produce
-from farm import require,sha
+from farm import require
 
 NAME='OpenSP-Cinema-0.4.0'
 TAG='cinema-0.4.0'
