@@ -11,7 +11,7 @@ Explore a voxel valley, build a lantern bridge and photograph the sunrise on a G
 
 **[Download the latest playable GBA ROM](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** · **[Getting Started](#getting-started)** · **[Create your first mod](#create-your-first-mod)** · **[Try photography](#photography-and-cinema)**
 
-**0.4.0 Cinema · Experimental prerelease · 2 MiB**
+**0.4.0 Cinema · Experimental prerelease · 2 MiB** · [Independent homebrew](#independence-and-trademarks)
 
 Independent mGBA verification complete. Physical GBA SP and EverDrive qualification pending. [Release notes](https://github.com/aljoni/blockcraft-sp/releases/tag/cinema-0.4.0) · [SHA-256](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba.sha256) · [Original alpha](https://github.com/aljoni/blockcraft-sp/releases/tag/v0.1.0-alpha)
 
@@ -59,6 +59,8 @@ For these four pictures, **press Select at the title** on a fresh boot, enter th
 ## What OpenSP is
 
 OpenSP is an experimental 3D engine and a playable homebrew game. The world is made of editable blocks, including caves, trees and water. Walk across a bridge, take a plank out, then look at the gap from underwater. The camera traces the geometry you just changed.
+
+This is a homebrew engineering experiment and an invitation to learn. We use the original hardware’s tight memory and timing budgets to explore software rendering, computational photography and deterministic simulation. Reproducible tests and a beginner mod workflow let you explore the engineering of the handheld for yourself.
 
 ## Getting Started
 
@@ -183,4 +185,10 @@ The playable output is **OpenSP-Cinema.gba**. The 1 MiB **OpenSP.gba** is the re
 
 [Architecture](docs/Architecture.md) · [Mod format](docs/Wire03.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [History and provenance](docs/History.md) · [AI disclosure](docs/AI_DISCLOSURE.md)
 
-OpenSP and BlockCraft SP are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for Alex Nicholson’s copyright, the inherited tooling and attribution. No Nintendo SDK, commercial game assets or BIOS image is required.
+OpenSP and BlockCraft SP are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for Alex Nicholson’s copyright, inherited tooling and attribution.
+
+## Independence and trademarks
+
+**Independent homebrew project.** OpenSP is an independently developed, open-source experimental engine targeting the Game Boy Advance. It is not affiliated with, endorsed by or sponsored by Nintendo. Nintendo and Game Boy Advance are trademarks of Nintendo.
+
+We built OpenSP out of appreciation for the original handheld and its engineering. The ROM includes the standard 156-byte Nintendo logo field used during cartridge startup. [Source, toolchain and cartridge header provenance](docs/Provenance.md) describes the review, credits and limits of our findings.

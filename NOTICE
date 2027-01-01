@@ -30,3 +30,8 @@ photographic diagnostics. Cinema 0.4.0 adds cinematic sequencing, replay
 verification, cartridge-side frame reproduction and supporting tools.
 These extensions retain the Apache License, Version 2.0. See docs/History.md
 for source provenance and docs/AI_DISCLOSURE.md for development credits.
+
+OpenSP is independent homebrew, unaffiliated with Nintendo.
+Nintendo and Game Boy Advance are trademarks of Nintendo.
+The standard cartridge header contains 156 bytes of Nintendo logo data.
+See docs/Provenance.md for attribution, scope and limitations.
