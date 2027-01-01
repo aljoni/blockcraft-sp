@@ -1,6 +1,18 @@
 # Alex's original hardware qualification
 
-This experimental build was qualified in mGBA. No cartridge, removable storage, previous save file or physical console was used.
+## First Sun · 1 January 2027
+
+- [x] Completed one uninterrupted Experimental+ exposure of frame 09390 on a Game Boy Advance SP with an EverDrive GBA Mini and external power. The [cropped photograph of the console display](hardware/sp-09390.jpg) records the receipt from OpenSP Cinema 0.4.0.
+
+| Frame 09390 | mGBA reference | Physical SP |
+|---|---:|---:|
+| World state | `678B3E83` | `678B3E83` |
+| Framebuffer RGB | `A3DEC399` | `A3DEC399` |
+| Exposure | 54 min 42 s | 55 min 39 s |
+
+The console reported **STATE OK** and **MATCH**. Its elapsed counter read 3,339 seconds, 57 seconds longer than the emulator reference. These are checksums for one frame and preset. Save persistence, cancellation and other hardware checks remain open.
+
+## Reproduction and further tests
 
 > **Warning — Reproduction requires patience, particularly on original hardware.**
 >

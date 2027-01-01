@@ -13,19 +13,19 @@ Explore a voxel valley, build a lantern bridge and photograph the sunrise on a G
 
 **0.4.0 Cinema · Experimental prerelease · 2 MiB** · [Independent homebrew](#independence-and-trademarks)
 
-Independent mGBA verification complete. Physical GBA SP and EverDrive qualification pending. [Release notes](https://github.com/aljoni/blockcraft-sp/releases/tag/cinema-0.4.0) · [SHA-256](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba.sha256) · [Original alpha](https://github.com/aljoni/blockcraft-sp/releases/tag/v0.1.0-alpha)
+**[Frame 09390 matched on a physical GBA SP](#first-sun-on-original-hardware)** · [Hardware checklist](docs/Hardware04.md) · [Release notes](https://github.com/aljoni/blockcraft-sp/releases/tag/cinema-0.4.0) · [SHA-256](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba.sha256) · [Original alpha](https://github.com/aljoni/blockcraft-sp/releases/tag/v0.1.0-alpha)
 
 | Real-time gameplay | Experimental+ photography |
 |:---:|:---:|
 | ![Sunrise over the lantern bridge through the moving gameplay renderer](docs/assets/bridge-play.png) | ![Same sunrise with light reflecting off the river and shadows across the illuminated bridge](docs/assets/bridge-photo.png) |
 | Interactive voxel rendering | 128 samples per pixel |
-| Live gameplay · about 10–18 changed images/s in tests | Offline development · 54 min 42 s for this view |
+| Live gameplay · about 10–18 changed images/s in tests | Offline · 54 min 42 s in mGBA · 55 min 39 s on SP |
 
 ## Reproduce it yourself
 
 **Try the 16-second version first.** Both views above show frame **09390**, the same bridge at the same instant, tick 9391. The ROM reconstructs the world and calculates every pixel. mGBA runs the GBA instructions. The left image freezes the moving gameplay renderer at the cinematic camera position. On the right, the world waits while the camera traces 128 samples per pixel.
 
-1. **[Download OpenSP Cinema 0.4.0](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** and open the file in [mGBA](https://mgba.io/). On an SP with a compatible flash cartridge, back up saves, copy the ROM under its own name and boot it from the cartridge menu. Use external power for long exposures. [Physical qualification is pending.](docs/Hardware04.md)
+1. **[Download OpenSP Cinema 0.4.0](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** and open the file in [mGBA](https://mgba.io/). On an SP with a compatible flash cartridge, back up saves, copy the ROM under its own name and boot it from the cartridge menu. Use external power for long exposures. [See the hardware test and remaining checks.](docs/Hardware04.md)
 2. **Press Select at the title** for Cinema. Start from **00000 · Preview** on a fresh boot. Tap and release each button separately. **Start ×8** jumps to First Sun at **09120**. Now tap **Select → Down ×3 → Select → Up ×3**. Check for **09390**.
 3. Pick **one** row below from Preview, then press **A**. **B** cancels. To shorten the wait, activate mGBA’s **Fast forward** control after pressing A. Release or toggle it off when the picture appears. This runs the same instructions faster on your computer. Leave CPU and game settings unchanged.
 4. **Press Select** on the finished image. Compare **STATE OK** and **RGB** with the two codes below. **MATCH** means the cartridge also has a matching reference. **NO PRINT** means you can check RGB manually, as on Gameplay 09390 and Film 02520.
@@ -37,7 +37,15 @@ Independent mGBA verification complete. Physical GBA SP and EverDrive qualificat
 | L → A · Gameplay | 0.08 s | `678B3E83` | `58EAE9D4` |
 | R ×4 → A · EXPERIMENT+ | 54 min 42 s | `678B3E83` | `A3DEC399` |
 
-Times use emulated GBA clocks at original speed, excluding world reconstruction. The cartridge shows whole seconds. Physical timing remains unmeasured.
+Times use emulated GBA clocks at original speed, excluding world reconstruction. The cartridge shows whole seconds. The SP result below comes from the receipt on the console.
+
+## First Sun on original hardware
+
+On 1 January 2027, a Game Boy Advance SP running OpenSP Cinema 0.4.0 from an EverDrive GBA Mini completed frame **09390** at **128 samples per pixel**. The ROM reported **3,339 seconds (55 min 39 s)**. Both checksums matched the mGBA reference above.
+
+![Game Boy Advance SP showing the lantern bridge at sunrise and the receipt for frame 09390, state 678B3E83, RGB A3DEC399, MATCH, 3339 seconds](docs/hardware/sp-09390.jpg)
+
+[View the cropped display photograph](docs/hardware/sp-09390.jpg) · [Test conditions and remaining checks](docs/Hardware04.md)
 
 | Before dawn · 00000 | Under the bridge · 02520 |
 |:---:|:---:|
@@ -163,7 +171,7 @@ Frost needs no world read or write permission. Other scripts declare capabilitie
 | Sampled system / IRQ stack headroom | 4,160 B / 308 B |
 | Directed replay | 12,600 ticks, 354 edits, five checked groups per tick |
 
-Display refresh, simulation updates, completed drawings and video presentation are separate clocks. mGBA fast-forward reduces waiting on the host. It does not increase physical console speed. The Gameplay view samples an 80 × 54 moving image on the native screen. Four-sample focus pulls can look grainy. Submerged views can be dark, and fine camera moves show quantisation. A long exposure can exceed an hour. Use external power. No physical timings are claimed.
+Display refresh, simulation updates, completed drawings and video presentation are separate clocks. mGBA fast-forward reduces waiting on the host. It does not increase physical console speed. The Gameplay view samples an 80 × 54 moving image on the native screen. Four-sample focus pulls can look grainy. Submerged views can be dark, and fine camera moves show quantisation. A long exposure can exceed an hour. Use external power. The performance table uses emulator measurements. See the [SP receipt](#first-sun-on-original-hardware) for the physical run.
 
 [Verification methods](docs/Verification.md) · [ARM tracing experiments](docs/Tracer04.md) · [Edit indexing](reports/EditIndex04.md) · [Release measurements](docs/Measurements.md)
 
