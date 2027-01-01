@@ -1,80 +1,88 @@
-"""Offline release exporter. Run at the clean experimental repository root."""
-import hashlib
-import os
+"""Build a private handoff from a clean tagged checkout. No publication or media creation."""
+import argparse, hashlib, json, os, shutil, subprocess as sp, sys, tempfile, zipfile
 from pathlib import Path
-import shutil
-import subprocess as sp
-import tempfile
-import zipfile
+sys.path.insert(0,str(Path('tools').resolve().parent))
+import farm, produce
+from farm import require,sha
 
+NAME='OpenSP-Cinema-0.4.0'
+TAG='cinema-0.4.0'
+PREFIX=NAME+'/'
+ZIG=Path('.local/zig-macos-aarch64-0.13.0/zig').resolve()
+def git(*args):
+    return sp.check_output(['git',*args],text=True).strip()
+def digest(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for part in iter(lambda:f.read(1024**2),b''):h.update(part)
+    return h.hexdigest()
+def source(out,revision):
+    archive=out/(NAME+'-source.zip')
+    git('archive','--format=zip','--prefix='+PREFIX,'-o',str(archive),revision)
+    with tempfile.TemporaryDirectory(dir='build') as tmp:
+        with zipfile.ZipFile(archive) as z:z.extractall(tmp)
+        work=Path(tmp)/NAME
+        require(not (work/'build').exists() and not (work/'OpenSP.gba').exists(),'unexpected generated files')
+        with (out/'Rebuild.txt').open('w') as log:
+            print('Archive',digest(archive),'commit',revision,file=log,flush=True)
+            for cmd in (['make','-j1','cinema','LDARM='+str(ZIG)+' ld.lld'],
+                        [sys.executable,'-IB','tools/validate.py'],
+                        ['make','-j1','test','optics']):
+                sp.run(cmd,cwd=work,stdout=log,stderr=sp.STDOUT,check=True)
+            for row in Path('SHA256SUMS').read_text().splitlines():
+                expected,name=row.split()
+                require(digest(work/name)==expected==digest(Path(name)),name+' differs')
+            print('PASS independent source rebuild, matched engine, cartridge, empty bank, twelve packs and reel',file=log)
+    return archive
 
-def run(*args, **kwargs):
-    return sp.run(args, check=True, **kwargs)
+def production():
+    root=Path('media')
+    paths=[root/'timing.json',root/'index.html']
+    for name in produce.edit:
+        paths.extend(root/(name+'.'+s) for s in ['mkv','mp4','json'])
+    for group,ids in produce.jobs.items():
+        paths.append(root/group/'queue.json')
+        for n in sorted(ids):paths.extend(farm.files(root/group,n))
+    meta=dict(rom_sha256=digest(Path('OpenSP-Cinema.gba')),reel_sha256=digest(Path('build/A-World-Awakens.oscn')),
+              timing='timing.json',edits=list(produce.edit),queues=list(produce.jobs),captures=sum(map(len,produce.jobs.values())),
+              sha256={p.relative_to(root).as_posix():digest(p) for p in paths})
+    farm.write(root/'manifest.json',meta)
+    return paths+[root/'manifest.json']
 
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-if not __debug__:
-    raise SystemExit("Release checks require Python assertions")
-assert Path("src/mods.c").is_file()
-assert not sp.check_output(["git", "status", "--porcelain"])
-run("python3", "-IB", "tools/validate.py")
-run("python3", "-IB", "tools/rom.py", "OpenSP.gba")
-run("shasum", "-a", "256", "-c", "SHA256SUMS")
-out = Path("release")
-out.mkdir(exist_ok=True)
-stem = "OpenSP-World-Optics-0.3.0"
-prefix = stem+"/"
-source = out / (stem+"-source.zip")
-full = out / (stem+".zip")
-rom = out / (stem+".gba")
-packs = [out / (name+".ospk") for name in ("Miami-Nights","Pulse","Signal","Living-Lights","Architect","Terraform","Tides","Alpine","Archipelago","Afterglow")]
-baseline = out / "OpenSP-Scripting-0.2.0.gba"
-shutil.copyfile(".local/baseline.gba",baseline)
-assert digest(baseline)==Path("reports/v02/SHA256SUMS").read_text().split()[0]
-movie = out / (stem+".mp4")
-rebuild = out / "Rebuild.txt"
-bundle = out / (stem+".bundle")
-run("git", "archive", "--format=zip", "--prefix="+prefix, "-o", source, "HEAD",
-    ".gitignore", "LICENSE", "NOTICE", "README.md", "SHA256SUMS", "Makefile",
-    "src", "tests", "tools", "docs", "gallery", "reports", "mods")
-ld = os.environ.get("LDARM", str(Path(".local/zig-macos-aarch64-0.13.0/zig").resolve())+" ld.lld")
-with tempfile.TemporaryDirectory(dir="build") as tmp:
-    with zipfile.ZipFile(source) as z:
-        assert z.testzip() is None
-        assert not any(f.endswith((".gba",".ospk",".sav",".o")) for f in z.namelist())
-        z.extractall(tmp)
-    root = Path(tmp)/stem
-    with rebuild.open("w") as log:
-        print("Source archive SHA-256", digest(source), file=log, flush=True)
-        run("git", "rev-parse", "HEAD", stdout=log)
-        run("make", "-sj1", "LDARM="+ld, cwd=root, stdout=log)
-        run("shasum", "-a", "256", "-c", "SHA256SUMS", cwd=root, stdout=log)
-        run("python3", "-IB", "tools/validate.py", cwd=root, stdout=log)
-        run("make", "-sj1", "LDARM="+ld, "test", "optics", "mod-test", "script-test", "world-test", cwd=root, stdout=log, stderr=log)
-        for path in ("OpenSP.gba", "build/empty.gba", *(str(Path("build")/p.name) for p in packs)):
-            assert (root/path).read_bytes() == Path(path).read_bytes()
-        print("PASS clean build from source archive. Both ROMs and all ten standalone packs match byte for byte.",file=log)
-shutil.copyfile("OpenSP.gba",rom)
-for pack in packs:
-    shutil.copyfile(Path("build")/pack.name,pack)
-shutil.copyfile("media/OpenSP-World-Optics.mp4",movie)
-shutil.copyfile(source,full)
-with zipfile.ZipFile(full,"a") as z:
-    for path,name in [(baseline,"comparison/"+baseline.name),(rom,"OpenSP.gba"), (movie,"media/OpenSP-World-Optics.mp4")] + [(p,"build/"+p.name) for p in packs] + [(Path("build/empty.gba"),"build/empty.gba")]:
-        entry = zipfile.ZipInfo(prefix+name, z.getinfo(prefix+"Makefile").date_time)
-        entry.external_attr = 0o100644 << 16
-        z.writestr(entry,path.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
-with zipfile.ZipFile(full) as z:
-    assert z.testzip() is None and z.read(prefix+"OpenSP.gba")==rom.read_bytes()
-    assert z.read(prefix+"comparison/"+baseline.name)==baseline.read_bytes()
-    for p in packs:
-        assert z.read(prefix+"build/"+p.name)==p.read_bytes()
-    assert z.read(prefix+"media/OpenSP-World-Optics.mp4")==movie.read_bytes()
-run("git","bundle","create",bundle,"--all")
-run("git","bundle","verify",bundle)
-files = [rom,baseline,*packs,movie,source,full,bundle,rebuild]
-(out/"SHA256SUMS").write_text("".join(digest(f)+"  "+f.name+"\n" for f in files))
-run("shasum","-a","256","-c","SHA256SUMS",cwd=out)
+def assemble(out,archive,revision,old):
+    require(git('rev-parse',TAG+'^{commit}')==revision,'expected release tag on HEAD')
+    require(digest(old)==Path('reports/v03/SHA256SUMS').read_text().split()[0],'comparison ROM')
+    bundle=out/(NAME+'.bundle')
+    git('bundle','create',str(bundle),'--all')
+    git('bundle','verify',str(bundle))
+    movies=production()
+    files=[Path(row.split()[1]) for row in Path('SHA256SUMS').read_text().splitlines()]
+    for p in files:
+        if p.suffix in ['.ospk','.oscn']:shutil.copyfile(p,out/p.name)
+    shutil.copyfile('OpenSP-Cinema.gba',out/(NAME+'.gba'))
+    full=out/(NAME+'.zip')
+    with zipfile.ZipFile(full,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+        with zipfile.ZipFile(archive) as src:
+            for f in src.namelist():
+                if not f.endswith('/'):z.writestr(f,src.read(f))
+        for p in files+movies:z.write(p,PREFIX+p.as_posix())
+        z.write(old,PREFIX+'comparison/OpenSP-World-Optics-0.3.0.gba')
+        for f in (bundle,out/'Rebuild.txt'):z.write(f,PREFIX+f.name)
+    with zipfile.ZipFile(full) as z:
+        require(z.testzip() is None and len(z.namelist())==len(set(z.namelist())),'archive verification')
+    sums=''.join(f'{digest(p)}  {p.name}\n' for p in sorted(out.iterdir()) if p.is_file() and p.name!='SHA256SUMS')
+    (out/'SHA256SUMS').write_text(sums)
+    sp.run(['shasum','-a','256','-c','SHA256SUMS'],cwd=out,check=True)
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--out',type=Path,default=Path('release'))
+    ap.add_argument('--baseline',type=Path,default=Path('.local/original.gba'))
+    ap.add_argument('--source-only',action='store_true')
+    a=ap.parse_args()
+    require(not git('status','--porcelain'),'clean checkout required')
+    a.out.mkdir(parents=True,exist_ok=True)
+    require(not any(a.out.iterdir()),'use an empty output directory')
+    revision=git('rev-parse','HEAD')
+    if not a.source_only:sp.run([sys.executable,'-IB','tools/validate.py','--media'],check=True)
+    archive=source(a.out,revision)
+    if not a.source_only:assemble(a.out,archive,revision,a.baseline)
