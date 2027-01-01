@@ -17,7 +17,7 @@ static struct {
     V lamps[24];
     int n,medium;
     V right,up;
-} lens;
+} lens HOTDATA;
 static inline int ab(int a){return a<0?-a:a;}
 static inline int low(int a,int b){return a<b?a:b;}
 static inline int high(int a,int b){return a>b?a:b;}
@@ -34,12 +34,29 @@ static inline u32 hash(u32 a){
     a^=a>>16;a*=0x7feb352du;a^=a>>15;a*=0x846ca68bu;return a^(a>>16);
 }
 /* Round the norm to the nearest fixed-point unit. */
-static FAST unsigned root(unsigned n){
+static FAST __attribute__((noinline)) unsigned root(unsigned n){
     unsigned q=0;
+#if defined(__arm__) && !defined(OPENSP_C_DDA)
+    /* A restoring radix-2 root. Conditional subtraction and bit insert
+       preserve the same residue as the loop below. */
+    unsigned test;
+    __asm__(
+        ".set bit04,0x10000000\n"
+        ".rept 15\n"
+        "add %[test],%[q],#bit04\n"
+        "cmp %[n],%[test]\n"
+        "subhs %[n],%[n],%[test]\n"
+        "mov %[q],%[q],lsr#1\n"
+        "addhs %[q],%[q],#bit04\n"
+        ".set bit04,bit04/4\n"
+        ".endr\n"
+        : [n]"+&r"(n),[q]"+&r"(q),[test]"=&r"(test)::"cc");
+#else
     for(unsigned b=1u<<28;b;b>>=2){
         if(n>=q+b){n-=q+b;q=(q>>1)+b;}
         else q>>=1;
     }
+#endif
     return q+(n>q);
 }
 static FAST V unit(V v){
@@ -66,12 +83,120 @@ static inline int edge(int origin,int v,int dt){
 }
 /* Walk all three axes, stopping at the independently bounded cache window.
    Exact face position on the crossed axis prevents secondary self hits. */
+#if defined(__arm__) && !defined(OPENSP_C_DDA)
+/* Register-resident DDA. Distance times four leaves two bits for a stable
+   tie break (Y=0, X=1, Z=2). r6 packs the relative 8:8 X/Z coordinates
+   and signed 16-bit Y. Only the changed horizontal axis needs testing.
+   r7 offsets the relative horizontal pair for the toroidal cache.
+   r10 is an occupancy mask for air, water and submerged traversals.
+   Return hit packed cell, distance/axis and material via the input array.
+   The push includes all callee-saved registers, even the frame pointer. */
+static FAST __attribute__((naked,noinline)) int crossGrid(u32 *state){
+    __asm__ volatile(
+        "push {r0,r4-r11,lr}\n"
+        "mov lr,r0\n"
+        "ldmia lr,{r0-r10}\n"
+        "add lr,lr,#44\n"
+        "0:\n"
+        "cmp r1,r0\n"
+        "cmple r1,r2\n"
+        "ble 2f\n"
+        "cmp r0,r2\n"
+        "ble 1f\n"
+
+        "ldr r12,[lr,#8]\n"
+        "mov r11,r2\n"
+        "add r2,r2,r5\n"
+        "add r6,r6,r12\n"
+        "and r12,r6,#0xff00\n"
+        "cmp r12,#0x5000\n"
+        "bhi 8f\n"
+        "b 3f\n"
+
+        "1:\n"
+        "ldr r12,[lr]\n"
+        "mov r11,r0\n"
+        "add r0,r0,r3\n"
+        "add r6,r6,r12\n"
+        "and r12,r6,#255\n"
+        "cmp r12,#80\n"
+        "bhi 8f\n"
+        "b 3f\n"
+
+        "2:\n"
+        "ldr r12,[lr,#4]\n"
+        "mov r11,r1\n"
+        "add r1,r1,r4\n"
+        "add r6,r6,r12\n"
+        "3:\n"
+        "cmp r11,r9\n"
+        "bgt 8f\n"
+        "cmp r6,#0x180000\n"
+        "bhs 6f\n"
+
+        "add r12,r6,r7\n"
+        "and r3,r12,#0x7f00\n"
+        "and r12,r12,#127\n"
+        "orr r12,r12,r3,lsr#1\n"
+        "add r12,r12,r12,lsl#1\n"
+        "add r3,r8,r6,lsr#17\n"
+        "ldrb r12,[r3,r12,lsl#2]\n"
+        "tst r6,#65536\n"
+        "lsrne r12,r12,#4\n"
+        "and r12,r12,#15\n"
+        "mov r3,r10,lsr r12\n"
+        "tst r3,#1\n"
+        "ldr r3,[lr,#-32]\n"
+        "beq 0b\n"
+
+        "7:\n"
+        "ldr r0,[sp],#4\n"
+        "stmia r0,{r6,r11,r12}\n"
+        "mov r0,#1\n"
+        "pop {r4-r11,lr}\n"
+        "bx lr\n"
+
+        "6:\n"
+        "cmp r6,#0\n"
+        "bmi 8f\n"
+        "tst r10,#1\n"
+        "movne r12,#0\n"
+        "bne 7b\n"
+        "ldr r12,[lr,#4]\n"
+        "cmp r12,#0\n"
+        "blt 0b\n"
+        "8:\n"
+        "add sp,sp,#4\n"
+        "mov r0,#0\n"
+        "pop {r4-r11,lr}\n"
+        "bx lr\n");
+}
+#endif
 static FAST int march(V p,V d,int limit,int clearWater,Surface *h){
     int x=p.x>>8,y=p.y>>8,z=p.z>>8;
     int dx=delta[ab(d.x)],dy=delta[ab(d.y)],dz=delta[ab(d.z)];
     int tx=edge(p.x,d.x,dx),ty=edge(p.y,d.y,dy),tz=edge(p.z,d.z,dz);
     int sx=d.x<0?-1:1,sy=d.y<0?-1:1,sz=d.z<0?-1:1;
     int t,face,m;
+#if defined(__arm__) && !defined(OPENSP_C_DDA)
+    /* A ray may originate a single unit outside the window after lifting
+       a surface. It must step immediately inwards on its first crossing. */
+    u32 rx=x-lens.cx+40,rz=z-lens.cz+40;
+    if((rx>80||rz>80)&&!inside(x+(tx<ty&&tx<=tz?sx:0),z+(tz<ty&&tz<tx?sz:0)))return 0;
+    u32 s[]={4*tx+1,4*ty,4*tz+2,4*dx,4*dy,4*dz,
+             rx+(rz<<8)+((u32)y<<16),((lens.cx-40)&127)+(((lens.cz-40)&127)<<8),
+             (u32)vox,4*limit+3,clearWater==2?0xffdfu:clearWater?0xffdeu:0xfffeu,
+             sx,sy*65536,sz*256};
+    if(!crossGrid(s))return 0;
+    if(!h)return 1;
+    x=(s[0]&255)+lens.cx-40;
+    z=((s[0]>>8)&255)+lens.cz-40;
+    y=(int)s[0]>>16;
+    t=s[1]>>2;
+    face=(s[1]&3)==2?3:2-(s[1]&1);
+    m=s[2]?s[2]:WATER;
+#else
+
     for(;;){
         if(ty<=tx&&ty<=tz){t=ty;ty+=dy;y+=sy;face=2;}
         else if(tx<=tz){t=tx;tx+=dx;x+=sx;face=1;}
@@ -86,6 +211,7 @@ static FAST int march(V p,V d,int limit,int clearWater,Surface *h){
         }
         if(m&&(!clearWater||m!=WATER))break;
     }
+#endif
     if(h){
         V q=add(p,shift(mul(d,t),16));
         V n={face==1?-sx:0,face==2?-sy:0,face==3?-sz:0};
@@ -241,7 +367,7 @@ static FAST V lamplight(V p,V n){
         if(h<=0||ab(v.x)>1536||ab(v.z)>1536)continue;
         int dist=root(dot(v,v));
         if(dist>1536||dist<1)continue;
-        V d=unit(v);
+        V d=shift(mul(v,(int)delta[dist]),12);
         if(march(p,d,dist*16-3850,1,0))continue;
         int k=(1536-dist)>>2;
         k=(k*k>>8)*dot(d,n)>>12;
@@ -288,8 +414,8 @@ static FAST V shade(Surface h,V dir,u32 seed,int q){
     if(lens.n)lights=add(lights,lamplight(lift(h),h.n));
     return product(base,lights);
 }
-static __attribute__((noinline)) V water(Surface h,V d,V sun,u32 seed){
-    V blue=product((V){35,149,165},solar(h,sun,1));
+static FAST __attribute__((noinline)) V water(Surface h,V d,V sun,u32 seed){
+    V lit=solar(h,sun,1); V blue=product((V){35,149,165},lit);
     if(!lens.o.quality)return blue;
     int vx=dot(d,h.n);
     V reflected=sub(d,mul(h.n,2*vx));
@@ -310,7 +436,7 @@ static __attribute__((noinline)) V water(Surface h,V d,V sun,u32 seed){
         V down=times(d,192);
         down.y=-(int)root((1<<24)-down.x*down.x-down.z*down.z);
         if(march(sub(h.p,h.n),down,6*4096,1,&b)){
-            V bottom=product(pigment(b),solar(h,sun,1));
+            V bottom=product(pigment(b),lit);
             blue=mix(blue,bottom,high(0,90-(b.t>>7)));
         }
     }
@@ -318,9 +444,18 @@ static __attribute__((noinline)) V water(Surface h,V d,V sun,u32 seed){
     int fresnel=78+(glancing*glancing*glancing>>17);
     return mix(blue,mirror,fresnel);
 }
+/* For n < d*256 and n < 2^24 the Q24 reciprocal can undershoot the
+   quotient by at most one. The residue comparison restores exact division. */
+static inline int ratio(unsigned n,unsigned d){
+    unsigned q=(n*delta[d])>>24;
+    return q+(n-q*d>=d);
+}
 static inline int develop(int v,int grainOffset){
     v=(v*lens.gain)>>8;
-    if(v>220)v=220+((v-220)*35)/(v-185);
+    if(v>220){
+        /* floor(35 - 1225/d) = 34 - floor(1224/d). */
+        v=v>1409?254:254-ratio(1224,v-185);
+    }
     return clip(v+grainOffset,0,255)>>3;
 }
 /* Exact primary traversal, fixed aperture, one pixel centre. Forward depth
@@ -399,7 +534,7 @@ static __attribute__((noinline)) u16 plate(int x,int y){
 /* A second diffuse reflection has no dependency on a stored image. Limit
    branching to one secondary path, with a second independent estimate for
    high-contact corners. The total bounce count never exceeds two per path. */
-static __attribute__((noinline)) V extended(Surface h,V sun,u32 seed){
+static FAST __attribute__((noinline)) V extended(Surface h,V sun,u32 seed){
     V base=pigment(h);
     if(h.m==LAMP)return base;
     int c=contact(h);
@@ -420,7 +555,7 @@ static __attribute__((noinline)) V extended(Surface h,V sun,u32 seed){
     if(lens.n)l=add(l,lamplight(lift(h),h.n));
     return product(l,base);
 }
-static __attribute__((noinline)) V softSun(u32 seed){
+static FAST __attribute__((noinline)) V softSun(u32 seed){
     V v=disk(seed);
     V dx=mul(lens.right,v.x),dy=mul(lens.up,v.z);
     return unit(add(lens.sun,shift(add(dx,dy),18)));
@@ -428,13 +563,14 @@ static __attribute__((noinline)) V softSun(u32 seed){
 
 /* Longer underwater paths lose red sooner. The asymptote uses the selected
    phase's indirect illumination. RGB is still in display code units. */
-static V immerse(V colour,int t){
+static FAST V immerse(V colour,int t){
     int k=high(0,t>>8);
     V fog=product((V){24,143,177},lens.ambient);
-    V transmission={256*36/(36+k),256*104/(104+k),256*157/(157+k)};
+    if(!k)return colour;
+    V transmission={ratio(256*36,36+k),ratio(256*104,104+k),ratio(256*157,157+k)};
     return add(fog,product(sub(colour,fog),transmission));
 }
-static __attribute__((noinline)) V wetExit(Surface h,V d,V sun,u32 seed){
+static FAST __attribute__((noinline)) V wetExit(Surface h,V d,V sun,u32 seed){
     /* From inside water the normal points into water. Test the reflected
        bottom ray before applying Snell's law or total internal reflection. */
     Surface b;
@@ -494,17 +630,17 @@ FAST u16 tracePixel(int x,int y,int sample){
     V d=unit((V){(forward*lens.sn+xx*lens.cs)>>12,yy,(forward*lens.cs-xx*lens.sn)>>12});
     Surface h;
     V light=lens.sun;
-    if(q==5)light=softSun(hash(seed+2));
-    else if(q>=2){
-        u32 a=hash(seed+2);
-        light=add(light,(V){(int)(a&127)-64,(int)((a>>7)&127)-64,(int)((a>>14)&127)-64});
-    }
     V rgb;
     int wet=lens.medium;
     if(q>=2&&o->aperture)wet=sampleAt(p)==WATER?2:0;
     if(!march(p,d,56*4096,wet,&h))
         rgb=wet?immerse((V){0,0,0},56*4096):skyLight(d);
     else{
+        if(q==5)light=softSun(hash(seed+2));
+        else if(q>=2){
+            u32 a=hash(seed+2);
+            light=add(light,(V){(int)(a&127)-64,(int)((a>>7)&127)-64,(int)((a>>14)&127)-64});
+        }
         if(h.m==WATER)rgb=wet?wetExit(h,d,light,seed):water(h,d,light,seed);
         else rgb=q==5?extended(h,light,seed):shade(h,light,seed,q);
         rgb=wet?immerse(rgb,h.t):mist(rgb,h.t);

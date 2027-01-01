@@ -1,0 +1,21 @@
+sampled  0    22299637  59e5fee7
+sampled  1    29885358  3668ee23
+sampled  2    31239593  74542bd3
+sampled  3    43966759  8f0c6756
+sampled  4    26011885  59746be4
+sampled  5    48323428  42857760
+sampled  6    17418801  ab18ec3c
+sampled  7    28353544  355afbea
+sampled  8    32530528  a9a61469
+sampled  9    36866576  cd92996e
+sampled 10     6713055  eadadc46
+sampled 11     6856188  8cf25998
+temporal 0  0 changed  0 SAD
+temporal 1  2158 changed  3379 SAD
+temporal 2  212 changed  387 SAD
+temporal 3  2206 changed  3546 SAD
+temporal 4  0 changed  0 SAD
+temporal 5  2775 changed  6469 SAD
+temporal 6  228 changed  415 SAD
+temporal 7  2775 changed  6520 SAD
+rays 65536  37806 hits, cumulative digests 021dc311 dd40d56a 80d89cb3 f5fe34f4 62123548 1393bb4e 8ab6e411 79a88b52

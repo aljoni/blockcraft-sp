@@ -1,0 +1,103 @@
+fa4868ace963d9a114831f21b33928f9da70bc35de15b375b53a0cdd9452d508  OpenSP.gba
+capture plates/gameplay  scan 375  state 5  done 0 / 0  strip spp 0
+Lens Q8 262770 4032 262116 phase 64 yaw 48 pitch -21 at clock 12640 script tick 0
+capture plates/compose  scan 1136  state 6  done 0 / 0  strip spp 0
+plate 0 q1  centre Q12 131717  first 782 scans  total 782 scans = 13.093s
+capture plates/colour  scan 1923  state 9  done 38400 / 38400  strip spp 1
+plate 1 q1  centre Q12 131717  first 784 scans  total 784 scans = 13.126s
+capture plates/mono  scan 2918  state 9  done 38400 / 38400  strip spp 1
+plate 2 q1  centre Q12 131717  first 587 scans  total 587 scans = 9.828s
+capture plates/range  scan 3716  state 9  done 38400 / 38400  strip spp 1
+plate 3 q1  centre Q12 131717  first 600 scans  total 600 scans = 10.046s
+capture plates/inverse  scan 4528  state 9  done 38400 / 38400  strip spp 1
+capture plates/settings  scan 4632  state 7  done 38400 / 38400  strip spp 1
+plate 4 q1  centre Q12 131717  first 622 scans  total 622 scans = 10.414s
+capture plates/false  scan 5362  state 9  done 38400 / 38400  strip spp 1
+plate 5 q1  centre Q12 131717  first 600 scans  total 600 scans = 10.046s
+capture plates/normal  scan 6174  state 9  done 38400 / 38400  strip spp 1
+plate 6 q1  centre Q12 131717  first 595 scans  total 595 scans = 9.962s
+capture plates/material  scan 6980  state 9  done 38400 / 38400  strip spp 1
+plate 7 q1  centre Q12 131717  first 1766 scans  total 1766 scans = 29.568s
+capture plates/ao  scan 8960  state 9  done 38400 / 38400  strip spp 1
+plate 8 q1  centre Q12 131717  first 813 scans  total 813 scans = 13.612s
+capture plates/light  scan 9985  state 9  done 38400 / 38400  strip spp 1
+plate 9 q1  centre Q12 131717  first 599 scans  total 599 scans = 10.029s
+capture plates/forward  scan 10796  state 9  done 38400 / 38400  strip spp 1
+plate 0 q1  centre Q12 131717  first 779 scans  total 3004 scans = 50.295s
+capture plates/smooth  scan 14021  state 9  done 76800 / 76800  strip spp 0
+plate 0 q1  centre Q12 131717  first 779 scans  total 2801 scans = 46.896s
+capture plates/glow  scan 17034  state 9  done 76800 / 76800  strip spp 0
+capture plates/filter  scan 18224  state 8  done 42239 / 76800  strip spp 0
+Cancelled after 42239 work units in 4 LCD scans
+capture plates/fine-first  scan 19263  state 8  done 40688 / 153600  strip spp 4
+capture plates/fine-half  scan 19938  state 8  done 77296 / 153600  strip spp 3
+plate 0 q2  centre Q12 131717  first 784 scans  total 3172 scans = 53.108s
+capture plates/fine  scan 21622  state 9  done 153600 / 153600  strip spp 4
+plate 0 q2  centre Q12 131717  first 842 scans  total 3400 scans = 56.925s
+capture plates/focus  scan 25261  state 9  done 153600 / 153600  strip spp 4
+plate 0 q1  centre Q12 131717  first 813 scans  total 813 scans = 13.612s
+capture plates/night  scan 26366  state 9  done 38400 / 38400  strip spp 1
+plate 0 q1  centre Q12 131717  first 833 scans  total 833 scans = 13.947s
+capture plates/day  scan 27537  state 9  done 38400 / 38400  strip spp 1
+Matched measurements pass, forward Z 599 scans
+Lens Q8 263066 1424 265451 phase 27 yaw 48 pitch 35 at clock 14320 script tick 0
+plate 0 q1  centre Q12 7693  first 693 scans  total 693 scans = 11.603s
+capture plates/underwater  scan 29257  state 9  done 38400 / 38400  strip spp 1
+plate 4 q1  centre Q12 7693  first 382 scans  total 382 scans = 6.396s
+capture plates/water-range  scan 29877  state 9  done 38400 / 38400  strip spp 1
+Lens Q8 263066 1424 265451 phase 27 yaw 48 pitch 128 at clock 14320 script tick 0
+plate 0 q1  centre Q12 2703  first 1072 scans  total 1072 scans = 17.948s
+capture plates/surface  scan 31794  state 9  done 38400 / 38400  strip spp 1
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+PASS frozen world, exposure checks, stack canaries, unchanged synthetic SRAM
+Corrected immersion route to match original pitch and clock
+capture plates/gameplay  scan 375  state 5  done 0 / 0  strip spp 0
+Lens Q8 262770 4032 262116 phase 64 yaw 48 pitch -21 at clock 12640 script tick 0
+capture plates/compose  scan 1136  state 6  done 0 / 0  strip spp 0
+Lens Q8 263066 1424 265451 phase 27 yaw 48 pitch 27 at clock 14324 script tick 0
+plate 0 q1  centre Q12 9905  first 682 scans  total 682 scans = 11.419s
+capture plates/underwater  scan 2720  state 9  done 38400 / 38400  strip spp 1
+plate 4 q1  centre Q12 9905  first 384 scans  total 384 scans = 6.429s
+capture plates/water-range  scan 3343  state 9  done 38400 / 38400  strip spp 1
+Lens Q8 263066 1424 265451 phase 27 yaw 48 pitch 128 at clock 14324 script tick 0
+plate 0 q1  centre Q12 2703  first 1072 scans  total 1072 scans = 17.948s
+capture plates/surface  scan 5296  state 9  done 38400 / 38400  strip spp 1
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+PASS frozen world, exposure checks, stack canaries, unchanged synthetic SRAM
+capture plates/gameplay  scan 375  state 5  done 0 / 0  strip spp 0
+Lens Q8 262770 4032 262116 phase 64 yaw 48 pitch -21 at clock 12640 script tick 0
+capture plates/compose  scan 1136  state 6  done 0 / 0  strip spp 0
+capture plates/plus-settings  scan 1170  state 7  done 0 / 0  strip spp 0
+Cancelled after 2144 work units in 1 LCD scans
+capture plates/plus-develop  scan 1953  state 8  done 21424 / 4915200  strip spp 1
+capture plates/plus-first  scan 2537  state 8  done 39872 / 4915200  strip spp 3
+capture plates/plus-strip  scan 4321  state 8  done 163840 / 4915200  strip spp 5
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+Plus first 1096 scans, sampled 163840 rays after 2902 scans
+capture plates/plus-half  scan 58381  state 8  done 2458032 / 4915200  strip spp 109
+plate 0 q5  centre Q12 131717  first 1096 scans  total 139909 scans = 2342.455s
+capture plates/plus  scan 141333  state 9  done 4915200 / 4915200  strip spp 128
+Deepest stack words, system 1280 of 5632 bytes  IRQ 100 of 408
+PASS frozen world, exposure checks, stack canaries, unchanged synthetic SRAM
+PASS completed 128 spp image byte-identical to 0.3 PNG
+02dfbded98899bb14406cff411f0500273ac5bbace99c5b7ccef01a478727dd2  gallery/plates/plus.png
+PASS colour
+PASS mono
+PASS range
+PASS inverse
+PASS false
+PASS normal
+PASS material
+PASS ao
+PASS light
+PASS forward
+PASS smooth
+PASS glow
+PASS fine
+PASS focus
+PASS night
+PASS day
+PASS underwater
+PASS water-range
+PASS surface
+PASS plus

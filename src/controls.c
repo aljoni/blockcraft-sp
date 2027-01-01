@@ -17,8 +17,8 @@ Camera view(int step){
 }
 #define KEY 0x07ffffffu
 // A reversible sorted delta list. Replacing base terrain refunds an entry.
-static unsigned lower(unsigned key){
-    unsigned a=0,b=game.count;
+static unsigned lower(unsigned key,unsigned a){
+    unsigned b=game.count;
     while(a<b){
         unsigned mid=(a+b)/2;
         if((game.edits[mid]&KEY)<key)a=mid+1;
@@ -26,15 +26,58 @@ static unsigned lower(unsigned key){
     }
     return a;
 }
+/* The list already sorts by y, then z, then x. Start each search at the
+   last result. Skip absent layers, and in dense layers binary-skip the
+   columns outside this tile instead of scanning them. */
 void worldOverlay(int x,int z){
-    if(!game.count)return;
-    for(int y=1;y<24;y++){
-        unsigned key=x|(z<<11)|(y<<22);
-        for(unsigned i=lower(key);i<game.count;i++){
+    unsigned i=0;
+    while(i<game.count){
+        unsigned layer=(game.edits[i]&KEY)&~((1u<<22)-1);
+        unsigned start=layer|(z<<11)|x, end=start+(7<<11)+8;
+        i=lower(start,i);
+        while(i<game.count){
             unsigned w=game.edits[i],k=w&KEY;
-            if(k>=key+(8<<11))break;
-            if(((w&2047)&~7)==(unsigned)x)worldPut(w&2047,y,(w>>11)&2047,w>>27);
+            if(k>=end)break;
+            int cx=w&2047,cz=(w>>11)&2047,y=layer>>22;
+            if((unsigned)(cx-x)<8){
+                worldRemember(cx,y,cz,worldGet(cx,y,cz));
+                worldPut(cx,y,cz,w>>27);
+                i++;
+            }else{
+                unsigned next=layer|((cz+(cx>x))<<11)|x;
+                i=lower(next,i+1);
+            }
         }
+        if(i<game.count && (game.edits[i]&KEY)<layer+(1u<<22))
+            i=lower(layer+(1u<<22),i+1);
+    }
+}
+/* Shift the suffix of an overlapping, sorted edit list. Read each group
+   before writing and use decrement-before for insertion. Unlike a single
+   DMA of up to 16 KiB, the register bursts leave IRQ service points. */
+static void moveEdits(unsigned at,unsigned n,int insert){
+    uint32_t *p=game.edits+at;
+    if(insert){
+        p+=n;
+#if defined(__arm__) && !defined(__thumb__) && !defined(OPENSP_C_SHIFTS)
+        uint32_t *q=p+1;
+        while(n>=8){
+            __asm__ volatile("ldmdb %0!, {r2-r8,r12}\n\tstmdb %1!, {r2-r8,r12}"
+                : "+&r"(p), "+&r"(q) : : "r2","r3","r4","r5","r6","r7","r8","r12","memory");
+            n-=8;
+        }
+#endif
+        while(n--){*p=p[-1];p--;}
+    }else{
+#if defined(__arm__) && !defined(__thumb__) && !defined(OPENSP_C_SHIFTS)
+        uint32_t *q=p+1;
+        while(n>=8){
+            __asm__ volatile("ldmia %0!, {r2-r8,r12}\n\tstmia %1!, {r2-r8,r12}"
+                : "+&r"(q), "+&r"(p) : : "r2","r3","r4","r5","r6","r7","r8","r12","memory");
+            n-=8;
+        }
+#endif
+        while(n--){*p=p[1];p++;}
     }
 }
 static int solid(int m){return m&&m!=WATER;}
@@ -52,11 +95,13 @@ int change(int x,int y,int z,int m){
     if(solid(m)&&game.x+HALF>=x*256&&game.x-HALF<(x+1)*256&&
        game.z+HALF>=z*256&&game.z-HALF<(z+1)*256&&
        game.y+BODY>y*256&&game.y<(y+1)*256)return 0;
-    unsigned key=x|(z<<11)|(y<<22),i=lower(key);
+    unsigned key=x|(z<<11)|(y<<22),i=lower(key,0);
     int found=i<game.count&&(game.edits[i]&KEY)==key;
-    if(worldGet(x,y,z)==m)return 1;
+    int original=worldGet(x,y,z);
+    if(original==m)return 1;
     if(found && worldBase(x,y,z)==m){
-        if(found){--game.count;for(;i<game.count;i++)game.edits[i]=game.edits[i+1];}
+        --game.count;
+        moveEdits(i,game.count-i,0);
     }else{
         if(!found){
             unsigned limit=SAVE_MAX_EDITS;
@@ -64,7 +109,9 @@ int change(int x,int y,int z,int m){
             if(landKey[0])limit-=9;
 #endif
             if(game.count>=limit){notice=3;return 0;}
-            for(unsigned j=game.count++;j>i;j--)game.edits[j]=game.edits[j-1];
+            worldRemember(x,y,z,original);
+            moveEdits(i,game.count-i,1);
+            game.count++;
         }
         game.edits[i]=key|((u32)m<<27);
     }

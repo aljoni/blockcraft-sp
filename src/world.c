@@ -5,6 +5,23 @@
 uint8_t vox[16384][12] __attribute__((aligned(4)));
 uint8_t top[16384];
 static unsigned worldSeed;
+static int staged;
+/* Direct-mapped pristine material memo. Key zero is invalid (y>=1).
+   Entries never enter the save, checksum or simulation. A collision only
+   sends us back to the ordinary generator. */
+static uint32_t pristine[128];
+static int tileX,tileZ;
+static void invalidate(void) {
+    for(int i=0;i<128;i++)pristine[i]=0;
+    tileX=-1;
+}
+void worldStage(int on){staged=!!on;invalidate();}
+static inline unsigned slot(int x,int y,int z){
+    return (x+17*y+43*z)&127;
+}
+void worldRemember(int x,int y,int z,int original) {
+    pristine[slot(x,y,z)]=x|(z<<11)|(y<<22)|((uint32_t)original<<27);
+}
 static uint8_t tile[64][12] __attribute__((aligned(4)));
 
 static inline int absval(int x) { return x<0 ? -x : x; }
@@ -288,7 +305,7 @@ int terrainValid(const uint8_t *p,unsigned n) {
     for(;i<64;i++)if(p[i])return 0;
     return 1;
 }
-void terrainSet(const uint8_t *payload){land=payload;}
+void terrainSet(const uint8_t *payload){land=payload;invalidate();}
 static unsigned terrainSalt(void) {
     return land[12]|((unsigned)land[13]<<8)|((unsigned)land[14]<<16)|((unsigned)land[15]<<24);
 }
@@ -352,6 +369,7 @@ static void mapped(int x0,int z0) {
 }
 
 static void generate(int x,int z) {
+    tileX=x;tileZ=z;
     if((unsigned)x>=2048||(unsigned)z>=2048) {
         for(int i=0;i<64;i++)for(int j=0;j<12;j++)
             tile[i][j]=j==0?0x33:j<3?0x55:0;
@@ -360,14 +378,21 @@ static void generate(int x,int z) {
     if(land){mapped(x,z);return;}
     geology(x,z);
     foliage(x,z);
-    bridge(x,z);
+    if(!staged)bridge(x,z);
 }
 
 int worldBase(int x,int y,int z) {
     if(y>=24)return AIR;
     if(y<0||(unsigned)x>=2048||(unsigned)z>=2048)return STONE;
-    generate(x&~7,z&~7);
-    return readVoxel(tile[(z&7)*8+(x&7)],y);
+    if(y) {
+        uint32_t entry=pristine[slot(x,y,z)];
+        if((entry&0x07ffffffu)==(unsigned)(x|(z<<11)|(y<<22)))return entry>>27;
+    }
+    /* The 8 by 8 generator scratch tile is pristine even after overlay. */
+    if((x&~7)!=tileX || (z&~7)!=tileZ)generate(x&~7,z&~7);
+    int m=readVoxel(tile[(z&7)*8+(x&7)],y);
+    if(y)worldRemember(x,y,z,m);
+    return m;
 }
 static void loadTile(int x,int z) {
     generate(x,z);
@@ -389,7 +414,7 @@ void worldSpawn(unsigned seed,int *x,int *y,int *z) {
     if(land)*y=1+larger(sampleHeight(*x,*z),land[9]?land[6]:0);
 }
 void worldInit(unsigned seed,int x,int z) {
-    worldSeed=seed;
+    worldSeed=seed;invalidate();
     centreX=(x+4)&~7;
     centreZ=(z+4)&~7;
     strip=stepX=stepZ=0;
