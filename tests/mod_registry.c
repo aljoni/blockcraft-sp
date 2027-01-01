@@ -96,7 +96,7 @@ int main(void) {
     modsScan(&reg,bank,4*SLOT_BYTES);
     assert(reg.count==4 && !reg.rejected && modSelect(&reg,4));
     modsScan(&reg,bank,sizeof bank);
-    assert(!reg.active && (reg.count==0 || (reg.count==4 && reg.packs[3]==bank+3*SLOT_BYTES)));
+    assert(!reg.active && (reg.count==0 || (reg.count==5 && reg.packs[3]==bank+3*SLOT_BYTES)));
 
     // Corrupt one bit at each byte position without repairing the CRC.
     for (unsigned i=0; i<SINGLE; i++) {

@@ -26,18 +26,18 @@ int main(void) {
     for(unsigned i=0;i<VM_COUNT;i++) {
         assert(s.vm[i].pending==VM_QUEUE && s.vm[i].dropped==5);
     }
-    for(int t=0;t<16;t++) {
+    for(int t=0;t<32;t++) {
         assert(vmTick(&s,&in)==VM_GLOBAL);
         for(int i=0;i<VM_COUNT;i++) {
             VM *v=s.vm+i;
             assert(v->state[0]==VM_QUEUE-v->pending);
-            assert(v->pending<=VM_QUEUE-(t+1)/4);
+            assert(v->pending<=VM_QUEUE-(t+1)/8);
         }
     }
     assert(vmTick(&s,&in)==0);
     for(unsigned i=0;i<VM_COUNT;i++) vmSet(&s,i,NULL);
     assert(!s.active);
-    puts("PASS 128-slot cap, 4 x 64-op handlers, ordered deferral, queue saturation, no starvation");
+    puts("PASS 128-slot cap, 8 x 64-op handlers, ordered deferral, queue saturation, no starvation");
     vmSet(&s,0,pulse);vmSet(&s,1,payload("fault"));
     vmSet(&s,2,payload("zero"));vmSet(&s,3,payload("late"));
     vmTick(&s,&in);

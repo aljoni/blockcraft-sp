@@ -38,6 +38,9 @@ static void quiet(struct mLogger* l,int c,enum mLogLevel level,const char* f,va_
 static struct mLogger logSink={.log=quiet};
 static u32 probe(int i){return g->busRead32(g,0x02000000+i*4);}
 static void run(int keys,int n){
+#ifdef RECORD_INPUT
+    recordInput(keys,n);
+#endif
     g->setKeys(g,keys);
     for(int i=0;i<n;i++){
         g->runFrame(g);frame++;

@@ -38,7 +38,7 @@ invalid = bytearray(example("jump", [[("JMP",1),ret]], [], [], load))
 invalid[-3] = 0
 struct.pack_into("<I", invalid, 124, mp.checksum(invalid))
 bank = b"".join(b.ljust(mp.SLOT,b"\xff") for b in [missing,invalid,green,pulse])
-(out / "wrong.gba").write_bytes(empty[:mp.BANK] + bank)
+(out / "wrong.gba").write_bytes(empty[:mp.BANK] + bank + empty[mp.BANK+len(bank):])
 assert (out/"wrong.gba").read_bytes()[:mp.BANK] == Path("OpenSP.gba").read_bytes()[:mp.BANK]
 
 # Four simultaneous 64-slot callbacks. Two run, the others must wait in FIFO order.

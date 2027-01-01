@@ -11,6 +11,7 @@ static const uint8_t magic[8] = {'O','P','S','P','M','A','P',1};
 _Static_assert(offsetof(GameSave, edits) == FIXED && sizeof(GameSave) == SLOT-HEAD,
                "Save layout changed, add a migration before changing the writer");
 GameSave game;
+uint8_t landKey[36];
 
 #ifndef OPENSP_SAVE_TEST
 #define SRAM ((volatile uint8_t *)0x0e000000u)
@@ -91,17 +92,29 @@ static int unchanged(void) {
 enum SlotKind { FOREIGN, SPARE, DAMAGED, VALID };
 static enum SlotKind identify(int i) {
     volatile uint8_t *p=SRAM+i*SLOT;
-    if (!equal(p,magic,8) || p[18]!=GENERATOR) return FOREIGN;
+    if (!equal(p,magic,8) || (p[18]!=GENERATOR && p[18]!=2)) return FOREIGN;
     if (p[MARK]==RESERVED && i==1 && read32(p+8)==0 && read32(p+12)==0 &&
         !p[16] && !p[17] && fill(p+HEAD,SLOT-HEAD)>=0) return SPARE;
     if (p[MARK]!=COMMITTED) return DAMAGED;
     unsigned n=p[16]+256u*p[17];
-    if (((read32(p+8)&1u)==(unsigned)i) || !semantic(p+HEAD,n)) return DAMAGED;
+    unsigned footer=p[18]==2?36:0;
+    if (n<FIXED+footer || n>SLOT-HEAD ||
+        (footer && (!p[HEAD+n-footer] || p[HEAD+n-5])) ||
+        ((read32(p+8)&1u)==(unsigned)i) || !semantic(p+HEAD,n-footer)) return DAMAGED;
     return checksum(p,p+HEAD,n)==read32(p+12) ? VALID : DAMAGED;
 }
 void saveLock(void) { writable=0; }
 
+int saveMatches(const uint8_t *id,const uint8_t *crc32) {
+    return id ? equal(landKey,id,32) && equal(landKey+32,crc32,4) : !landKey[0];
+}
+int saveBind(const uint8_t *id,const uint8_t *crc32) {
+    if (active>=0 && !saveMatches(id,crc32)) saveLock();
+    for (unsigned j=0;j<36;j++) landKey[j]=!id ? 0 : j<32 ? id[j] : crc32[j-32];
+    return writable;
+}
 int saveLoad(void) {
+    for (unsigned j=0;j<36;j++) landKey[j]=0;
     saveLock();
     stamps[0]=stamp(0);
     stamps[1]=stamp(1);
@@ -110,7 +123,7 @@ int saveLoad(void) {
     int status=SAVE_EMPTY;
     if (fill(SRAM,2*SLOT)<0) {
         enum SlotKind a=identify(0), b=identify(1);
-        if (a==FOREIGN || b==FOREIGN || (a!=VALID && b!=VALID)) return SAVE_LOCKED;
+        if (SRAM[18]!=SRAM[SLOT+18] || a==FOREIGN || b==FOREIGN || (a!=VALID && b!=VALID)) return SAVE_LOCKED;
         uint32_t x=read32(SRAM+8), y=read32(SRAM+SLOT+8);
         status=SAVE_OK;
         if (a==VALID && b==VALID) {
@@ -126,8 +139,18 @@ int saveLoad(void) {
         unsigned n=p[16]+256u*p[17];
         if (n<FIXED || n>sizeof game) return SAVE_LOCKED;
         for (unsigned j=0; j<n; ++j) ((uint8_t *)&game)[j]=p[HEAD+j];
-        if (!semantic((uint8_t *)&game,n) || checksum(p,(uint8_t *)&game,n)!=read32(p+12))
+        unsigned footer=p[18]==2?36:0;
+        if (n<FIXED+footer || !semantic((uint8_t *)&game,n-footer) || checksum(p,(uint8_t *)&game,n)!=read32(p+12))
             return SAVE_LOCKED;
+        if (footer) {
+            for (unsigned j=0;j<36;j++) landKey[j]=p[HEAD+n-footer+j];
+            if (a==VALID && b==VALID) {
+                const volatile uint8_t *q=SRAM+(1-active)*SLOT;
+                unsigned size=q[16]+256u*q[17];
+                if (size<FIXED+footer || size>SLOT-HEAD || !equal(q+HEAD+size-footer,landKey,36))
+                    return SAVE_LOCKED;
+            }
+        }
     }
     if (!unchanged()) return SAVE_LOCKED;
     writable=1;
@@ -151,7 +174,11 @@ int saveWrite(void) {
     if (!semantic(bytes,n) || !unchanged()) return 0;
     uint8_t hdr[HEAD]={0};
     for (unsigned j=0; j<8; ++j) hdr[j]=magic[j];
-    hdr[18]=GENERATOR;
+    hdr[18]=landKey[0]?2:GENERATOR;
+    if (landKey[0]) {
+        if (n>sizeof game-36) return 0;
+        for(unsigned j=0;j<36;j++) ((uint8_t *)&game)[n++]=landKey[j];
+    }
     int target=active==0?1:0;
     unsigned base=target*SLOT;
     volatile uint8_t *p=SRAM+base;

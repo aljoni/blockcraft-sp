@@ -67,7 +67,7 @@ def palette(key):
 def banks():
     # An inert prefix with a valid ABI seal exercises the packager without
     # requiring a game build. There is no executable code in this fixture.
-    rom = bytearray(2*mp.BANK)
+    rom = bytearray(mp.SIZE)
     rom[:9] = b"SRAM_V113"
     rom[mp.BANK-48:mp.BANK-32] = mp.ABI
     rom[mp.BANK-32:mp.BANK] = hashlib.sha256(rom[:mp.BANK-32]).digest()

@@ -33,6 +33,7 @@ def edit(p, offset, value):
 
 def fault(name, slots):
     data = base[:tool.BANK] + b"".join(p.ljust(tool.SLOT, b"\xff") for p in slots)
+    data = data.ljust(len(base),b"\xff")
     assert len(data) == len(base)
     (out / (name+".gba")).write_bytes(data)
 

@@ -12,6 +12,9 @@ typedef struct GameSave {
     uint32_t edits[SAVE_MAX_EDITS];
 } GameSave;
 extern GameSave game;
+extern uint8_t landKey[36]; // dotted ID and OSPK CRC, all zero for stock
+int saveBind(const uint8_t *id,const uint8_t *crc);
+int saveMatches(const uint8_t *id,const uint8_t *crc);
 
 enum { SAVE_LOCKED = -1, SAVE_EMPTY, SAVE_OK, SAVE_RECOVERED };
 int saveLoad(void);    /* Only OK or RECOVERED supply a playable game. */

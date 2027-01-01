@@ -44,11 +44,16 @@ if __name__=='__main__':
     target=Path(sys.argv[-1])
     if len(sys.argv)==4 and sys.argv[1]=="--loader":
         r=pack(Path(sys.argv[2]).read_bytes())
-        if len(r)!=262144 or r[-48:]!=b'\xff'*48:
+        if len(r)>393216:
+            used=max(i for i,b in enumerate(r) if b!=255)+1
+            if used>393216-48: sys.exit("oversized engine")
+            del r[393216:]
+        r.extend(b'\xff'*(393216-len(r)))
+        if r[-48:]!=b'\xff'*48:
             sys.exit("engine exceeds the reserved cartridge area")
-        r[-48:-32]=b"OpenSP/ROMBANK/2"
+        r[-48:-32]=b"OpenSP/ROMBANK/3"
         r[-32:]=hashlib.sha256(r[:-32]).digest()
-        r.extend(b'\xff'*262144)
+        r.extend(b'\xff'*655360)
         target.write_bytes(r)
     elif len(sys.argv)==3: target.write_bytes(pack(Path(sys.argv[1]).read_bytes()))
     verify(target.read_bytes())

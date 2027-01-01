@@ -1,0 +1,13 @@
+{
+  "id": "cairn:architect",
+  "name": "Architect",
+  "author": "OpenSP",
+  "version": "0.3.0",
+  "type": "script",
+  "api": 2,
+  "capabilities": [
+    "read",
+    "write"
+  ],
+  "description": "Place plank / arch to east"
+}

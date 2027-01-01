@@ -1,0 +1,13 @@
+{
+  "id": "cairn:tides",
+  "name": "Tides",
+  "author": "OpenSP",
+  "version": "0.3.0",
+  "type": "script",
+  "api": 2,
+  "capabilities": [
+    "read",
+    "write"
+  ],
+  "description": "Sand / tide pool to east"
+}

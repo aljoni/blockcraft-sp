@@ -41,7 +41,7 @@ static unsigned palette(int slot) {
         for (int i=0; i<256; i++) {
             u16 expected=palettes[f][i];
             if (i>=16 && slot>=0) {
-                unsigned p=0x08040000+slot*65536;
+                unsigned p=0x08060000+slot*65536;
                 int line=g->busRead16(g,p+16)==1?0:f;
                 expected=g->busRead16(g,p+128+line*480+2*(i-16));
             }

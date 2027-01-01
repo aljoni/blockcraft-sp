@@ -10,11 +10,12 @@ static ModRegistry mods;
 static Scripts scripts;
 unsigned liveScripts,pendingPalette;
 static unsigned shownPhase,currentEffects;
-_Static_assert(sizeof(Scripts)<=640,"script bank EWRAM budget");
+_Static_assert(sizeof(Scripts)<=1800,"script bank EWRAM budget");
 
 static unsigned effectMask(void) {
-    return scripts.vm[0].effects|(scripts.vm[1].effects<<4)|
-          (scripts.vm[2].effects<<8)|(scripts.vm[3].effects<<12);
+    unsigned mask=0;
+    for(unsigned i=0;i<mods.scriptCount;i++) mask|=(unsigned)scripts.vm[i].effects<<(4*i);
+    return mask;
 }
 static void status(void) {
     liveScripts=scripts.active;
@@ -24,29 +25,67 @@ static void status(void) {
     meter[48]=scripts.vm[0].ticks;
     meter[49]=scripts.vm[1].ticks;
     meter[53]=scripts.vm[0].state[0];
-    meter[54]=scripts.vm[0].fault|(scripts.vm[1].fault<<1)|
-              (scripts.vm[2].fault<<2)|(scripts.vm[3].fault<<3);
-    meter[55]=scripts.vm[0].dropped+scripts.vm[1].dropped+
-              scripts.vm[2].dropped+scripts.vm[3].dropped;
+    unsigned faults=0,drops=0;
+    for(unsigned i=0;i<mods.scriptCount;i++){
+        faults|=!!scripts.vm[i].fault<<i;
+        drops+=scripts.vm[i].dropped;
+    }
+    meter[54]=faults;meter[55]=drops;
+}
+static int query(unsigned op,int x,int y,int z){
+    int h=top[((z&127)<<7)|(x&127)];
+    if(op==Q_HEIGHT)return h;
+    int m=worldGet(x,op==Q_SURFACE?h:y,z);
+    return op==Q_SOLID?m!=AIR&&m!=WATER:op==Q_WATER?m==WATER:m;
 }
 static void setEnabled(unsigned i,int enable) {
+    scripts.seed=game.seed;scripts.query=query;
     vmSet(&scripts,i,enable?mods.scripts[i]+MOD_HEADER:NULL);
     status();
 }
 void scriptsReset(void) {
-    scripts.cursor=0;
-    for (unsigned i=0;i<mods.scriptCount;i++) setEnabled(i,liveScripts>>i&1);
+    unsigned mask=liveScripts;
+    scripts=(Scripts){0};
+    for (unsigned i=0;i<mods.scriptCount;i++) setEnabled(i,mask>>i&1);
     pendingPalette=0;
 }
 void scriptsEdit(int placed,int material) {
-    vmEvent(&scripts,placed?VM_PLACE:VM_REMOVE,material);
+    extern unsigned lastKey;
+    vmEventAt(&scripts,placed?VM_PLACE:VM_REMOVE,material,lastKey);
+    meter[66]=lastKey;
 }
-void scriptsStep(void) {
+static int commit(void){
+    if(!scripts.pending)return 0;
+    unsigned t=cycles(),e=scripts.edits[0];
+    for(unsigned k=1;k<scripts.pending;k++){
+        scripts.edits[k-1]=scripts.edits[k];
+        scripts.owner[k-1]=scripts.owner[k];
+    }
+    scripts.pending--;
+    int x=e&2047,y=(e>>22)&31,z=(e>>11)&2047,m=e>>27;
+    int ok=(unsigned)(x+24-(game.x>>8))<=48 && (unsigned)(z+24-(game.z>>8))<=48 &&
+           change(x,y,z,m);
+    if(ok){meter[58]++;meter[67]=e;}
+    else scripts.refused++;
+    unsigned dt=cycles()-t;
+    meter[59]+=dt;
+    if(meter[65]<dt)meter[65]=dt;
+    return ok;
+}
+int scriptsStep(void) {
     unsigned t=cycles();
     Inputs in={game.day,{game.x>>8,game.y>>8,game.z>>8,game.selected}};
-    if ((game.day&~3u)==49152) vmEvent(&scripts,VM_DAY,0);
+    unsigned time=game.day&~3u;
+    if(time==49152)vmEvent(&scripts,VM_DAY,0);
+    if(time==0||time==32768)vmEvent(&scripts,time?VM_SET:VM_RISE,0);
+    unsigned water=worldGet(in.player[0],(game.y+400)>>8,in.player[2])==WATER;
+    if(water!=scripts.wet)vmEvent(&scripts,water?VM_DIVE:VM_EMERGE,0);
+    scripts.wet=water;
     unsigned cost=vmTick(&scripts,&in);
-    if (cost) {
+    int changed=commit();
+    meter[60]=scripts.refused;
+    meter[64]+=scripts.weight;
+    if (cost || scripts.active!=liveScripts) {
         unsigned old=currentEffects;
         status();
         if (old!=currentEffects) pendingPalette=1;
@@ -58,6 +97,7 @@ void scriptsStep(void) {
     unsigned elapsed=cycles()-t;
     meter[51]+=elapsed;
     if (meter[52]<elapsed) meter[52]=elapsed;
+    return changed;
 }
 
 // Only on a world page. Never alter the HUD, menu ink, sky or Mode 3.
@@ -133,38 +173,82 @@ static void version(const u8 *v) {
     }
 }
 
-static void panel(unsigned index, int light) {
+static unsigned pages(void){
+    return 1+mods.count+mods.scriptCount+(mods.landCount?mods.landCount+1:0);
+}
+static void selectLand(unsigned n){
+    mods.land=meter[57]=n;
+    terrainSet(n?mods.terrains[n-1]+MOD_HEADER:NULL);
+}
+int bindSavedLand(void){
+    if(!landKey[0])return 1;
+    for(unsigned i=0;i<mods.landCount;i++){
+        const u8 *p=mods.terrains[i];
+        if(saveMatches(p+MOD_ID,p+124)){selectLand(i+1);return 1;}
+    }
+    return 0;
+}
+static void panel(unsigned index, int light,int confirm) {
     static const char *const times[]={"LIVE","SUNSET","NIGHT","DAWN","NOON"};
-    int script=index>mods.count;
+    int land=index>mods.count+mods.scriptCount;
+    unsigned map=land && index+1!=pages()?index-mods.count-mods.scriptCount:0;
+    int script=!land && index>mods.count;
     unsigned which=script?index-mods.count-1:0;
-    const u8 *p=script?mods.scripts[which]:(index ? mods.packs[index-1] : NULL);
+    const u8 *p=land?(map?mods.terrains[map-1]:NULL):script?mods.scripts[which]:(index ? mods.packs[index-1] : NULL);
     rect(0,0,240,18,1);
     text(8,5,12,"MODS /"); text(51,5,11,times[light]);
     if (mods.rejected) {
         number(109,5,14,mods.rejected,0," SKIPPED");
     }
     text(184,5,7,"<   /  >");
-    number(196,5,11,index+1,0,"");
-    number(214,5,11,mods.count+mods.scriptCount+1,0,"");
+    number(191,5,11,index+1,0,"");
+    number(214,5,11,pages(),0,"");
     span(0,17,240,13);
     rect(0,105,240,55,1);
     // A strip of real palette indices from this scene's colour table.
     const u8 samples[]={229,225,221,217,213,208,255,154,83,86,105,34,90,54,198,196};
     for (int i=0; i<16; ++i) rect(i*15,105,15,4,samples[i]);
+    rect(0,76,240,29,1);
+    if(land){
+        text(8,82,12,"TERRAIN /");text(76,82,7,p?"OSHM 1":"ENGINE");
+        if(p){
+            caption(8,94,10,p+MOD_HEADER+24);
+            caption(8,112,11,p+MOD_NAME);
+            text(8,122,7,"BY");caption(26,122,10,p+MOD_AUTHOR);version(p+MOD_VERSION);
+        }else{
+            text(8,94,10,"RIVER VALLEY / GENERATED");
+            text(8,112,11,"ORIGINAL TERRAIN");
+            text(8,122,7,"BY OPENSP");
+        }
+        text(101,132,7,"COMPATIBLE");
+        text(184,132,map==mods.land?12:9,map==mods.land?"IN USE":"READY");
+        if(confirm){
+            rect(0,76,240,29,2);
+            text(8,82,14,"LOSE UNSAVED EDITS / NEW WORLD");
+            text(8,94,10,"OLD SAVE KEPT / THEN DEMO ONLY");
+        }
+        rect(0,142,240,18,2);
+        text(8,147,10,confirm?"START  NEW WORLD      B  CANCEL":"< > PACK    A NEW WORLD    B BACK");
+        return;
+    }
     if (script) {
         const VM *v=&scripts.vm[which];
         const u8 *code=p+MOD_HEADER;
         rect(0,89,240,16,1);
-        text(8,94,12,"SCRIPT / API 1");
+        if(code[4]==2){
+            caption(8,81,10,code+32);
+            text(8,94,12,(code[26]&2)?"SCRIPT 2 WRITE":(code[26]&1)?"SCRIPT 2 READ":"SCRIPT 2 FX");
+        }else text(8,94,12,"SCRIPT / API 1");
         number(110,94,7,code[8]*4,0," B");
-        number(158,94,7,code[15],0," OPS MAX");
+        if(code[4]==2)number(158,94,7,code[28],0," WEIGHT");
+        else number(158,94,7,code[15],0," OPS MAX");
         caption(8,112,11,p+MOD_NAME);
         text(8,122,7,"BY"); caption(26,122,10,p+MOD_AUTHOR);
         version(p+MOD_VERSION);
         text(91,132,7,v->dropped?"QUEUE DROP":"COMPATIBLE");
         text(184,132,v->fault?14:v->header?12:9,v->fault?"FAULT":v->header?"ON":"OFF");
         rect(0,142,240,18,2);
-        text(8,147,10,"< > PACK  L/R SKY  A TOGGLE  B BACK");
+        text(8,147,confirm?14:10,confirm?"START ALLOW WORLD EDITS    B CANCEL":"< > PACK  L/R SKY  A TOGGLE  B BACK");
         return;
     }
     if (mods.scriptCount) {
@@ -187,10 +271,11 @@ static void panel(unsigned index, int light) {
     text(8,147,10,"< > PACK   L/R SKY   A APPLY   B BACK");
 }
 
-void modMenu(void) {
+int modMenu(void) {
     hudOff();
     ModRegistry preview=mods;
-    unsigned index=mods.active, total=1+mods.count+mods.scriptCount;
+    unsigned index=mods.active, total=pages();
+    int confirm=0;
     // Each light study has its own sun and shading. Browsing reuses both
     // VRAM pages, so changing a pack does not retrace a single column.
     Camera cam=view(1);
@@ -203,27 +288,43 @@ void modMenu(void) {
             render(0,240,0);
         }
         preview.active=index>mods.count?mods.active:index;
-        panel(index,light);
+        panel(index,light,confirm);
         flipPalette(1,cam.phase,modColors(&preview,cam.phase));
         if (redraw) {
             const volatile u16 *front=(volatile u16 *)((uintptr_t)page ^ 0xa000);
-            for (int i=18*120; i<105*120; ++i) page[i]=front[i];
+            for (int i=18*120; i<76*120; ++i) page[i]=front[i];
             redraw=0;
         }
-        meter[4]=10; meter[43]=index; meter[44]=cam.phase;
+        meter[4]=confirm?11:10; meter[43]=index; meter[44]=cam.phase;
         unsigned k;
         do { waitBlank(); k=keys()>>16; } while (!k);
-        if (k&(B|START)) return;
+        if(confirm){
+            if(k&B){confirm=0;continue;}
+            if(!(k&START))continue;
+            k=A;
+        }else if (k&(B|START)) return 0;
         if (k&A) {
+            if(index>mods.count+mods.scriptCount){
+                unsigned n=index+1==total?0:index-mods.count-mods.scriptCount;
+                if(n==mods.land)continue;
+                if(!confirm){confirm=1;continue;}
+                const u8 *p=n?mods.terrains[n-1]:NULL;
+                selectLand(n);
+                return saveBind(p?p+MOD_ID:NULL,p?p+124:NULL)?1:2;
+            }
             if (index>mods.count) {
                 unsigned i=index-mods.count-1;
+                if(!confirm && !(liveScripts>>i&1) && (mods.scripts[i][MOD_HEADER+26]&2)){
+                    confirm=1;continue;
+                }
+                confirm=0;
                 setEnabled(i,!(liveScripts>>i&1));
                 fx(SWAP,0);
                 continue;
             }
             modSelect(&mods,preview.active);
             meter[42]=mods.active;
-            return;
+            return 0;
         }
         if (k&(L|R)) {
             light=(light+(k&R?1:4))%5;

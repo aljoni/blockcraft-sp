@@ -19,7 +19,7 @@ static void mark(const char *name){
         probe(16),(int)probe(17),probe(18),probe(21));fflush(stdout);
 }
 static void opening(void){
-    boot(rom);int n=until(1,490);run(0,4);
+    boot(rom);int n=until(1,1800);run(0,4);
     printf("Title after %d scans, world init incl. progress %u cycles, storage %d\n",n,probe(3),(int)probe(13));
 }
 static void begin(int key){

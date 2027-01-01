@@ -12,7 +12,12 @@ import bytecode
 
 MATERIALS = ("air grass loam stone sand water cedar leaves planks brick snow "
              "lantern bloom clay pine basalt").split()
-EVENTS = ["world_loaded", "block_placed", "block_removed", "day_changed"]
+EVENTS = ["world_loaded", "block_placed", "block_removed", "day_changed",
+          "tick", "second", "sunrise", "sunset", "player_enter_water", "player_leave_water"]
+WORLD = {"game.world."+k:(op,n) for k,op,n in [
+    ("getBlock","GET",3), ("getHeight","HEIGHT",2), ("getSurface","SURFACE",2),
+    ("isSolid","SOLID",3), ("isWater","WATER",3), ("getSeed","SEED",0)]}
+WORLD.update({"game.math.random":("RANDOM",1),"game.player.isUnderwater":("WET",0)})
 READ = {
     "opensp.world.time": ("TIME", 0),
     "opensp.scheduler.ticks": ("TICKS", 0),
@@ -74,6 +79,8 @@ class Node:
 
 class Parser:
     """Parse only the advertised grammar. Source text never reaches a Lua VM."""
+    modern = False
+
     def __init__(self, source):
         self.tokens = iter(tokenize(source.replace("\r\n", "\n").replace("\r", "\n")))
         self.count = 0
@@ -105,7 +112,15 @@ class Parser:
         result = [self.name(api=True)]
         while self.accept("."):
             result.append(self.name())
-        return ".".join(result)
+        path = ".".join(result)
+        if self.modern:
+            if path in ("game.on","game.world.getTime","game.player.selectedBlock"):
+                return {"game.on":"opensp.events.on","game.world.getTime":"opensp.world.time",
+                        "game.player.selectedBlock":"opensp.player.selected"}[path]
+            if result[0]=="game" and len(result)==3 and (result[1] in ("graphics","scheduler")
+                    or (result[1]=="player" and result[2] in ("x","y","z"))):
+                return "opensp."+result[1]+"."+result[2]
+        return path
 
     def string(self):
         token = self.token
@@ -294,7 +309,8 @@ class Compiler:
         self.manifest = manifest
         self.state, self.constants, self.effects, self.entries = [], [], [], []
         self.functions, self.globals, self.effect_ids = {}, {}, {}
-        self.handlers = [255] * 4
+        self.modern = manifest["api"]==2
+        self.handlers = [255] * (10 if self.modern else 4)
         self.max_locals = 0
         self.work = 0
         self.line = 1
@@ -321,11 +337,20 @@ class Compiler:
         if kind == "string":
             return Value("int", material(args[0], line))
         if kind == "name":
+            if self.modern and args[0].startswith("game.blocks."):
+                return Value("int",material("blockcraft:"+args[0][12:],line))
             require(args[0] in env, line, f"unknown variable or field {args[0]!r}")
             require(env[args[0]].kind != "event", line, "read the event.block field")
             return env[args[0]]
         if kind == "query":
             name, params = args
+            if self.modern and name in WORLD:
+                opcode, n = WORLD[name]
+                require(len(params)==n,line,f"{name} expects {n} integers")
+                code = ()
+                for param in params:
+                    code += self.operands(typed(self.value(param,env,depth+1),"int",line),line)
+                return Value("bool" if opcode in ("WET","SOLID","WATER") else "int",None,code+((opcode,0),))
             if name == "opensp.blocks.id":
                 require(len(params) == 1, line, "blocks.id expects one block identifier")
                 return Value("int", material(literal(params[0]), line))
@@ -401,7 +426,9 @@ class Compiler:
         for node in nodes:
             if node.kind == "event":
                 event, target = node.args
-                valid = ["blockcraft:" + e for e in EVENTS]
+                if self.modern and ":" not in event:
+                    event = "blockcraft:"+event
+                valid = ["blockcraft:" + e for e in EVENTS[:len(self.handlers)]]
                 require(event in valid, node.line, f"unknown event {event!r}")
                 index = valid.index(event)
                 require(self.handlers[index] == 255, node.line, f"duplicate subscription {event}")
@@ -429,6 +456,12 @@ class Compiler:
             _, param, body = self.functions[name].args
             require(not param, line, "event callbacks cannot be called as helpers")
             self.block(body, self.globals, chain + [name], slots)
+        elif self.modern and name in ("game.world.setBlock","game.world.removeBlock"):
+            n = 4 if name.endswith(".setBlock") else 3
+            require(len(args)==n,line,f"{name} expects {n} integers")
+            for node in args:
+                self.push(typed(self.value(node,env),"int",line),line)
+            self.emit("SET" if n==4 else "REMOVE")
         elif name == "opensp.graphics.set_effect":
             require(len(args) == 2, line, "set_effect expects id and boolean")
             key = literal(args[0])
@@ -499,6 +532,9 @@ class Compiler:
         env = self.globals.copy()
         if param:
             require(param not in self.names, f.line, f"event parameter shadows {param}")
+            if self.modern:
+                for i,axis in enumerate("xyz"):
+                    env[param+"."+axis]=Value("int",None,(("COORD",i),))
             env[param + ".block"] = Value("int", None, (("BLOCK", 0),))
             env[param] = Value("event")  # reserve the parameter name
         self.code = []
@@ -539,6 +575,7 @@ def compile_mod(folder):
     data = modpack.read(src, 32768)
     try:
         parser = Parser(data.decode("utf-8"))
+        parser.modern = manifest["api"]==2
     except UnicodeDecodeError as exc:
         line = data[:exc.start].count(b"\n") + 1
         raise ValueError(f"{src}:{line}: expected UTF-8") from None

@@ -35,7 +35,7 @@ static void picture(const char *name) {
     char label[80];snprintf(label,sizeof label,"script/%s",name);mark(label);
 }
 static void demo(void) {
-    bootBank("OpenSP.gba",2,0);
+    bootBank("build/compat.gba",2,0);
     film=fopen("build/script.raw","wb"); pcm=fopen("build/script.pcm","wb");
     assert(film && pcm);
     run(0,55);
@@ -68,7 +68,7 @@ static void demo(void) {
     assert(probe(46)==3 && probe(48)<120 && probe(49)==probe(48) && !probe(47));
     saveGame();stack();closeCore();
     unsigned char copy[32768];memcpy(copy,ram,sizeof copy);
-    bootBank("OpenSP.gba",2,0);
+    bootBank("build/compat.gba",2,0);
     assert(probe(18)==1 && probe(13)==1 && !probe(42)); closeCore();
     assert(!memcmp(copy,ram,sizeof copy));
     puts("PASS presentation, placement, timer, 6 disable/enable cycles, lookout reset, SRAM reboot");
@@ -95,7 +95,7 @@ static void equalState(int active,int n) {
 }
 static void compare(int active) {
     memset(ram,255,sizeof ram); frame=0;
-    bootBank("OpenSP.gba",2,0);
+    bootBank("build/compat.gba",2,0);
     rack(); tap(RIGHT);tap(RIGHT);tap(active?A:0);
     tap(RIGHT);tap(active?A:0);resume();run(0,90);
     assert(probe(46)==(active?3:0));equalState(active,0);
@@ -169,7 +169,7 @@ static void loadTest(void) {
     unsigned dt=probe(48)-t;
     uint32_t x=1000000000;
     for(int j=0;j<15;j++)x=x/3+1000000000;
-    assert(probe(53)==x && probe(55)>0 && !probe(54) && probe(50)-ops==128*dt);
+    assert(probe(53)==x && probe(55)>0 && !probe(54) && probe(50)-ops==64*dt);
     printf("PASS four scripts under overload, %u ticks, %u reserved slots, %u drops, mean %u cycles, peak %u\n",
            dt,probe(50)-ops,probe(55),(probe(51)-c)/dt,probe(52));
     stack();closeCore();

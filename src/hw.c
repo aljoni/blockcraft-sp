@@ -1,5 +1,5 @@
 #include "hw.h"
-volatile u32 meter[64] __attribute__((section(".bss.meter")));
+volatile u32 meter[80] __attribute__((section(".bss.meter")));
 volatile u32 keyLatch;
 volatile u16 heldHistory[256];
 const char tag[] __attribute__((section(".marker"),used,aligned(4)))="SRAM_V113";

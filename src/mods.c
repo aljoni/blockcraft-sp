@@ -1,6 +1,9 @@
 // Data only. The registry stores ROM references, never pointers supplied by packs.
 #include "mods.h"
 #include "vm.h"
+#ifdef OPENSP_LANDS
+#include "world.h"
+#endif
 #if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
 #error "Memory-mapped RGB555 requires a little-endian target"
 #endif
@@ -37,7 +40,7 @@ static int intact(const uint8_t *p, unsigned length) {
         }
         if (!part) top=0;
     }
-    return (p[10]==2 || !(top&0x80008000u)) && ~c==get32(p+124);
+    return (p[10]!=1 || !(top&0x80008000u)) && ~c==get32(p+124);
 }
 
 static int field(const uint8_t *p, int id) {
@@ -68,8 +71,12 @@ static int valid(const uint8_t *p, size_t available) {
     unsigned kind=get16(p+10);
     if (length>available-MOD_HEADER || get16(p+8)!=kind || !field(p+MOD_ID,1) ||
         !field(p+MOD_NAME,0) || !field(p+MOD_AUTHOR,0)) return 0;
+#ifdef OPENSP_LANDS
+    if (kind==3) return !get32(p+16) && !(length&3) && intact(p,length) &&
+        terrainValid(p+MOD_HEADER,length);
+#endif
     if (kind==2) {
-        if (get32(p+16) || length>816 || (length&3)) return 0;
+        if (get32(p+16) || length>848 || (length&3)) return 0;
         unsigned dots=0;
         for (int j=0;j<32;j++) dots+=p[MOD_ID+j]=='.';
         return dots==1 && intact(p,length) && vmValid(p+MOD_HEADER,length);
@@ -89,10 +96,10 @@ static int contains(const uint8_t *const *list,unsigned count,const uint8_t *id)
 }
 static int resolved(const ModRegistry *r,const uint8_t *p) {
     if (contains(r->packs,r->count,p+MOD_ID) ||
-        contains(r->scripts,r->scriptCount,p+MOD_ID)) return 0;
+        contains(r->terrains,r->landCount,p+MOD_ID) || contains(r->scripts,r->scriptCount,p+MOD_ID)) return 0;
     const uint8_t *payload=p+MOD_HEADER;
     for (unsigned j=0;j<payload[14];j++) {
-        const uint8_t *id=payload+32+32*j;
+        const uint8_t *id=payload+(payload[4]==2?64:32)+32*j;
         if ((j && same(id,id-32)) || !contains(r->packs,r->count,id)) return 0;
     }
     return 1;
@@ -109,11 +116,12 @@ void modsScan(ModRegistry *r, const uint8_t *bank, size_t bytes) {
         if (n>=4 && get32(p)==UINT32_MAX) continue;
         if (!valid(p,n)) ++r->rejected;
         else if (p[10]==2) pending[count++]=p;
-        else if (contains(r->packs,r->count,p+MOD_ID)) ++r->rejected;
+        else if (contains(r->packs,r->count,p+MOD_ID) || contains(r->terrains,r->landCount,p+MOD_ID)) ++r->rejected;
+        else if (p[10]==3) r->terrains[r->landCount++]=p;
         else r->packs[r->count++]=p;
     }
     for (unsigned i=0;i<count;i++) {
-        if (resolved(r,pending[i])) r->scripts[r->scriptCount++]=pending[i];
+        if (r->scriptCount<VM_COUNT && resolved(r,pending[i])) r->scripts[r->scriptCount++]=pending[i];
         else ++r->rejected;
     }
 }

@@ -9,7 +9,7 @@
 #include "game.h"
 
 GameSave game;
-volatile u32 meter[64],keyLatch;
+volatile u32 meter[80],keyLatch;
 volatile int musicOn,sfxOn,byWater,isNight,inCave;
 enum { GUARD=32, WORDS=240*160/2, X=1024, Z=1024, Y=14, Q=256 };
 static u16 video[GUARD+WORDS+GUARD],whole[WORDS];

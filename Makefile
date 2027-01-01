@@ -6,7 +6,7 @@ export ZIG_LOCAL_CACHE_DIR := $(CURDIR)/.local/zig-cache
 export TMPDIR := $(CURDIR)/build
 ARM := --target=arm-none-eabi -mcpu=arm7tdmi -mfloat-abi=soft
 WARN := -Wall -Wextra -Werror
-FLAGS := $(ARM) -ffreestanding -fno-builtin -fstack-usage -fno-unwind-tables -fno-stack-protector -ffunction-sections -fdata-sections -Isrc -Ibuild $(WARN) -O2 -marm
+FLAGS := -DOPENSP_LANDS $(ARM) -ffreestanding -fno-builtin -fstack-usage -fno-unwind-tables -fno-stack-protector -ffunction-sections -fdata-sections -Isrc -Ibuild $(WARN) -O2 -marm
 LINK := $(LDARM) --threads=1 -T src/cart.ld --gc-sections
 ROM := OpenSP.gba
 all: $(ROM)
@@ -34,7 +34,22 @@ build/Pulse.ospk: mods/pulse/init.lua mods/pulse/manifest.json $(SCRIPT_TOOLS) |
 	python3 -IB tools/ospc.py compile mods/pulse -o $@ --force
 build/Signal.ospk: mods/signal/init.lua mods/signal/manifest.json $(SCRIPT_TOOLS) | build
 	python3 -IB tools/ospc.py compile mods/signal -o $@ --force
-PACKS = build/Miami-Nights.ospk build/Pulse.ospk build/Signal.ospk
+OLD_PACKS = build/Miami-Nights.ospk build/Pulse.ospk build/Signal.ospk
+PACKS = $(OLD_PACKS) build/Living-Lights.ospk build/Architect.ospk build/Terraform.ospk build/Tides.ospk build/Alpine.ospk build/Archipelago.ospk
+build/compat.gba: build/empty.gba $(OLD_PACKS) tools/modpack.py
+	python3 -IB tools/modpack.py repack $< $(OLD_PACKS) -o $@ --force
+build/Alpine.ospk: $(wildcard mods/alpine/*) tools/terrain.py | build
+	python3 -IB tools/terrain.py compile mods/alpine -o $@ --force
+build/Archipelago.ospk: $(wildcard mods/archipelago/*) tools/terrain.py | build
+	python3 -IB tools/terrain.py compile mods/archipelago -o $@ --force
+define SCRIPT_RULE
+build/$(1).ospk: $$(wildcard mods/$(2)/*) $$(SCRIPT_TOOLS) | build
+	python3 -IB tools/ospc.py compile mods/$(2) -o $$@ --force
+endef
+$(eval $(call SCRIPT_RULE,Living-Lights,living-lights))
+$(eval $(call SCRIPT_RULE,Architect,architect))
+$(eval $(call SCRIPT_RULE,Terraform,terraform))
+$(eval $(call SCRIPT_RULE,Tides,tides))
 $(ROM): build/empty.gba $(PACKS) $(SCRIPT_TOOLS)
 	python3 -IB tools/modpack.py repack $< $(PACKS) -o $@ --force
 	python3 -IB tools/rom.py $@
@@ -105,7 +120,7 @@ script-test: all build/vmtrace
 	python3 -IB tests/reference_vm.py
 .PHONY: script-test
 
-script-check: script-test build/script-play
+script-check: build/compat.gba script-test build/script-play
 	mkdir -p gallery/script build/script
 	build/script-play fixtures >reports/ScriptBanks.txt
 	build/script-play >reports/ScriptPairs.txt
@@ -120,3 +135,12 @@ legacy-check: all build/legacy
 	test "$$(shasum -a 256 "$(LOADER_ROM)" | cut -c1-64)" = "$$(head -1 reports/loader/Release.sha256 | cut -c1-64)"
 	build/legacy "$(LOADER_ROM)" >reports/ScriptSave.txt
 .PHONY: legacy-check
+
+build/world-play: tests/world_play.c tests/core.h tests/suite.c .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+world-play: all build/world-play build/compat.gba
+	mkdir -p gallery/world build/world
+	build/world-play > reports/World.txt
+	python3 -IB tools/png.py $(addprefix world/,estuary alpine ridge archipelago reef rack aim base posts lintel arch dusk night missing ebb flood)
+	sh tools/world-film.sh >reports/WorldFilm.txt
+.PHONY: world-play

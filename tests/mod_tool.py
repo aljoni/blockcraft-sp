@@ -12,7 +12,7 @@ import zlib
 sys.path.insert(0, str(Path("tools").resolve()))
 import modpack as tool
 
-BASE = 0x40000
+BASE = tool.BANK
 SLOT = 0x10000
 MANIFEST = dict(id="iris.still-7", name="Sky #7", author="O'Neil + Co.",
                 version="255.2.0", api=1, type="palette")
@@ -98,7 +98,7 @@ class ModTools(unittest.TestCase):
                 tool.decode(seal(bytes(buf)))
 
     def test_repacking_is_bounded(self):
-        packs = [self.compile(id=f"iris.sky{i}") for i in range(4)]
+        packs = [self.compile(id=f"iris.sky{i}") for i in range(tool.LIMIT)]
         full = tool.repackage(self.empty, packs)
         self.assertEqual(full[:BASE], self.demo[:BASE])
         self.assertEqual(full[BASE:], b"".join(p.ljust(SLOT, b"\xff") for p in packs))

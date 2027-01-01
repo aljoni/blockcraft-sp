@@ -32,7 +32,9 @@ static void loadMap(void){
 static void title(void){
     audioInit();musicOn=sfxOn=0;videoInit();worldProgress(0);
     discoverMods();
-    status=saveLoad();meter[13]=status;
+    status=saveLoad();
+    if(status>0&&!bindSavedLand()){status=-2;saveLock();saveBind(0,0);}
+    meter[13]=status;
     if(status<=0)fresh(4217);
     seed=game.seed;musicOn=game.music;sfxOn=game.sfx;loadMap();
     int update=1;
@@ -48,7 +50,7 @@ static void title(void){
             if(status==0){
                 text(8,147,7,"< SEED");number(51,147,11,seed,0," >");
                 text(125,147,7,"R  CONTROLS");
-            }else text(8,147,7,status<0?"SAVE PROTECTED / NO WRITES":status==2?"BACKUP RECOVERED":"R  CONTROLS");
+            }else text(8,147,7,status==-2?"TERRAIN MISSING / NO WRITES":status<0?"SAVE PROTECTED / NO WRITES":status==2?"BACKUP RECOVERED":"R  CONTROLS");
             flip(1,c.phase);update=0;keys();
             meter[4]=1;
         }
@@ -97,7 +99,7 @@ static void inventory(void){
             span(x+7,y+25,21,3);
         }
         text(10,127,12,materials[choices[n]]);
-        number(143,127,7,game.count,0," / 4080");
+        number(143,127,7,game.count,0,landKey[0]?" / 4071":" / 4080");
         text(10,146,11,"A  EQUIP              B  BACK");
         worldFlip(1,24);
         int k;do{k=command();}while(!k);
@@ -161,7 +163,13 @@ static void pauseMenu(void){
             if(n==7)stats^=1;
             if(n==8)clean^=1;
             if(n==9){home();loadMap();scriptsReset();return;}
-            if(n==10)modMenu();
+            if(n==10){
+                int reset=modMenu();
+                if(reset){
+                    if(reset==2)demo=meter[14]=1;
+                    fresh(game.seed);loadMap();scriptsReset();return;
+                }
+            }
         }
         fx(SWAP,0);
     }
@@ -207,7 +215,7 @@ static void play(void){
         while(last!=now){
             last++;int k=heldHistory[last&255];
             if(stepPlayer(k,last==old+1?press:0))dirty=1;
-            if(liveScripts)scriptsStep();
+            if(liveScripts&&scriptsStep())dirty=1;
         }
         if(notice&&(int)(now-messageEnd)>=0){notice=0;dirty=1;}
         if(press&(B|A)){

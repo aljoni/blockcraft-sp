@@ -1,16 +1,34 @@
-"""OSVM 1 assembler and static verifier. Never imports or executes mod source."""
+"""OSVM 1+2 assembler and static verifier. Never imports or executes mod source."""
 import struct
 import re
 import modpack as mp
 from modpack import require
 
 OPS = ("RET CONST STATE SAVE LOCAL STORE BLOCK TIME PLAYER NOT NEG ADD SUB MUL "
-       "DIV MOD EQ NE LT LE GT GE JMP JZ EFFECT AFTER EVERY TICKS AND OR").split()
+       "DIV MOD EQ NE LT LE GT GE JMP JZ EFFECT AFTER EVERY TICKS AND OR "
+       "COORD SEED WET RANDOM GET HEIGHT SURFACE SOLID WATER SET REMOVE").split()
 NS = re.compile(mp.SEGMENT + ":" + mp.SEGMENT)
+
+
+READ = set("GET HEIGHT SURFACE SOLID WATER".split())
+WRITE = {"SET", "REMOVE"}
+
+
+def weight(body):
+    return sum(80 if op in WRITE else 8 if op in READ else
+               6 if op in ("DIV", "MOD", "RANDOM") else 1 for op, arg in body)
 
 
 def manifest(m):
     d = dict(m)
+    if type(d.get("api")) is int and d["api"] == 2:
+        d["api"] = 1
+        caps = d.pop("capabilities", [])
+        require(type(caps) is list and all(x in ("read","write") for x in caps)
+                and len(set(caps)) == len(caps), "capabilities must be read and/or write")
+        desc = d.pop("description", "Behaviour")
+        require(type(desc) is str and len(desc)<=31 and desc==desc.strip() and mp.LABEL.fullmatch(desc),
+                "description must be a short ASCII label")
     deps = d.pop("requires", [])
     require(type(deps) is list and len(deps) <= 2 and all(
         type(k) is str and len(k) <= 31 and mp.IDENT.fullmatch(k) for k in deps)
@@ -25,7 +43,7 @@ def manifest(m):
 
 def analyze(functions, nc, ns, nl, ne):
     nf = len(functions)
-    limits = dict(CONST=nc, STATE=ns, SAVE=ns, LOCAL=nl, STORE=nl, PLAYER=4,
+    limits = dict(CONST=nc, STATE=ns, SAVE=ns, LOCAL=nl, STORE=nl, PLAYER=4, COORD=3,
                   AFTER=nf, EVERY=nf, EFFECT=ne)
     peak = longest = 0
     for body in functions:
@@ -43,11 +61,16 @@ def analyze(functions, nc, ns, nl, ne):
                 require(0 <= arg < limits[op], f"invalid {op} index")
             else:
                 require(arg == 0, f"unexpected {op} operand")
-            if op in ("CONST", "STATE", "LOCAL", "TIME", "BLOCK", "PLAYER", "TICKS"):
+            if op in ("CONST", "STATE", "LOCAL", "TIME", "BLOCK", "PLAYER", "TICKS", "COORD", "WET", "SEED"):
                 h += 1
             elif op in ("SAVE", "STORE", "JZ", "EFFECT", "AFTER", "EVERY"):
                 h -= 1
-            elif op in ("NOT", "NEG"):
+            elif op in ("SET", "REMOVE"):
+                h -= 4 if op == "SET" else 3
+            elif op in ("GET","SOLID","WATER"):
+                require(h >= 3, "stack underflow")
+                h -= 2
+            elif op in ("NOT", "NEG", "RANDOM"):
                 require(h >= 1, "stack underflow")
             elif op == "RET":
                 require(h == 0, "return needs empty stack")
@@ -68,11 +91,25 @@ def assemble(m, constants, state, nlocals, effects, handlers, functions):
     nw = sum(map(len, functions))
     require(1 <= nf <= 8 and nc <= 32 and ns <= 16 and 0 <= nlocals <= 16 and
             ne <= 4 and nw <= 240, "script exceeds OSVM capacity")
-    require(len(handlers) == 4 and all(0 <= k < nf or k == 255 for k in handlers)
+    v = m["api"]
+    require(len(handlers) == (4 if v==1 else 10) and all(0 <= k < nf or k == 255 for k in handlers)
             and any(k != 255 for k in handlers), "invalid or missing event handler")
     peak, ops = analyze(functions, nc, ns, nlocals, ne)
-    p = bytearray(struct.pack("<4s8BH6B12x", b"OSVM", 1, 1, nf, nc, ns, nlocals, peak,
-                              ne, nw, len(deps), ops, *handlers))
+    caps = m.get("capabilities", [])
+    for body in functions:
+        for op, _ in body:
+            require(v == 2 or OPS.index(op)<30, "requires script API 2")
+            require(op not in READ or "read" in caps, "requires read capability")
+            require(op not in WRITE or "write" in caps, "requires write capability")
+    cost = max(map(weight,functions))
+    require(cost<=224, f"weighted budget {cost} exceeds 224")
+    p = bytearray(struct.pack("<4s8BHBB", b"OSVM", v, v, nf, nc, ns, nlocals, peak,
+                              ne, nw, len(deps), ops)) + bytes(handlers)
+    if v==1:
+        p.extend(bytes(12))
+    else:
+        p.extend(struct.pack("<BxH2x32s", int("read" in caps)+2*("write" in caps), cost,
+                             m.get("description","Behaviour").encode("ascii")))
     for dep in deps:
         p.extend(dep.encode("ascii").ljust(32, b"\0"))
     for mat, shade, color in effects:
@@ -96,19 +133,22 @@ def assemble(m, constants, state, nlocals, effects, handlers, functions):
 
 
 def parse(data):
-    require(160 <= len(data) <= 944, "invalid script size")
+    require(160 <= len(data) <= 976, "invalid script size")
     a = mp.HEADER.unpack_from(data)
     p = data[128:]
     require(a[:8] == (b"OSPK", 1, 128, 2, 2, len(p), 0, 0) and
-            p[:6] == b"OSVM\1\1" and a[-1] == mp.checksum(data), "script version, length or CRC")
+            p[:6] in (b"OSVM\1\1", b"OSVM\2\2") and a[-1] == mp.checksum(data), "script version, length or CRC")
     key, name, author = (s.rstrip(b"\0").decode("ascii") for s in a[11:14])
     nf, nc, ns, nl, peak, ne, nw, nd, ops = struct.unpack_from("<6BHBB", p, 6)
-    base = 32 + 32*nd
+    base = 32*p[4] + 32*nd
     begin = base + 4*(ne+nc+ns+nf)
     require(begin + 2*nw + 2*(nw%2) == len(p), "bad script layout")
-    deps = [p[i:i+32].rstrip(b"\0").decode("ascii") for i in range(32, base, 32)]
+    deps = [p[i:i+32].rstrip(b"\0").decode("ascii") for i in range(32*p[4], base, 32)]
     m = dict(id=key.replace(".", ":"), name=name, author=author, version=".".join(map(str, a[8:11])),
-             api=1, type="script", requires=deps)
+             api=p[4], type="script", requires=deps)
+    if p[4]==2:
+        m.update(capabilities=[k for i,k in enumerate(("read","write")) if p[26]&(1<<i)],
+                 description=p[32:64].rstrip(b"\0").decode("ascii"))
     effects = list(struct.iter_unpack("<BBH", p[base:base+4*ne]))
     words = struct.unpack_from(f"<{nc+ns}i", p, base+4*ne)
     functions = []
@@ -120,7 +160,7 @@ def parse(data):
             body.append((OPS[p[i]], p[i+1]))
         functions.append(body)
     # Reassembly checks structural bounds, control flow and canonical metadata.
-    require(assemble(m, words[:nc], words[nc:], nl, effects, p[16:20], functions) == data,
+    require(assemble(m, words[:nc], words[nc:], nl, effects, p[16:20 if p[4]==1 else 26], functions) == data,
             "noncanonical script, bad resource declarations or reserved bytes")
     m["id"] = key
     return m, functions, words, effects
@@ -134,11 +174,12 @@ def describe(pack, disasm=False):
     m, functions, words, effects = parse(pack)
     p = pack[128:]
     nf, nc, ns, nl, peak, ne, nw, nd, ops = struct.unpack_from("<6BHBB", p, 6)
-    lines = [f"OpenSP Compiler 0.2.0   ARM7TDMI / GBA   OSVM 1   API 1",
+    lines = [f"OpenSP Compiler 0.3.0   ARM7TDMI / GBA   OSVM {p[4]}   API {p[5]}",
              f"{m['id'].replace('.', ':')}   {m['name']} by {m['author']}   v{m['version']}   script",
              f"ROM {len(pack)} bytes including {nw*2} code, {nc*4} constants, {ne*4} effects",
              f"Static requirements (bytes): state {ns*4}, locals {nl*4}, operand stack {peak*4}, heap 0",
-             f"{nf} functions, {sum(h!=255 for h in p[16:20])} handlers, max reserved ops {ops}/64 per callback"]
+             f"{nf} functions, {sum(h!=255 for h in p[16:20 if p[4]==1 else 26])} handlers, max reserved ops {ops}/64 per callback"]
+    lines.append(f"Maximum weighted cost {max(map(weight,functions))}/224   permissions {m.get('capabilities',[])}")
     if m["requires"]:
         lines.append("Requires " + ", ".join(m["requires"]))
     for k, count, limit in zip("functions constants state locals stack effects code callback".split(),
@@ -147,7 +188,7 @@ def describe(pack, disasm=False):
             lines.append(f"warning: {k} at {count}/{limit}")
     if disasm:
         lines += [f"constants {words[:nc]}  state {words[nc:]}  effects {effects}",
-                  f"events [load, place, remove, day] {list(p[16:20])}"]
+                  f"events in wire order {list(p[16:20 if p[4]==1 else 26])}"]
         for i, body in enumerate(functions):
             lines.append(f"fn {i}")
             lines.extend(f"  {j:02}  {op:7} {arg:3}" + (f"  ; {words[arg]}" if op=="CONST" else "")

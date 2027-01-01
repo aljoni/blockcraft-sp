@@ -4,14 +4,15 @@
 #include <stddef.h>
 
 enum {
-    MOD_SLOTS = 4, MOD_SLOT_BYTES = 65536, MOD_HEADER = 128,
+    MOD_SLOTS = 10, MOD_SLOT_BYTES = 65536, MOD_HEADER = 128,
     MOD_FRAMES = 16, MOD_VERSION = 20, MOD_ID = 24, MOD_NAME = 56, MOD_AUTHOR = 88,
     MOD_FIRST = 16, MOD_COLORS = 256 - MOD_FIRST
 };
 typedef struct {
     const uint8_t *packs[MOD_SLOTS];
     const uint8_t *scripts[MOD_SLOTS];
-    uint8_t count, rejected, active, scriptCount;
+    const uint8_t *terrains[MOD_SLOTS];
+    uint8_t count, rejected, active, scriptCount, landCount, land;
 } ModRegistry;
 
 // Scan a bounded ROM window. Isolated invalid slots and later duplicates are skipped.

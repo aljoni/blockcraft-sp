@@ -1,4 +1,5 @@
 #include "game.h"
+unsigned lastKey;
 int lastMaterial,vy,grounded,wet,notice;
 static int stride;
 void home(void){
@@ -53,11 +54,16 @@ int change(int x,int y,int z,int m){
        game.y+BODY>y*256&&game.y<(y+1)*256)return 0;
     unsigned key=x|(z<<11)|(y<<22),i=lower(key);
     int found=i<game.count&&(game.edits[i]&KEY)==key;
-    if(worldBase(x,y,z)==m){
+    if(!found && worldGet(x,y,z)==m)return 1;
+    if(found && worldBase(x,y,z)==m){
         if(found){--game.count;for(;i<game.count;i++)game.edits[i]=game.edits[i+1];}
     }else{
         if(!found){
-            if(game.count>=SAVE_MAX_EDITS){notice=3;return 0;}
+            unsigned limit=SAVE_MAX_EDITS;
+#ifdef OPENSP_LANDS
+            if(landKey[0])limit-=9;
+#endif
+            if(game.count>=limit){notice=3;return 0;}
             for(unsigned j=game.count++;j>i;j--)game.edits[j]=game.edits[j-1];
         }
         game.edits[i]=key|((u32)m<<27);
@@ -77,6 +83,7 @@ int interact(int build){
         if(!notice)notice=2;
         return 0;
     }
+    lastKey=(h.x+build*h.dx)|((h.z+build*h.dz)<<11)|((h.y+build*h.dy)<<22);
     lastMaterial=build?m:h.m;
     fx(build?PLACE:BREAK,lastMaterial);return 1;
 }

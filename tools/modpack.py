@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenSP Scripting 0.2.0. Offline compiler, inspector and ROM packager."""
+"""OpenSP World & Optics 0.3.0. Offline compiler, inspector and ROM packager."""
 import argparse
 import hashlib
 import json
@@ -14,9 +14,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 if __name__ == '__main__':
     sys.modules['modpack'] = sys.modules[__name__]
 
-BANK, SLOT, LIMIT = 262144, 65536, 4
+BANK, SLOT, LIMIT = 393216, 65536, 10
+SIZE = BANK + LIMIT * SLOT
 HEADER = struct.Struct("<4sHHHHIHHBBB1x32s32s32s4xI")
-ABI = b"OpenSP/ROMBANK/2"
+ABI = b"OpenSP/ROMBANK/3"
 SEGMENT = r"[a-z](?:[a-z0-9-]*[a-z0-9])?"
 IDENT = re.compile(SEGMENT + r"(?:\." + SEGMENT + r")+")
 LABEL = re.compile(r"[a-zA-Z0-9 +./'!#-]+")
@@ -99,6 +100,9 @@ def compile_pack(directory):
 def decode(data):
     require(len(data) >= 128, "short pack header")
     magic, fmt, size, api, kind, length, frames, width, *rest = HEADER.unpack_from(data)
+    if kind == 3:
+        import terrain
+        return terrain.verify(data)
     if kind == 2:
         import bytecode
         return bytecode.verify(data)
@@ -116,18 +120,19 @@ def decode(data):
 
 
 def engine(rom):
-    require(len(rom) == BANK * 2 and rom[BANK-48:BANK-32] == ABI,
-            "expected a 512 KiB OpenSP Mod Loader ROM, bank ABI 2")
+    require(len(rom) == SIZE and rom[BANK-48:BANK-32] == ABI,
+            "expected a 1 MiB OpenSP World & Optics ROM, bank ABI 3")
     require(hashlib.sha256(rom[:BANK-32]).digest() == rom[BANK-32:BANK],
             "engine checksum mismatch")
     return rom[:BANK]
 
 
 def repackage(rom, packs):
-    require(len(packs) <= LIMIT, "at most four packs")
+    require(len(packs) <= LIMIT, "at most ten packs")
     data = bytearray(engine(rom))
     used = set()
     metadata = [decode(p) for p in packs]
+    require(sum(m["type"]=="script" for m in metadata) <= 8, "at most eight scripts")
     palettes = {m["id"] for m in metadata if m["type"] == "palette"}
     for p, m in zip(packs, metadata):
         key = m["id"]
@@ -136,7 +141,7 @@ def repackage(rom, packs):
         require(key not in used, f"duplicate pack id {key}")
         used.add(key)
         data.extend(p.ljust(SLOT, b"\xff"))
-    data.extend(b"\xff" * (2 * BANK - len(data)))
+    data.extend(b"\xff" * (SIZE - len(data)))
     # Some cartridge tools infer the save type by scanning the whole ROM.
     require(data.count(b"SRAM_V") == 1 and data.count(b"SRAM_F_V") == 0 and
             not any(s in data for s in (b"FLASH_V", b"FLASH512_V", b"FLASH1M_V", b"EEPROM_V")),
@@ -168,6 +173,9 @@ def write(path, data, inputs, force, extension):
 
 def describe(p):
     m = decode(p)
+    if m["type"] == "terrain":
+        print(f"{m['id']}  {m['name']} by {m['author']}  v{m['version']}  terrain  {len(p)} bytes")
+        return
     if m["type"] == "script":
         import bytecode
         print(bytecode.describe(p))
@@ -194,16 +202,16 @@ def main():
         describe(data)
         write(args.output, data, [], args.force, ".ospk")
     elif args.action == "repack":
-        require(len(args.packs) <= LIMIT, "at most four packs")
+        require(len(args.packs) <= LIMIT, "at most ten packs")
         packs = [read(f, SLOT) for f in args.packs]
-        data = repackage(read(args.rom, 2*BANK), packs)
+        data = repackage(read(args.rom, SIZE), packs)
         for p in packs:
             describe(p)
         write(args.output, data, [args.rom] + args.packs, args.force, ".gba")
         print(f"{len(packs)}/{LIMIT} slots, {sum(map(len,packs))} bytes used in bank, "
               f"{len(data)} ROM bytes")
     else:
-        data = read(args.file, 2*BANK)
+        data = read(args.file, SIZE)
         if len(data) <= SLOT:
             describe(data)
             return
