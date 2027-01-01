@@ -60,5 +60,24 @@ static void depthFixtures(void){
     lensSetup(o);
     for(int s=0;s<128;s++)for(int x=0;x<240;x+=9)
         assert(pixel(x,80,s)==pixel(x,80,s));
+    /* The shallow and steep rays hit the same kind of horizontal water
+       interface. Only the steep one can see material above the water. */
+    memset(vox,0,sizeof vox);memset(top,0,sizeof top);
+    for(int x=1016;x<1032;x++)for(int z0=1018;z0<1044;z0++){
+        worldPut(x,4,z0,SAND);
+        worldPut(x,5,z0,WATER);worldPut(x,6,z0,WATER);
+    }
+    o.cam.eye=5*256+128;o.cam.pitch=128;o.quality=1;o.aperture=0;
+    int steep[2],shallow[2];
+    for(int side=0;side<2;side++){
+        for(int x=1021;x<1028;x++)for(int z0=1024;z0<1043;z0++)
+            worldPut(x,9,z0,side?SNOW:CLAY);
+        lensSetup(o);
+        steep[side]=pixel(120,0,0);
+        shallow[side]=pixel(120,140,0);
+    }
+    printf("Submerged changing ceiling, steep %04x / %04x, shallow %04x / %04x\n",
+           steep[0],steep[1],shallow[0],shallow[1]);
+    assert(steep[0]!=steep[1] && shallow[0]==shallow[1]);
     puts("PASS mode separation, centre pinhole optics, plane Z, normals, ID, occlusion, submerged interface and 128 spp repeatability");
 }

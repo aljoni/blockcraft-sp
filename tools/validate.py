@@ -58,10 +58,15 @@ rom = Path("OpenSP.gba").read_bytes()
 empty = Path("build/empty.gba").read_bytes()
 pack = Path("build/Miami-Nights.ospk").read_bytes()
 assert pack == modpack.compile_pack("mods/miami-nights")
-scripts = [Path("build/"+name+".ospk").read_bytes() for name in ("Pulse", "Signal")]
-assert modpack.repackage(rom, []) == empty and modpack.repackage(empty, [pack]+scripts) == rom
+scripts = [Path("build/"+name+".ospk").read_bytes() for name in ("Pulse","Signal","Living-Lights","Architect","Terraform","Tides")]
+import terrain
+lands=[Path("build/"+k+".ospk").read_bytes() for k in ("Alpine","Archipelago")]
+assert lands==[terrain.compile_pack("mods/"+k) for k in ("alpine","archipelago")]
+lens=Path("build/Afterglow.ospk").read_bytes()
+assert lens==modpack.compile_pack("mods/afterglow")
+assert modpack.repackage(rom, []) == empty and modpack.repackage(empty, [pack]+scripts+lands+[lens]) == rom
 import ospc
-assert [ospc.compile_mod("mods/"+name) for name in ("pulse", "signal")] == scripts
+assert [ospc.compile_mod("mods/"+name) for name in ("pulse","signal","living-lights","architect","terraform","tides")] == scripts
 shots = {p.stem: pixels(p) for p in Path("gallery/script").glob("*.png")}
 assert len(shots)==9 and shots["pulse-on"] != shots["pulse-off"]
 for a,b in (("bridge","pink"), ("base","lit")):
@@ -77,8 +82,8 @@ assert "30/30" in Path("reports/ScriptHost.txt").read_text()
 assert "identical Mode 3" in Path("reports/ScriptPairs.txt").read_text()
 assert "four scripts under overload" in Path("reports/ScriptBanks.txt").read_text()
 assert len(modpack.compile_pack("mods/starter")) == 608
-report = Path("reports/Results.md").read_text()
-for data in (empty, rom, pack, *scripts):
+report = Path("SHA256SUMS").read_text()
+for data in (empty, rom, pack, *scripts, *lands, lens):
     assert hashlib.sha256(data).hexdigest() in report
 assert hashlib.sha256(rom).hexdigest() in Path("reports/Cartridge.txt").read_text()
 for log in ["ModHost", "ModBanks", "ModPairs", "ModSave", "Native", "save"]:
@@ -96,3 +101,23 @@ def measurements(test):
 
 assert measurements("Control") == measurements("Miami")
 print("Content rebuild, empty bank, paired movement counts, presentation delays and reports agree")
+
+
+for folder in ("plates","world"):
+    pictures=list((Path("gallery")/folder).glob("*.png"))
+    for image in pictures:
+        pixels(image)
+    print(len(pictures),folder,"native frames checked")
+for key in ("colour","fine"):
+    assert pixels(Path("gallery/plates/"+key+".png"))==pixels(Path("gallery/plates/base-"+key+".png"))
+for path, checks in (
+        ("WorldHost",("578 malformed", "2880 draws","PASS 640 weighted ticks","16377 cut","eviction")),
+        ("World",("PASS replay", "Architect writes 13", "PASS ten slots","PASS saved Alpine")),
+        ("PreviousSave", ("PASS",)), ("FieldCycles", ("cycles/height","PASS")),
+        ("Plates",("done 4915200 / 4915200","PASS 18 full","PASS byte-identical")),
+        ("FinalPlates", ("done 4915200 / 4915200",hashlib.sha256(rom).hexdigest(),"PASS all"))):
+    text=Path("reports/"+path+".txt").read_text()
+    assert all(k in text for k in checks), path
+poses=re.findall(r"^Tripod (.*?) scans",Path("reports/Tripods.txt").read_text(),re.M)
+assert len(poses)==6 and poses[::2]==poses[1::2]
+print("PASS three locked world pairs, 128 spp, cold replay, old saves and all ten standalone packs")

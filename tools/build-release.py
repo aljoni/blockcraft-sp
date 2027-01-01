@@ -25,12 +25,15 @@ run("python3", "-IB", "tools/rom.py", "OpenSP.gba")
 run("shasum", "-a", "256", "-c", "SHA256SUMS")
 out = Path("release")
 out.mkdir(exist_ok=True)
-stem = "OpenSP-Scripting-0.2.0"
+stem = "OpenSP-World-Optics-0.3.0"
 prefix = stem+"/"
 source = out / (stem+"-source.zip")
 full = out / (stem+".zip")
 rom = out / (stem+".gba")
-packs = [out / (name+".ospk") for name in ("Miami-Nights","Pulse","Signal")]
+packs = [out / (name+".ospk") for name in ("Miami-Nights","Pulse","Signal","Living-Lights","Architect","Terraform","Tides","Alpine","Archipelago","Afterglow")]
+baseline = out / "OpenSP-Scripting-0.2.0.gba"
+shutil.copyfile(".local/baseline.gba",baseline)
+assert digest(baseline)==Path("reports/v02/SHA256SUMS").read_text().split()[0]
 movie = out / (stem+".mp4")
 rebuild = out / "Rebuild.txt"
 bundle = out / (stem+".bundle")
@@ -50,27 +53,28 @@ with tempfile.TemporaryDirectory(dir="build") as tmp:
         run("make", "-sj1", "LDARM="+ld, cwd=root, stdout=log)
         run("shasum", "-a", "256", "-c", "SHA256SUMS", cwd=root, stdout=log)
         run("python3", "-IB", "tools/validate.py", cwd=root, stdout=log)
-        run("make", "-sj1", "LDARM="+ld, "mod-test", "script-test", cwd=root, stdout=log, stderr=log)
+        run("make", "-sj1", "LDARM="+ld, "test", "optics", "mod-test", "script-test", "world-test", cwd=root, stdout=log, stderr=log)
         for path in ("OpenSP.gba", "build/empty.gba", *(str(Path("build")/p.name) for p in packs)):
             assert (root/path).read_bytes() == Path(path).read_bytes()
-        print("PASS clean build from source archive. Both ROMs and all three standalone packs match byte for byte.",file=log)
+        print("PASS clean build from source archive. Both ROMs and all ten standalone packs match byte for byte.",file=log)
 shutil.copyfile("OpenSP.gba",rom)
 for pack in packs:
     shutil.copyfile(Path("build")/pack.name,pack)
-shutil.copyfile("media/OpenSP-Scripting.mp4",movie)
+shutil.copyfile("media/OpenSP-World-Optics.mp4",movie)
 shutil.copyfile(source,full)
 with zipfile.ZipFile(full,"a") as z:
-    for path,name in [(rom,"OpenSP.gba"), (movie,"media/OpenSP-Scripting.mp4")] + [(p,"build/"+p.name) for p in packs] + [(Path("build/empty.gba"),"build/empty.gba")]:
+    for path,name in [(baseline,"comparison/"+baseline.name),(rom,"OpenSP.gba"), (movie,"media/OpenSP-World-Optics.mp4")] + [(p,"build/"+p.name) for p in packs] + [(Path("build/empty.gba"),"build/empty.gba")]:
         entry = zipfile.ZipInfo(prefix+name, z.getinfo(prefix+"Makefile").date_time)
         entry.external_attr = 0o100644 << 16
         z.writestr(entry,path.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 with zipfile.ZipFile(full) as z:
     assert z.testzip() is None and z.read(prefix+"OpenSP.gba")==rom.read_bytes()
+    assert z.read(prefix+"comparison/"+baseline.name)==baseline.read_bytes()
     for p in packs:
         assert z.read(prefix+"build/"+p.name)==p.read_bytes()
-    assert z.read(prefix+"media/OpenSP-Scripting.mp4")==movie.read_bytes()
+    assert z.read(prefix+"media/OpenSP-World-Optics.mp4")==movie.read_bytes()
 run("git","bundle","create",bundle,"--all")
 run("git","bundle","verify",bundle)
-files = [rom,*packs,movie,source,full,bundle,rebuild]
+files = [rom,baseline,*packs,movie,source,full,bundle,rebuild]
 (out/"SHA256SUMS").write_text("".join(digest(f)+"  "+f.name+"\n" for f in files))
 run("shasum","-a","256","-c","SHA256SUMS",cwd=out)

@@ -165,3 +165,15 @@ world-test: all
 	build/terrain-save
 	python3 -IB tests/terrain/verify.py
 .PHONY: world-test world-photos weight-check
+
+SCRIPT_ROM ?= .local/baseline.gba
+baseline-check: all build/legacy
+	test "$$(shasum -a 256 "$(SCRIPT_ROM)" | cut -c1-64)" = "$$(head -1 reports/v02/SHA256SUMS | cut -c1-64)"
+	build/legacy "$(SCRIPT_ROM)" >reports/PreviousSave.txt
+.PHONY: baseline-check
+
+build/replay: tests/replay.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+replay: all build/replay
+	build/replay OpenSP.gba reports/World.events
+.PHONY: replay

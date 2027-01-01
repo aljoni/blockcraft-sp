@@ -1,4 +1,4 @@
-// Round-trip a disposable two-generation world through the actual 0.1.0 ROM.
+// Round-trip a disposable two-generation world through the actual previous ROM.
 #define main oldTests
 #include "suite.c"
 #undef main
@@ -19,5 +19,5 @@ int main(int argc,char **argv) {
     assert(!memcmp(copy,mem,sizeof ram));free(mem);
     saveGame();closeCore();
     rom=argv[1];opening();begin(A);assert(probe(13)==1 && !probe(18));closeCore();
-    puts("PASS 0.1.0 edit -> 0.3.0 active scripts unchanged SRAM until Save World -> 0.1.0 reload");
+    printf("PASS %s edit -> 0.3.0 active scripts unchanged SRAM until Save World -> original reload\n",argv[1]);
 }
