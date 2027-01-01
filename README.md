@@ -1,74 +1,72 @@
-# BlockCraft SP
+# BlockCraft SP · OpenSP Mod Loader 0.1.0
 
-**Build beside the river, frame a sunset and let the Game Boy Advance trace the light.**
+**Miami Nights** turns the bridge lights cyan and the evening sky magenta. The valley still has the same seed, blocks, shadows and collision. This private experimental build loads up to four data packs from the game cartridge. It starts with the original colours and remembers your selection until power-off.
 
-[Watch the film](film/BlockCraft-SP.mp4) · [Try the ROM](OpenSP.gba) · [Learn the controls](docs/FieldGuide.md) · [How the camera works](docs/Optics.md)
+![Original dusk](gallery/original-dusk.png) ![Miami Nights dusk](gallery/miami-dusk.png)
 
-![Estuary at sunset](gallery/afterglow.png) ![Cabin rendered from a demonstration save](gallery/shelter-print.png)
+[Compare seven captures](gallery/index.html) · [Make a mod](docs/Modding.md) · [Binary format](docs/PackFormat.md) · [Results](reports/Results.md) · [SP checklist](docs/Hardware.md)
 
-BlockCraft SP is the working title for this presentation of **OpenSP • Estuary**. This snapshot includes the playable ROM and four earlier milestones. The developer has reported a successful SP trial including the stills camera. Timing figures below come from mGBA. Formal hardware qualification and save retention tests remain open.
+## Play
 
-This experimental alpha was developed with Codex. For a first look without saving, press Start on the title screen. The [film credits](film/README.md) document the CC0 soundtrack.
+Use **OpenSP.gba** from the full package or build the source first. The separately named OpenSP-ModLoader-0.1.0.gba is the same image. Preserve the original alpha and saves. Check the [hardware notes](docs/Hardware.md) before using a flash cartridge. This loader has been tested on the host and in mGBA. Physical qualification is pending.
 
-## Licence
+1. Press **Start** on the title to play without saving. At the lookout press **Start → Up → A** to open Mods.
+2. Press **Right** to preview Miami Nights. **R** shows sunset. Try alternating Left and Right. **A** applies the selection. **B** resumes play from camp. In Mods, B discards the preview.
+3. To actually change the hour, use **Time** in camp. To restore normal colours, choose Original in Mods. The photographic camera always uses its own lighting.
+4. Move with the D-pad. Use R + Up/Down to aim, L to jump, A to place, B to dig and Select to change material. Read the [field guide](docs/FieldGuide.md) for the camera, swimming and construction.
 
-Copyright 2026 Alex Nicholson
+The same manual save format and two-slot recovery apply. Start at the title chooses volatile mode. A enters or continues a persistent world when the media check permits. Only Save World writes a world. The loader never saves a preference, executes mod code or accesses the SD card. [Storage details](docs/Saves.md)
 
-BlockCraft SP and the OpenSP engine, including the source code, ROMs, original game assets and documentation, are licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for credits and provenance.
+## Compile and replace a pack
 
-The trailer music, [The Way It Is by Zane Little Music](https://opengameart.org/content/the-way-it-is), remains under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+From the project root with Python 3.9+ and a trusted Mod Loader ROM, run
 
-## Explore Estuary
+```sh
+python3 -IB tools/modpack.py compile mods/miami-nights -o Night.ospk
+python3 -IB tools/modpack.py compile mods/starter -o Noon.ospk
+python3 -IB tools/modpack.py repack OpenSP.gba Night.ospk Noon.ospk -o Two.gba
+python3 -IB tools/modpack.py inspect Two.gba
+python3 -IB tools/modpack.py repack Two.gba -o Empty.gba
+```
 
-Start on seed **4217**. Press A to enter, or Start on the title for volatile exploration. Turn with Left and Right. Hold R and press Down to look at the ground. A places a block, B digs, L jumps, Select opens materials. Start pauses. **Save manually** via Start → Save World. Choose Start → Camera for the darkroom. Select adjusts the optics, A shoots and B cancels. Completed exposures remain on screen until dismissed. Other photographs and edits are never read from removable storage directly.
+This replaces the complete pack list without a compiler or linker for the engine. No mod-specific C is needed. A build from source compiles Miami Nights through the very same path. The [beginner walkthrough](docs/Modding.md) includes a small colour experiment.
 
-The bridge is part of the world. The cabin above is a separate demonstration using a test-only synthetic save for a 1,148-override build. The normal game opens with the land free for your own construction.
+## Rebuild from the source archive
 
-- [Illustrated field guide](docs/FieldGuide.md) and [save recovery](docs/Saves.md)
-- [Native gallery and exposure comparison](gallery/index.html) and [one continuous run with sound](media/Estuary.mp4)
-- [Renderer and engineering experiments](docs/Architecture.md), [terrain](docs/Terrain.md), [optics](docs/Optics.md) and [music](docs/Audio.md)
-- [Results and limits](reports/Results.md) with raw mGBA observations, native checks and memory figures
-
-## Rebuild
-
-The entire runtime is in src. It compiles as ARM code for ARM7TDMI, freestanding, without libc or compiler-supplied floating-point routines. Build tooling needs Make, Clang with the ARM backend, Python 3, and LLD. No preinstalled GBA SDK is required. For a byte-exact comparison the recorded compiler is Apple Clang 21.0.0 (clang-2100.5.3.3), LLD 18.1.6 via Zig 0.13.0 on Apple Silicon. The Python program emits only numerical tables. The build is serial.
-
-From the extracted source root on Apple Silicon with the command-line tools already installed, the following obtains the hash-pinned linker locally if missing. Skip the first command if .local already contains the linker.
+Use a fresh extraction on Apple Silicon with command-line tools, Make, Python and Clang's ARM backend. The measured configuration used Apple Clang 21.0.0 and LLD 18.1.6 via Zig 0.13.0. The optional first line downloads the checksum-pinned linker to .local only. Skip it if already installed locally. With another suitable linker pass `LDARM=ld.lld` to Make. Other versions may change the ROM bytes.
 
 ```sh
 sh tools/linker.sh
 make -j1
 python3 -IB tools/rom.py OpenSP.gba
-shasum -a 256 OpenSP.gba
-make -j1 test optics
+python3 -IB tools/modpack.py inspect OpenSP.gba
+shasum -a 256 -c SHA256SUMS
+make -j1 test optics mod-test
 ```
 
-If an appropriate LLD is already available, use `make -j1 LDARM=ld.lld`. Other compiler versions may produce a different ROM or fail a timing or size budget. No setup script modifies shell profiles. Generated objects, intermediates, temporary files and recordings go in build. External tools are excluded from the source export. See [NOTICE](NOTICE) for provenance.
+The engine is freestanding ARM7TDMI code. No proprietary SDK, external assets or dumped BIOS are required. The Makefile builds an empty loader in build/empty.gba, creates build/Miami-Nights.ospk from the two JSON files and writes OpenSP.gba. The [design generator](mods/miami-nights/design.py) is optional. To avoid stale object files, use a new extraction after changing compilers or compiler flags.
 
-For the optional headless tests on macOS, the pinned helper builds a local minimal mGBA 0.10.5 static library. It can take some time on a new machine. Run from a fresh extraction. In the source-only archive, check runs the candidate tests and skips the separate historical binaries. Use the full package to repeat the milestone comparisons.
+For optional macOS headless tests, the first line below downloads and builds a pinned local mGBA 0.10.5 core if you need it. The remaining commands run offline, with button sequences and synthetic memory-only save images. Run them on a working copy as they regenerate reports and captures.
 
 ```sh
 sh tools/mgba.sh
-make check
-make example
-make exposures
-make movie
-python3 -IB tools/refinement.py
-python3 -IB tools/gallery.py
+make -j1 check
+make -j1 example
+sh tools/test-lens.sh 0 2
+make -j1 mod-check
 ```
 
-The movie additionally requires ffmpeg. The exposure sweep runs the actual ROM through all five camera presets including a long 64-sample exposure. No BIOS ROM or user save is required. All emulated saves are supplied as memory buffers. No editor, title patch, fast-forwarded game clock or scripting extension is required inside mGBA.
+To test both directions against the licensed alpha, set `ALPHA_ROM` to the absolute path of a **local copy of the alpha ROM** for the mod-check invocation. Its digest must match reports/alpha/Release.sha256. Without an alpha copy the cross-build test uses the empty loader and labels the result accordingly. Check also runs the historical comparisons when the separate milestone binaries are present. The source-only export excludes ROMs. Headless runs use utility priority on macOS, periodic sleeps and serial compilation.
 
-## The journey
+## Engineering notes
 
-| Program | How to try it |
-|---|---|
-| [01 • First light](milestones/01-Cube.gba) | A single voxel. Left and Right orbit it, A changes its material |
-| [02 • Traversal bench](milestones/02-Traversal.gba) | D-pad turns and tilts. A cycles shared-column, scalar 3D DDA, top-only control, native and rapid views. The scalar option is deliberately slow |
-| [03 • Sandbox](milestones/03-Sandbox.gba) | The standalone playable world before the camera. The camera row is labelled planned |
-| [04 • Darkroom](milestones/04-Darkroom.gba) | First complete five-preset optics build, before alignment, preview, controls and mute corrections |
-| [OpenSP](OpenSP.gba) | Current hardware candidate with the corrections and water scoop |
+- [Renderer and menu](docs/Architecture.md), [world generation](docs/Terrain.md), [optics](docs/Optics.md) and [soundtrack](docs/Audio.md)
+- [Measured costs and regression evidence](reports/Results.md), [original alpha report](reports/alpha/Results.md) and [engine gallery](gallery/estuary.html)
+- [Bounded C parser](src/mods.c), [palette preview](src/modmenu.c), [video uploads](src/hw.c), [desktop tool](tools/modpack.py)
+- [Wire format and future directions](docs/PackFormat.md). Version 1 accepts palette data only. No script execution, custom blocks, direct storage backend or API for native plug-ins.
 
-These programs share a cartridge identity. Use isolated emulator save contexts for historical comparisons. The package contains no existing save data. The separate Git bundle preserves the intermediate commits and source versions. Milestones 01–03 in the full package are from tag sandbox, 04 is from darkroom. Use the packaged binaries to reproduce the benchmark. Rebuilding the first two Make targets against current sources creates updated variants.
+The private release exporter `python3 -IB tools/build-release.py` requires the local Git checkout, a clean tree, an existing build with its test evidence and a local ARM linker. It verifies a fresh source rebuild and writes only to project-local build and release directories.
 
-The offline package exporter runs from a clean Git checkout. It exports both zip files, rebuilds from the unpacked source in a new temporary project directory, checks byte equality, verifies the Git bundle and writes SHA-256 manifests. Run `python3 -IB tools/build-release.py` only when intentionally replacing local release outputs. The source-only archive omits the candidate, historical binaries and movie. The full package includes them.
+## Licence
+
+Copyright 2026 Alex Nicholson. Original project code, the extension, examples and documentation are licensed under the [Apache License, Version 2.0](LICENSE). [NOTICE](NOTICE) records provenance. The earlier trailer and its music master are outside this experiment. Nothing is published by the build or packaging tools.

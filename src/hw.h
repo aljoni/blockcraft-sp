@@ -19,6 +19,7 @@ void audioFrame(void);
 void enable_keys(void);
 void videoInit(void);
 void flip(int step,int phase);
+void flipPalette(int step,int phase,const u16 *world);
 unsigned keys(void);
 void span(int x,int y,int n,int c);
 void rect(int x,int y,int w,int h,int c);

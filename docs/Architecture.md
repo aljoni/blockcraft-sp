@@ -24,6 +24,12 @@ There are no matrix inversions in the hot path. The host [table generator](../to
 
 Four hardware objects carry a native-resolution status strip and a fifth holds the reticle. They use the high bitmap-mode tile region starting at 0x06014000. Dirty tile data are staged in RAM and copied using DMA3 during vertical blank. A cached reticle and status legend save work while turning. The UI pays no penalty in text resolution when the world drops to a lower resolution.
 
+## Cartridge palettes
+
+The [content registry](../src/mods.c) scans a read-only 256 KiB bank once at boot. The chosen palette row replaces only the source of 240 halfword writes in the original 256-entry Mode 4 upload. The other 16 entries and the separate OBJ palette always use built-in data. Loading screens, title and text-only menus use the original palette. No material, shading or voxel path depends on a pack. The camera continues to draw its own RGB555 pixels.
+
+The Mods menu uses an independent copy of the selected index. It renders the paused camera into the hidden page, nudging the horizon up four pixels where pitch permits. The native 240 × 87 strip under the header is copied once to the other video page. Browsing then reuses the indexed strip on both pages and redraws only the controls and swatches. A sky change recalculates the lit view in a local camera with a different phase and the same world clock. Render work is synchronous during that change. Applying a palette commits just its registry index. Exit forces the normal redraw. [Wire format and future interfaces](PackFormat.md) describe the storage boundary.
+
 ## Time and simulation
 
 The interrupt entry records held keys and latched presses each VBlank. A 256-entry circular input history drives fixed-refresh movement, collision and gravity even when a render spans several scans. A one-tick speed is 17/256 of a block on land. The player has a square horizontal collision footprint, a separate eye level and a body of 450/256 blocks. Axis-separated sweeps permit sliding and a one-block auto-step. L gives a vertical impulse. In water it provides a swim impulse. Velocity is bounded so one tick cannot cross a whole voxel.

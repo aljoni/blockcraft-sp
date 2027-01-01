@@ -25,11 +25,17 @@ void videoInit(void){
 }
 static int deliver;
 
-void flip(int step,int phase){
+void flip(int step,int phase){flipPalette(step,phase,0);}
+void flipPalette(int step,int phase,const u16 *world){
+    const u16 *stock=palettes[phase&127];
+    if(!world)world=stock+16;
     while(IO16(6)>=160){}
     while(IO16(6)<160){}
     if(deliver)commitHud();
-    for(int i=0;i<256;i++)((volatile u16*)0x05000000)[i]=palettes[phase&127][i];
+    // The first sixteen colours and all OBJ colours always belong to the engine.
+    volatile u16 *bg=(volatile u16*)0x05000000;
+    for(int i=0;i<16;i++)bg[i]=stock[i];
+    for(int i=0;i<240;i++)bg[16+i]=world[i];
     IO16(0x20)=IO16(0x26)=256/step;
     int back=(uintptr_t)page==0x0600a000;
     IO32(0x28)=IO32(0x2c)=step==3?42:0; IO16(0)=0x444|(back<<4)|(IO16(0)&0x1000);

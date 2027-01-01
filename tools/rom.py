@@ -42,5 +42,13 @@ def verify(r):
     print('header OK, complement %02x, %d bytes, SHA-256 %s'%(r[189],len(r),hashlib.sha256(r).hexdigest()))
 if __name__=='__main__':
     target=Path(sys.argv[-1])
-    if len(sys.argv)==3: target.write_bytes(pack(Path(sys.argv[1]).read_bytes()))
+    if len(sys.argv)==4 and sys.argv[1]=="--loader":
+        r=pack(Path(sys.argv[2]).read_bytes())
+        if len(r)!=262144 or r[-48:]!=b'\xff'*48:
+            sys.exit("engine exceeds the reserved cartridge area")
+        r[-48:-32]=b"OpenSP/ROMBANK/1"
+        r[-32:]=hashlib.sha256(r[:-32]).digest()
+        r.extend(b'\xff'*262144)
+        target.write_bytes(r)
+    elif len(sys.argv)==3: target.write_bytes(pack(Path(sys.argv[1]).read_bytes()))
     verify(target.read_bytes())

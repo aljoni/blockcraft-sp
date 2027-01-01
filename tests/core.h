@@ -6,6 +6,9 @@
 #ifdef __APPLE__
 #include <pthread/qos.h>
 #endif
+#ifndef OPENSP_TEST_REST_US
+#define OPENSP_TEST_REST_US 2500
+#endif
 static void background(void){
 #ifdef __APPLE__
     (void)pthread_set_qos_class_self_np(QOS_CLASS_UTILITY,0);
@@ -39,7 +42,7 @@ static void run(int keys,int n){
     for(int i=0;i<n;i++){
         g->runFrame(g);frame++;
         if(film&&!(frame%2))fwrite(pixels,sizeof pixels,1,film);
-        if(!(frame%6))usleep(2500);
+        if(!(frame%6))usleep(OPENSP_TEST_REST_US);
     }
 }
 #include <mgba-util/vfs.h>

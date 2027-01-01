@@ -1,4 +1,5 @@
 #include "game.h"
+#include "modmenu.h"
 #ifndef BASE_GAME
 #include "camera.h"
 #endif
@@ -30,6 +31,7 @@ static void loadMap(void){
 }
 static void title(void){
     audioInit();musicOn=sfxOn=0;videoInit();worldProgress(0);
+    discoverMods();
     status=saveLoad();meter[13]=status;
     if(status<=0)fresh(4217);
     seed=game.seed;musicOn=game.music;sfxOn=game.sfx;loadMap();
@@ -97,7 +99,7 @@ static void inventory(void){
         text(10,127,12,materials[choices[n]]);
         number(143,127,7,game.count,0," / 4080");
         text(10,146,11,"A  EQUIP              B  BACK");
-        flip(1,24);
+        worldFlip(1,24);
         int k;do{k=command();}while(!k);
         if(k&(B|START))return;
         if(k&(A|SELECT)){game.selected=choices[n];fx(SWAP,0);return;}
@@ -127,11 +129,12 @@ static void pauseMenu(void){
     for(;;){
         meter[4]=2;
         header("RIDGE CAMP",demo?"DEMO":"FIELD KIT");
-        const char *rows[]={"RESUME","SAVE WORLD","CONTROLS","CAMERA","TIME","MUSIC","SOUND FX","METERS","HIDE HUD","TO LOOKOUT"};
-        for(int j=0;j<10;j++){
-            int y=26+j*12;
+        const char *rows[]={"RESUME","SAVE WORLD","CONTROLS","CAMERA","TIME","MUSIC","SOUND FX","METERS","HIDE HUD","TO LOOKOUT","MODS"};
+        for(int j=0;j<11;j++){
+            int y=25+j*11;
             if(j==n)rect(8,y-2,224,11,3);
             text(12,y,j==n?12:7,j==n?">":" ");text(24,y,j==n?11:10,rows[j]);
+            if(j==10)text(140,y,12,modsStatus());
             if(j==1&&demo)text(140,y,14,"RAM ONLY");
 #ifdef BASE_GAME
             if(j==3)text(140,y,7,"PLANNED");
@@ -143,9 +146,9 @@ static void pauseMenu(void){
         flip(1,0);
         int k;do{k=command();}while(!k);
         if(k&(B|START))return;
-        if(k&(UP|DOWN))n=(n+(k&UP?9:1))%10;
+        if(k&(UP|DOWN))n=(n+(k&UP?10:1))%11;
         else if(k&(A|LEFT|RIGHT)){
-            if(n<=3||n==9){if(!(k&A))continue;}
+            if(n<=3||n>=9){if(!(k&A))continue;}
             if(n==0)return;
             if(n==1)saveMenu();
             if(n==2)guide();
@@ -158,6 +161,7 @@ static void pauseMenu(void){
             if(n==7)stats^=1;
             if(n==8)clean^=1;
             if(n==9){home();loadMap();return;}
+            if(n==10)modMenu();
         }
         fx(SWAP,0);
     }
@@ -218,7 +222,7 @@ static void play(void){
         if(dirty){
             refine=0;col=0;dirty=0;
             start=cycles();Camera cam=view(3);setup(cam);render(0,80,0);
-            meter[6]=cycles()-start;overlay();meter[38]=cycles()-start-meter[6];flip(3,cam.phase);
+            meter[6]=cycles()-start;overlay();meter[38]=cycles()-start-meter[6];worldFlip(3,cam.phase);
             meter[5]++;meter[21]=3;settle=meter[1];continue;
         }
         if(!refine&&now-settle>5){refine=2;col=0;started=settle;}
@@ -229,7 +233,7 @@ static void play(void){
             render(col,next,0);col=next;
             work+=cycles()-start;
             if(col*refine>=240){
-                meter[6]=work;overlay();flip(refine,game.day>>9);meter[21]=refine;
+                meter[6]=work;overlay();worldFlip(refine,game.day>>9);meter[21]=refine;
                 col=0;
                 if(refine==1){
                     meter[22]++;meter[23]=meter[1]-started;rendered=meter[1];refine=4;

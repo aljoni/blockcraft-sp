@@ -31,7 +31,9 @@ The centre mark turns mint when a solid face is in reach. Regular tools reach th
 
 **Try it** by holding R + Down for about a second after arrival. Tap A to lay your first plank. Press B to recover the view. Use Select to change to cedar, bricks, lanterns or any of the other 15 unlimited materials. The tray shows the used edit budget out of 4,080. Restoring a coordinate to its generated material releases its slot. The budget counts individual changed voxels, including cleared cells.
 
-![Pause screen](../gallery/pause.png) ![Verified archive](../gallery/archive.png)
+![Pause screen](../gallery/mods-camp.png) ![Verified archive](../gallery/archive.png)
+
+**Mods** is one press Up from Resume. Use A to open it, Left/Right to browse, L/R to preview different skies, A to apply and B to return. A fresh boot restores Original. See [the palette guide](Modding.md).
 
 On the pause screen use Up and Down, then A. Left and Right also adjust settings. Time steps the live sky by 1½ game hours. The displayed hour is truncated. A full day takes about 274 seconds of active play. Sound and music switch independently. Meters report position and the most recent draw cost in thousands of cycles. Hide HUD leaves the landscape clear, except for temporary action messages. The pause menu is always available.
 

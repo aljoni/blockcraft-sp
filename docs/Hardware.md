@@ -1,6 +1,20 @@
-# Cartridge notes and first physical run
+# Physical checklist • OpenSP Mod Loader 0.1.0
 
-This release is a **hardware test candidate**. The ROM and screenshots were exercised in headless mGBA. No physical OpenSP launch, EverDrive backup, power cut, speaker level or front-lit LCD appearance has been verified. Earlier results from other software provide useful background only.
+## Alex's first run
+
+The older alpha and this experiment share a header and save identity. Only the new loader ROM can use packs. Run the private experiment under a new filename such as **OpenSP-ModLoader-0.1.0.gba** after backing up your existing files. Do not assume filename separation alone isolates saves. Start in volatile mode.
+
+- [ ] Check the ROM SHA-256 on the desktop against the supplied manifest. Transfer just the completed .gba by your normal process. No content folder, .ospk file, plugins or firmware changes are needed.
+- [ ] On the AGS-001, check SRAM 32 KiB if indicated. On the title press **Start**. Confirm DEMO ONLY in the world. The starting palette should look familiar.
+- [ ] **Start → Up → A** opens Mods. Expect Original and Miami Nights. Check name, author, version and sky swatches. Press Right, then R for sunset. Compare Left/Right. Check readability, stable edges and sound. Press B twice to verify no change.
+- [ ] Enter again. Right, A, B applies Miami and resumes. Check the cyan lamps, ground shadows, reflections and visibility at noon and night. Walk, dig, place and remove a block, open the material tray and try swimming.
+- [ ] Try Camera and cancel a shot. A completed Preview should use the normal photographic colours. Confirm the chosen palette returns to play. Apply Original and compare. Repeat several switches.
+- [ ] Power cycle after a volatile test following normal cartridge instructions. The initial palette must be Original. Record console and OS revision, ROM hash, observed colours and any delay, missed input or sound issue.
+- [ ] Optional, only with an isolated disposable save and verified backups, repeat the save checks below. Never use an important alpha world as a test fixture.
+
+## Cartridge background
+
+This release is a **hardware test candidate**. The ROM and screenshots were exercised in headless mGBA. The earlier alpha has a user-reported console run. Physical launch, save retention, audio and front-lit LCD appearance of this loader build remain unverified. Earlier results from other software provide useful background only.
 
 ## Hardware decisions
 
@@ -13,7 +27,7 @@ The ROM uses title OPENSP, game code 2OSP, one aligned SRAM_V113 signature, 32 K
 ## Owner checklist
 
 1. Verify the distributed hash and keep an untouched copy on the computer. Power down fully before handling the microSD. Back up the card's existing saves separately. Follow the instructions for the installed Krikzz firmware for its own backup lifecycle. Do not change global cartridge settings, update firmware, wipe save data or replace similarly named saves just to try the game.
-2. Place **only OpenSP.gba** in a fresh location on a normally configured card. Use a unique filename. The milestones share the same header identity, so keep them off a card carrying a valuable world. If the loader reports the type, check SRAM, 32 KiB / 256 Kbit. If uncertain, use the volatile option.
+2. Place **only the loader .gba** in a fresh location on a normally configured card. Use a unique filename. The milestones share the same header identity, so keep them off a card carrying a valuable world. If the loader reports the type, check SRAM, 32 KiB / 256 Kbit. If uncertain, use the volatile option.
 3. Launch and watch the progress bar. Note the displayed storage status. Try **Start** at the title first. Confirm DEMO ONLY, a usable guide and sandbox controls. Foreign bytes must never block play. An unknown image is deliberately protected. Back it up and investigate the per-game configuration independently. The ROM has no destructive initialization button.
 4. In the volatile session walk, turn, sidestep, jump and swim. Check movement-to-still refinement, the bridge underpass, digging, placing, scooping, selecting materials and the route back to the lookout. Try repeated menu returns. Listen for uninterrupted music, muted channels and excessive noise. Test the reticle and text on the front-lit screen.
 5. Visit Camera. Use B early in an exposure, halfway through and after completion. Toggle progress and watch the frame converge. Verify that camera motion, phase and work time never move the player. Try Photo before the multi-minute modes. Begin long exposures with adequate power. Photos are volatile and vanish on exit.
