@@ -2,6 +2,7 @@
 #include "modmenu.h"
 #ifndef BASE_GAME
 #include "camera.h"
+#include "cinema.h"
 #endif
 static int demo,status,stats,clean,seed,dirty;
 static u32 messageEnd,last;
@@ -44,6 +45,7 @@ static void title(void){
             setup(c);render(0,240,0);
             rect(0,0,240,37,1);logo(8);
             span(0,36,240,12);
+            if(*(volatile u32*)0x08100000==0x3443534f){rect(65,39,110,12,1);text(74,42,12,"SELECT / CINEMA");}
             rect(0,126,240,34,1);span(0,126,240,6);
             text(8,133,12,status>0?"A  CONTINUE":status<0?"A  DEMO ONLY":"A  EXPLORE");
             text(125,133,10,"START  VOLATILE");
@@ -56,6 +58,14 @@ static void title(void){
         }
         waitBlank();
         unsigned k=keys()>>16;
+        if(k&SELECT){
+            musicOn=sfxOn=0;
+            if(theatre()){demo=1;saveLock();seed=game.seed;break;}
+            status=saveLoad();
+            if(status>0&&!bindSavedLand()){status=-2;saveLock();saveBind(0,0);}
+            if(status<=0)fresh(4217);
+            seed=game.seed;musicOn=game.music;sfxOn=game.sfx;loadMap();update=1;continue;
+        }
         if(k&(START|A)){
             demo=status<0||!!(k&START);
             if(demo)saveLock();
@@ -167,7 +177,7 @@ static void pauseMenu(void){
                 int reset=modMenu();
                 if(reset){
                     if(reset==2)demo=meter[14]=1;
-                    fresh(game.seed);loadMap();scriptsReset();return;
+                    worldStage(0);fresh(game.seed);loadMap();scriptsReset();return;
                 }
             }
         }

@@ -12,7 +12,7 @@ typedef uint8_t u8;
 #define FAST
 #define HOTDATA
 #endif
-extern volatile u32 keyLatch,meter[80];
+extern volatile u32 keyLatch,meter[88];
 extern volatile u16 *page;
 enum {A=1,B=2,SELECT=4,START=8,RIGHT=16,LEFT=32,UP=64,DOWN=128,R=256,L=512};
 void audioFrame(void);

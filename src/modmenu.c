@@ -366,3 +366,18 @@ int modMenu(void) {
         }
     }
 }
+
+// This temporary registry is discarded before returning to the title.
+Scripts *stageScripts(void){return &scripts;}
+int stageLoad(const u8 *bank){
+    modsScan(&mods,bank,2*MOD_SLOT_BYTES);
+    scripts=(Scripts){0};
+    pendingPalette=liveScripts=currentEffects=0;
+    return mods.scriptCount==2 && !mods.rejected;
+}
+void stageEnable(unsigned i){setEnabled(i,1);}
+void stageStop(void){
+    scripts=(Scripts){0};
+    pendingPalette=liveScripts=currentEffects=0;
+    status();discoverMods();
+}

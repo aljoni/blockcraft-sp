@@ -75,7 +75,7 @@ static int preview(int step){
     }
     return 1;
 }
-static int show,phase;
+static int show,phase,production;
 static u32 origin,refresh;
 static int pollShot(unsigned done,unsigned total){
     unsigned k=keys()>>16;
@@ -91,6 +91,18 @@ static int pollShot(unsigned done,unsigned total){
             hudNumber(137,18,11,(now-origin)*100/5973);hudText(168,18,7,"S");
             hudText(183,18,10,"B CANCEL");
             hudBox(4,28,done*232/total,1,12);
+            if(production){
+                hudBox(4,3,232,12,1);hudText(9,5,10,"FRAME");
+                hudNumber(47,5,11,meter[72]);hudNumber(88,5,10,done*100/total);
+                hudText(107,5,7,"%");
+                unsigned elapsed=(now-origin)*100/5973;
+                if(done>=total/100 && elapsed){
+                    hudText(135,5,7,"ETA");
+                    // Q8 remaining-work ratio, extrapolated from elapsed VBlanks.
+                    unsigned eta=(((total-done)*256u/done)*elapsed)>>8;
+                    hudNumber(159,5,10,eta);hudText(200,5,7,"S");
+                }
+            }
             waitBlank();commitHud();
         }
     }
@@ -99,6 +111,7 @@ static int pollShot(unsigned done,unsigned total){
 // Strip accumulation and the 5-row film filter never overlap. Maximum
 // channel sum 31*128 = 3968. Depth in the filter is Q8, zero is a miss.
 static union {
+    volatile u32 replay[128][5];
     u16 sums[240*4][3];
     u16 ring[5][240][2];
 } work;
@@ -151,7 +164,7 @@ static int finishPlate(unsigned done,unsigned total){
     }
     return pollShot(done,total);
 }
-static int printPlate(void){
+static int printPlate(int direct){
     int samples=samplesPerPixel(),filter=o.output<=PLATE_GREY&&o.finish;
     u16 (*sums)[3]=work.sums;
     unsigned total=38400*(samples+filter),done=0;
@@ -191,7 +204,7 @@ static int printPlate(void){
         }
     }
     if(filter&&!finishPlate(done,total))return 0;
-    hudOff();meter[4]=9;meter[27]=meter[1]-origin;
+    hudOff();if(direct)return 1;meter[4]=9;meter[27]=meter[1]-origin;
     for(;;){
         waitBlank();unsigned k=keys()>>16;
         if(k&(B|A|START))return 1;
@@ -226,7 +239,7 @@ void photography(Camera start){
         if(edge&SELECT){reset();options();video();update=1;continue;}
         if(edge&A){
             hudOff();fx(SWAP,0);
-            if(!printPlate())meter[29]++;
+            if(!printPlate(0))meter[29]++;
             keys();update=1;continue;
         }
         k|=edge;
@@ -245,4 +258,14 @@ void photography(Camera start){
             update=1;
         }else if(!fine&&meter[1]-last>10){fine=preview(2);}
     }
+}
+
+// The replay trace and the photographic accumulators have disjoint lifetimes.
+volatile u32 *replayScratch(void){return &work.replay[0][0];}
+int develop(Optics lens){
+    o=lens;production=1;video();keys();
+    int ok=printPlate(1);production=0;
+    meter[27]=meter[1]-origin;
+    if(!ok){hudOff();reset();}
+    return ok;
 }

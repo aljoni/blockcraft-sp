@@ -22,7 +22,7 @@ build/divide.o: src/runtime.s | build
 	$(CC) $(ARM) -c $< -o $@
 BASE = build/boot.o build/hw.o build/paint.o build/runtime.o build/divide.o
 OBJ = $(BASE) $(addprefix build/,main.o controls.o world.o audio.o save.o)
-OBJ += build/camera.o build/tracer.o build/mods.o build/modmenu.o build/vm.o
+OBJ += build/camera.o build/tracer.o build/mods.o build/modmenu.o build/vm.o build/cinema.o
 build/opensp.elf: $(OBJ) src/cart.ld
 	$(LINK) $(OBJ) -o $@ -Map=build/opensp.map
 build/empty.gba: build/opensp.elf tools/rom.py
@@ -177,3 +177,16 @@ build/replay: tests/replay.c tests/core.h .local/libmgba.a | build
 replay: all build/replay
 	build/replay OpenSP.gba reports/World.events
 .PHONY: replay
+
+$(eval $(call SCRIPT_RULE,Span,span))
+$(eval $(call SCRIPT_RULE,Hamlet,hamlet))
+build/capture: tests/capture.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@
+SEQUENCE = cinema/awakens.json tools/cinema.py build/Span.ospk build/Hamlet.ospk
+build/scout.gba: all $(SEQUENCE)
+	python3 -IB tools/cinema.py compile cinema/awakens.json --rom OpenSP.gba -o $@ --scout
+OpenSP-Cinema.gba: OpenSP.gba $(SEQUENCE) cinema/ticks.bin cinema/proofs.json
+	python3 -IB tools/cinema.py compile cinema/awakens.json --rom OpenSP.gba -o $@ --ticks cinema/ticks.bin --proofs cinema/proofs.json --pack build/A-World-Awakens.oscn
+	python3 -IB tools/rom.py $@
+cinema: OpenSP-Cinema.gba
+.PHONY: cinema
