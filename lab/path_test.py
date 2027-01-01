@@ -163,6 +163,27 @@ int main(int argc,char **argv){
         }
         assert(meter[5]==38400u*passes+384u*(128-passes));
     }
+    /* Independent pixel-major order. At most one output word exists at
+       a time. Compare the adaptive stop condition with the pass-major ARM run. */
+    if(passes==128){
+        start_scene(0);
+        meter[4]=4;
+        unsigned h=2166136261u,vary=0;
+        memset(varying,0xff,sizeof varying);
+        for(int i=0;i<38400;i++){
+            unsigned w=0;
+            for(int p=0;p<24;p++)w=renderPixel(i%240,i/240,p);
+            if(refine(i)){
+                vary++;
+                for(int p=24;p<128;p++)w=renderPixel(i%240,i/240,p);
+            }
+            h=(h^w)*16777619u;
+        }
+        assert(vary==meter[23] && meter[5]==24*38400+104*vary);
+        printf("PASS 0 -1 %08X %08X %u %u %u %u %u %u %u %u\n",
+                meter[10],h,meter[5],meter[6],meter[7],meter[14],meter[15],meter[19],meter[21],meter[22]);
+        printf("Auto order check for scene 0 refined %u pixels (-1 denotes Auto)\n",vary);
+    }
     printf("PASS columns are scene, spp, scene ID, RGB555 checksum, primary, secondary, shadow, hits, TIR, launches, deposits, recursion cutoff\n");
     printf("%d scenes, %d whole passes and %d additional passes at 384 fixed pixels per scene\n",SCENES,passes,128-passes);
 }
@@ -217,7 +238,7 @@ def main():
     if not complete:raise SystemExit('Incomplete host log.')
     for item in args.receipt:
         doc=json.loads(item.read_text())
-        key=doc['scene'],doc['sample_cap']
+        key=doc['scene'],-1 if doc['preset']==4 else doc['sample_cap']
         if key not in measured:raise SystemExit(f'{item} requires --passes {key[1]}')
         expected=(doc['scene_checksum'],doc['framebuffer_checksum'],
                   [doc['meter'][i] for i in (5,6,7,14,15,19,21,22)])

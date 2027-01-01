@@ -20,3 +20,5 @@ build/Beyond.gba: build/benchlab.elf tools/rom.py lab/pack.py
 lab: build/Beyond.gba
 build/labgrab: lab/capture.c tests/core.h .local/libmgba.a | build
 	$(CC) $(MGBA) -Ilab $< .local/libmgba.a -framework CoreFoundation -o $@
+build/panel-test: lab/panel_test.c lab/capture.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) -Ilab $< .local/libmgba.a -framework CoreFoundation -o $@
