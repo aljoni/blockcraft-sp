@@ -10,7 +10,9 @@ for v in edit.values():
 for group in ['animatic','handoff','draft','stills','depth','normals','ultra']:
     jobs.setdefault(group,set()).update(anchors)
 jobs['plus']={9390}
-presets={'story':'film','sunrise':'film','stills':'film','animatic':'preview','handoff':'gameplay'}
+# Include the matched unblurred pass on the focus-pull interval.
+jobs['story'].update(jobs['pull'])
+presets={'pull':'ultra','story':'film','sunrise':'film','stills':'film','animatic':'preview','handoff':'gameplay'}
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('queues',nargs='+',choices=list(jobs))

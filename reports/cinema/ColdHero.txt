@@ -1,0 +1,7 @@
+{"frame":9390,"tick":9391,"edits":354,"refused":0,"state_id":1737178755,"image_id":2749285273,"print_id":2749285273,"medium":0,"emulated_cycles":55060391232,"scans":196622,"render_seconds":117.522658,"stack":1432,"irq":100,"collisions":0,"last_collision":0}
+2ea2a4ba66f99878ad076087b3559e65f1b505b7c4aacb0beed676fbb5d31827  OpenSP-Cinema.gba
+1ce9ff700e199fae5c553d91943f30771efd063c6e74f1857c68531a7c1e1fc6  build/coldhero/09390.state
+9fd46b958286581d07eb93bb3eaebd84b6735403eefbe87e553ba06fa9a5ab94  build/coldhero/09390.rgb555
+1ce9ff700e199fae5c553d91943f30771efd063c6e74f1857c68531a7c1e1fc6  media/plus/09390.state
+9fd46b958286581d07eb93bb3eaebd84b6735403eefbe87e553ba06fa9a5ab94  media/plus/09390.rgb555
+PASS independent final-ROM Experiment+ 09390 cold boot, complete state and RGB555 byte comparisons

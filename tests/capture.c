@@ -123,4 +123,5 @@ int main(int argc,char **argv){
     if(trace)fclose(trace);
     closeCore();
     for(int i=0;i<32768;i++)assert(ram[i]==255);
+    return 0;
 }

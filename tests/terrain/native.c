@@ -67,7 +67,10 @@ int main(int argc,char **argv){
     p[10]=p[9]=0;
     int points[]={0,128,895,896,1024,1151,1152,1537,2047};
     for(int mode=0;mode<3;mode++){
+        // The fixture writes through a host alias of the immutable pack.
+        // Rebind it like the real cartridge to retire memoised pristine cells.
         p[5]=mode;
+        terrainSet(p);
         for(int j=0;j<9;j++)for(int i=0;i<9;i++){
             int x=points[i],z=points[j],u=x-896,v=z-896;
             int outside=u<0||u>255||v<0||v>255;
@@ -80,10 +83,10 @@ int main(int argc,char **argv){
         }
     }
     p[20]=p[21]=255;
-    p[n-1]=255;
+    p[n-1]=255;terrainSet(p);
     worldSpawn(4217,&a,&b,&c);
     assert(b==22); /* reserved top code saturated */
-    p[n-1]=0;
+    p[n-1]=0;terrainSet(p);
     worldSpawn(4217,&a,&b,&c);
     assert(b==2);
     terrainSet(NULL);

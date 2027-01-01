@@ -163,6 +163,7 @@ static void cancel(void){
 }
 int main(int argc,char **argv){
     memset(ram,255,sizeof ram);assert(argc>1);
+    if(argc==3&&strstr(argv[2],".gba"))rom=argv[2];
     if(!strcmp(argv[1],"metrics"))metrics();
     else if(!strcmp(argv[1],"save"))persistence();
     else if(!strcmp(argv[1],"cancel"))cancel();

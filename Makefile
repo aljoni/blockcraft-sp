@@ -192,3 +192,5 @@ cinema: OpenSP-Cinema.gba
 .PHONY: cinema
 build/slate: tools/slate.c | build
 	$(CC) -O2 $< -framework CoreGraphics -framework CoreText -framework CoreFoundation -o $@
+build/checkpoint04: tests/checkpoint04.c tests/capture.c tests/core.h .local/libmgba.a | build
+	$(CC) $(MGBA) $< .local/libmgba.a -framework CoreFoundation -o $@

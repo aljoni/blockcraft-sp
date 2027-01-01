@@ -1,0 +1,8 @@
+Tick 5931 RGB 4a93adbc state 54c5600c exposure 1117 LCD scans
+mGBA core snapshot 397312 bytes
+Interrupt at 18400 of 38400 samples
+Tick 5941 RGB ca387043 state e01b5ee0 exposure 1115 LCD scans
+Tick 5941 RGB ca387043 state e01b5ee0 exposure 1115 LCD scans
+Tick 5941 RGB ca387043 state e01b5ee0 exposure 1115 LCD scans
+Tick 5941 RGB ca387043 state e01b5ee0 exposure 1115 LCD scans
+PASS new cores at mid-exposure, post-tick boundary and independent selection. Complete RGB555 and serial words equal.
