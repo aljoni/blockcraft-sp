@@ -1,0 +1,15 @@
+BlockCraft SP and OpenSP
+Copyright 2026 Alex Nicholson
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+OpenSP adapts the cartridge bootstrap, linker script, bare-metal runtime,
+ROM packaging, mGBA test infrastructure and tool setup from Botanomica
+Pocket D1, revision 2636df593d56b4feff23dcc4f23eb11931092653.
+The cartridge interoperability field follows GBATEK and gbafix.
+External development tools retain their respective licences.
+
+The trailer uses “The Way It Is” by Zane Little Music, dedicated to the
+public domain under CC0 1.0. The track is separate from the game.
+https://opengameart.org/content/the-way-it-is
+https://creativecommons.org/publicdomain/zero/1.0/
