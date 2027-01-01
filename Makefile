@@ -190,3 +190,5 @@ OpenSP-Cinema.gba: OpenSP.gba $(SEQUENCE) cinema/ticks.bin cinema/proofs.json
 	python3 -IB tools/rom.py $@
 cinema: OpenSP-Cinema.gba
 .PHONY: cinema
+build/slate: tools/slate.c | build
+	$(CC) -O2 $< -framework CoreGraphics -framework CoreText -framework CoreFoundation -o $@
