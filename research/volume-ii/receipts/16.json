@@ -1,0 +1,62 @@
+{
+  "binary": "dc70471447e4a5323bd3659ffd4a8d809e896a5ee6e7e8d59a5c8119a6371dfe",
+  "build": "make all",
+  "camera": {
+    "deposits": 0,
+    "depth_limits": 6851533,
+    "extra_queries": 43192917,
+    "hits": 1878465552,
+    "invalid": 0,
+    "overlaps": 12388424,
+    "rays": 2647222205,
+    "tir": 549309313
+  },
+  "camera_s": 159.94652875,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "config": {
+    "bands": 16,
+    "depth": 52,
+    "grid": 640,
+    "model": 0,
+    "photons": 128000000,
+    "seed": 240160,
+    "shadows": 240,
+    "split": 0.008,
+    "spp": 16,
+    "stage": 16,
+    "strata": 2,
+    "width": 1920
+  },
+  "field": {
+    "deposits": 9870696,
+    "depth_limits": 188351,
+    "extra_queries": 0,
+    "hits": 94220055,
+    "invalid": 96,
+    "overlaps": 483091,
+    "rays": 348490040,
+    "tir": 21568521
+  },
+  "field_s": 19.295292416,
+  "finished": "withheld",
+  "peak_bytes": 158089216,
+  "pfm_sha256": "f7274ce73cf20ec0e54db46617ffe7158daecf1be71af3a8f924537b79820d54",
+  "png_sha256": "ac0e566f034ef11b9d82864485b8135f34627091e0e74fa8fdf9365a9a2fe18c",
+  "scene": "Still water \u00b7 studio 16",
+  "seconds": 179.241821166,
+  "signature": "446827773a9a234c987fbb07a95f49cbb210258bd26fdb655b3e3eafc24d3e4c",
+  "sources": {
+    "Makefile": "96e4eeb536d5a96e9045c9d2b1e85c4cb72c9252526f38b73959f06439a97135",
+    "src/field.h": "90fecb8649d7f592fb687517746f3af3afec2333b006e95ffec1069638f2b3b8",
+    "src/image.h": "5ba5ac45144d2a6e5be7fc5c598299f224ed357a0c9b619944cc3a664942e6cd",
+    "src/klein.h": "7a1d386abfb95febd88f633758b85960d9c32491f919be79db26530e790e53d6",
+    "src/light.h": "63a6606c830be531ce8da96ae3d060e07521ef1116d7498c1aa3e73c35e3fc04",
+    "src/render.cpp": "f83d83f2e318d1075699a77a5a810f08cae1c6a915a5a1b8f534720652f0e54c",
+    "src/studio.h": "e1dbe98fa37099fbcd450ea75aba92d8846f3967d62d1c38bfc925de1062cad8",
+    "src/trace.h": "1d1931e02eddc80191d3b8236ea82315d75d9e13ce6ff075a408a58d12f873e7",
+    "src/vec.h": "ac27fb860ca644e1a15f71f31c27e17862fa1050eb965d7c8486b7b4f4f43f26"
+  },
+  "started": "withheld",
+  "threads": 8,
+  "tiles_reused": 0
+}

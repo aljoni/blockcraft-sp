@@ -8,7 +8,9 @@ Alex directs evaluation and acceptance, reviews the practical and visual results
 
 ## How the pictures were made
 
-The rendered views are framebuffer captures. The separately labelled SP photograph documents the physical Cinema test. OpenSP computes the geometry, intersections, shading and pixel values on the emulated GBA processor. The desktop prepares data, runs the emulator and extracts the framebuffer. AI assistance in programming and directing the shots does not generate or enhance those scene pixels. Their sources and comparisons are recorded in [Cinema screenshots](Screenshots.md) and the [Research register](research/Report.md#exposure-register).
+The Cinema and Research R1 views are framebuffer captures. The separately labelled SP photograph documents the physical Cinema test. OpenSP computes the geometry, intersections, shading and pixel values on the emulated GBA processor. The desktop prepares data, runs the emulator and extracts the framebuffer. AI assistance in programming and directing the shots does not generate or enhance those scene pixels. Their sources and comparisons are recorded in [Cinema screenshots](Screenshots.md) and the [Research register](research/Report.md#exposure-register).
+
+Volumes II and III use a separate numerical renderer on Apple Silicon. Codex contributed substantially to the optical model, implementation, sampling and reconstruction experiments, calibration, gallery design and written accounts under human direction. The scene images come from computed light paths. Temporal reconstruction also estimates colour from neighbouring exposures. The five-position preview plays back calculated poses with GIF palette conversion. No generative image synthesis or frame interpolation supplied these views.
 
 ## How to evaluate the claims
 

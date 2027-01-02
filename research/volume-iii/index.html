@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>The Orbit · OpenSP Research · Volume III preview</title>
+<style>
+:root{--page:#111719;--panel:#182124;--line:#344247;--ink:#f5f0e8;--soft:#b9c6c9;--warm:#e9be86;--cool:#9fd7d5;--book:Palatino,Georgia,serif;--mono:ui-monospace,Menlo,monospace;--gap:clamp(25px,3.6vw,75px)}
+*{box-sizing:border-box}
+html{background:var(--page);color:var(--ink)}
+body{max-width:1800px;padding:0 clamp(18px,4vw,82px);margin:auto;font:16px/1.5 system-ui,sans-serif}
+header,footer,.heading,nav,.logo,.label,.tools,.choices,dl div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);min-height:70px}
+.logo{font:1.35rem var(--book);color:var(--ink);white-space:nowrap}
+.logo svg{color:var(--warm)}
+.logo em,nav a,small,dt,footer{color:var(--soft)}
+nav{gap:clamp(16px,2.5vw,42px);font-size:.9rem}
+a{color:var(--cool);text-decoration:none}
+a:hover,button:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+h1,h2,h3,dl,dd,p,figure{margin:0}
+h1,h2,h3{font:400 1.55rem/1.12 var(--book);letter-spacing:-.025em}
+h1{font-size:clamp(2rem,3.25vw,3.8rem);letter-spacing:-.035em}
+h2{font-size:clamp(1.85rem,2.55vw,3rem)}
+.heading{padding:clamp(20px,3vh,40px) 0}
+.stamp{font:500 .7rem/1.55 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--warm)}
+.stamp i{padding:0 6px;color:var(--soft);font-style:normal}
+section+section{margin-top:clamp(40px,5vw,84px);border-top:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,22vw,375px);gap:var(--gap);align-items:start}
+aside{border-top:1px solid #917a5c;padding-top:15px}
+aside :is(h2,h3){margin:.4em 0 .5em}
+p{font:1.09rem/1.55 var(--book);color:#d7dcdb}
+p+p{margin-top:.8em}
+small,.label,.notes{font:.86rem/1.52 system-ui,sans-serif;color:var(--soft)}
+small{display:block}
+dl{margin:18px 0}
+dl div{padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+dd{font:13px/1.4 var(--mono)}
+.more{display:inline-block;color:var(--warm);border-bottom:1px solid #917a5c;padding-bottom:3px;margin-top:18px;font-size:.94rem}
+figure,.viewer{min-width:0}
+figure img,.rail img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#080b0c}
+figure img{max-height:66vh}
+.label{padding:12px 0;flex-wrap:wrap}
+button,select{cursor:pointer;border-radius:3px;color:var(--soft);border:1px solid var(--line);background:var(--panel);padding:7px 10px;font:inherit}
+button[aria-pressed=true]{color:var(--warm);background:#2d2c28;border-color:#594737}
+.rail{margin-top:15px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,26px)}
+.rail button,.rail button[aria-pressed=true]{border:0;background:transparent;padding:0;font:13px var(--mono);text-align:left}
+.rail button:is([aria-pressed=true],:hover) img{outline:1px solid var(--warm);outline-offset:3px}
+.rail span{display:flex;align-items:center;justify-content:space-between;margin-top:11px}
+.rail em{font-style:normal;font-size:12px}
+.tools,.choices{font-size:.9rem;color:var(--soft)}
+.choices{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+.tools{padding:12px 0;flex-wrap:wrap}
+.label strong{font:500 .8rem var(--mono);color:var(--warm)}
+#surface{position:relative;isolation:isolate;background:#080b0c;width:100%;aspect-ratio:16/9;max-height:68vh;overflow:hidden}
+#pan{position:absolute;inset:0;display:flex;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+#pan::-webkit-scrollbar{display:none}
+#sheet{width:100%;height:100%;position:relative;margin:auto;flex:none}
+#sheet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--cut,50%)) 0 0)}
+.zoom #pan{cursor:grab;touch-action:none}
+.zoom #pan:active{cursor:grabbing}
+.zoom img{image-rendering:pixelated}
+#divider{position:absolute;inset:0;pointer-events:none}
+#rule{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-1px);background:#f9e5c8;box-shadow:0 0 3px #07141b}
+#rule span{position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);font:700 19px/32px var(--book);background:var(--ink);color:var(--page);height:34px;width:34px;text-align:center;border-radius:50%;box-shadow:0 1px 4px #0008}
+#slider{pointer-events:auto;position:absolute;top:0;left:-17px;width:calc(100% + 34px);margin:0;height:100%;touch-action:pan-y;appearance:none;-webkit-appearance:none;opacity:0;cursor:ew-resize}
+#slider::-webkit-slider-thumb{width:34px;height:38px;appearance:none;-webkit-appearance:none}
+#slider::-moz-range-thumb{width:34px;height:38px;border:0}
+.zoom #slider{height:48px;top:calc(50% - 24px);touch-action:none}
+#divider:focus-within #rule span{outline:3px solid #142129;box-shadow:0 0 0 6px var(--cool)}
+aside .choices{margin:16px 0}
+.table{overflow:auto;max-width:100%}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:.86rem;text-align:left}
+th,td{padding:12px 20px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--warm)}
+td{font:13px/1.5 var(--mono)}
+.table+.notes{margin-top:15px;max-width:86ch}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;margin-top:46px;font-size:.86rem}
+@media(max-width:950px){
+.layout{grid-template-columns:minmax(0,1fr)}.layout>*{min-width:0}
+aside{border-top:0;padding-top:0;max-width:70ch}
+aside dl{max-width:370px}
+}
+@media(max-width:710px){
+header,.heading{flex-wrap:wrap}
+header{padding:16px 0}
+nav{font-size:.84rem}
+.rail em{display:none}
+.heading .stamp{width:100%}
+.rail span{justify-content:center}
+.rail button,.rail button[aria-pressed=true]{font-size:11px}
+.label,.tools{gap:6px;font-size:.8rem}
+#detail{max-width:100%}
+footer{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header id="top">
+<a class="logo" href="#top"><svg aria-hidden="true" width="41" height="29" viewBox="0 0 41 29" fill="none" stroke="currentColor"><circle cx="14.5" cy="14.5" r="13"/><circle cx="26.5" cy="14.5" r="13"/><path d="M1 14.5h39M9 3l23 23" stroke-width=".65"/></svg><span>OpenSP <em>Research</em></span></a>
+<nav aria-label="Gallery"><a href="#orbit">The Orbit</a><a href="#inspect">Compare</a><a href="#results">Measurements</a></nav>
+</header>
+<main>
+<section id="orbit">
+<div class="heading"><h1>From Light to Motion</h1><div class="stamp">Volume III <i>/</i> Work in progress</div></div>
+<div class="layout">
+<figure>
+<a href="plates/A.png" id="open"><img id="hero" src="plates/A.png" alt="A clear Klein bottle and glass sphere on a mirrored table, lit in teal and amber."></a>
+<figcaption class="label"><span id="caption" aria-live="polite">Frame 060 · Native reference A · 1,920 × 1,080</span><a id="reset" href="plates/A.png">Open PNG ↗</a></figcaption>
+</figure>
+<aside>
+<div class="stamp">Experiment 001</div>
+<h2>The Orbit</h2>
+<p>Follow the loop of colour in the sphere as the camera moves. Behind it, the studio is still. So are the table, the glass and the lights.</p>
+<p>How much of one view can we carry into the next when light can take several routes through a single pixel?</p>
+<dl><div><dt>Starting plate</dt><dd><a href="plates/convergence.png">Convergence ↗</a></dd></div>
+<div><dt>Renderer</dt><dd>Apple M2 Max CPU</dd></div><div><dt>Spectral bands</dt><dd>16</dd></div>
+<div><dt>Film target</dt><dd>2 s · 60 fps</dd></div></dl>
+<small>These are early calculations on a Mac. The Game Boy Advance was the platform for Volume I. The full 120-frame film is still in development.</small>
+<a href="orbit.gif" class="more">Five poses · 4 fps GIF ↗</a>
+</aside>
+</div>
+<div class="rail" aria-label="Camera tests">
+<button data-yaw="15" aria-pressed="false"><img src="plates/15.png" alt=""><span>+15°<em>4.21 s</em></span></button>
+<button data-yaw="10" aria-pressed="false"><img src="plates/10.png" alt=""><span>+10°<em>4.24 s</em></span></button>
+<button data-yaw="0" aria-pressed="false"><img src="plates/0.png" alt=""><span>0°<em>4.78 s</em></span></button>
+<button data-yaw="-10" aria-pressed="false"><img src="plates/-10.png" alt=""><span>−10°<em>4.52 s</em></span></button>
+<button data-yaw="-15" aria-pressed="false"><img src="plates/-15.png" alt=""><span>−15°<em>4.48 s</em></span></button>
+</div>
+<div class="label"><span>Choose a camera test to enlarge it. Each was traced at 480 × 270 with four camera samples per pixel on three CPU threads. The GIF plays these views forwards and back.</span><span>Camera time only</span></div>
+</section>
+<section id="inspect">
+<div class="heading"><h2>Look through the glass</h2><div class="stamp">Frame 060 <i>/</i> 0°</div></div>
+<div class="layout">
+<div class="viewer">
+<div class="label"><a href="plates/A.png" id="a-link">A · Native reference ↗</a><a href="plates/D.png" id="right-link">D · Native denoising ↗</a></div>
+<div id="surface">
+<div id="pan" role="group" aria-label="Magnified view. Use arrow keys to move around." tabindex="0">
+<div id="sheet"><img id="right" src="plates/D.png" alt="D, denoised native rendering"><img id="left" src="plates/A.png" alt="A, corrected full-resolution reference"></div>
+</div>
+<div id="divider"><div id="rule"><span aria-hidden="true">‹ ›</span></div><input type="range" id="slider" min="0" max="100" value="50" step=".25" aria-label="Comparison divider"></div>
+</div>
+<div class="tools">
+<div class="choices" role="group" aria-label="Magnification"><button data-zoom="0" aria-pressed="true">Fit</button><button data-zoom="1" aria-pressed="false">1:1</button><button data-zoom="2" aria-pressed="false">2×</button><button data-zoom="4" aria-pressed="false">4×</button></div>
+<select id="detail" aria-label="Inspect detail"><option value="">Go to detail…</option><option value="neck">Glass crossing</option><option value="spectrum">Colour in the sphere</option><option value="light">Light on the table</option></select>
+</div>
+<small>Drag the handle to compare. At 1:1, a source pixel occupies one CSS pixel. Drag above or below the handle to pan.</small>
+</div>
+<aside>
+<div class="stamp">One camera position</div>
+<h3>Two ways to spend eight million samples</h3>
+<p>On the left, A traces sixteen camera samples at every pixel. On the right, each method spends a quarter of that budget and uses the preceding view to help reconstruct this one.</p>
+<div class="choices" role="group" aria-label="Right image"><button data-method="C" aria-pressed="false">C · 540p</button><button data-method="D" aria-pressed="true">D · 1080p</button></div>
+<div aria-live="polite">
+<p id="description">D traces four samples at each output pixel. Look for fine reflections at the crossing in the neck.</p>
+<dl><div><dt>Camera time</dt><dd id="seconds">42.20 s</dd></div><div><dt>PSNR against A</dt><dd id="psnr">31.3409 dB</dd></div><div><dt>Structural similarity</dt><dd id="ssim">0.96866</dd></div></dl>
+</div>
+<small>A is a fresh exposure with corrected surface handling. The original Volume II photograph remains available above.</small>
+</aside>
+</div>
+</section>
+<section id="results">
+<div class="heading"><h2>What one frame tells us</h2><div class="stamp">Preliminary measurements</div></div>
+<div class="layout">
+<div>
+<div class="table" tabindex="0" role="region" aria-label="Measurements on frame 060">
+<table>
+<thead><tr><th>Method</th><th>Input</th><th>Samples/pixel</th><th>Camera</th><th>Reconstruction</th><th>PSNR</th><th>SSIM</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>1920 × 1080</td><td>16</td><td>167.31 s</td><td>—</td><td>Reference</td><td>—</td></tr>
+<tr><td>C</td><td>960 × 540</td><td>16</td><td>46.70 s</td><td>0.60 s</td><td>28.1043 dB</td><td>0.95074</td></tr>
+<tr><td>D</td><td>1920 × 1080</td><td>4</td><td>42.20 s</td><td>0.78 s</td><td>31.3409 dB</td><td>0.96866</td></tr>
+</tbody></table>
+</div>
+<p class="notes">Each of C and D starts from 8,294,400 camera samples per view. Each sample can branch into many light paths. Camera times use eight threads and exclude file writes, the preceding exposure and shared lighting preparation. Reconstruction times cover the separate process including its file operations.</p>
+<p class="notes">The scores compare the lossless 1080p outputs with A. PSNR measures agreement across the colour channels. SSIM measures local structure in brightness. Higher scores indicate a closer match. The reference itself still contains sampling noise.</p>
+</div>
+<aside>
+<div class="stamp">The next question</div>
+<h3>Will the fine lines hold?</h3>
+<p>D came closer to A in this view. A reflection can slide across the surface even while the glass stays still. We need neighbouring frames to see whether the detail shimmers or leaves a trail.</p>
+</aside>
+</div>
+</section>
+</main>
+<footer><a href="#top">Return to the photographs ↑</a><span>OpenSP Research &nbsp; / &nbsp; Volume III preview</span></footer>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const all=q=>[...document.querySelectorAll(q)];
+const press=(el,flag)=>el.setAttribute('aria-pressed',String(flag));
+const initial=$('caption').textContent;
+const alt=$('hero').alt;
+function show(button){
+ const src=button?button.querySelector('img').getAttribute('src'):'plates/A.png';
+ const angle=button?button.querySelector('span').firstChild.textContent:'';
+ $('hero').src=src;
+ $('hero').alt=alt+(button?' Camera study at '+angle+'.':'');
+ $('open').href=src;
+ $('caption').textContent=button?'Camera study · '+angle+' · 480 × 270':initial;
+ $('reset').textContent=button?'Return to A':'Open PNG ↗';
+ all('[data-yaw]').forEach(el=>press(el,button===el));
+}
+all('[data-yaw]').forEach(el=>el.onclick=()=>{show(el);if($('hero').getBoundingClientRect().top<0)$('hero').scrollIntoView({block:'start'});});
+$('reset').onclick=e=>{if($('hero').getAttribute('src')!=='plates/A.png'){e.preventDefault();show(null);}};
+show(null);
+const readings={
+ C:['Temporal upscale','C traces sixteen samples at each 540p pixel. Check how much of the coloured arc survives the enlargement.','46.70 s','28.1043 dB','0.95074'],
+ D:['Native denoising',$('description').textContent,'42.20 s','31.3409 dB','0.96866']
+};
+for(const button of all('[data-method]'))button.onclick=()=>{
+ const id=button.dataset.method;
+ const [name,caption,time,psnr,ssim]=readings[id];
+ $('right').src='plates/'+id+'.png';
+ $('right').alt=id+', '+name;
+ $('right-link').href='plates/'+id+'.png';
+ $('right-link').textContent=id+' · '+name+' ↗';
+ $('description').textContent=caption;
+ $('seconds').textContent=time;
+ $('psnr').textContent=psnr;
+ $('ssim').textContent=ssim;
+ all('[data-method]').forEach(el=>press(el,button===el));
+};
+const pan=$('pan'),sheet=$('sheet'),slider=$('slider');
+function split(){
+ const p=Number(slider.value);
+ const r=sheet.getBoundingClientRect(),b=pan.getBoundingClientRect();
+ const cut=Math.max(0,Math.min(r.width,b.left+b.width*p/100-r.left));
+ sheet.style.setProperty('--cut',cut+'px');
+ $('rule').style.left=p+'%';
+ slider.setAttribute('aria-valuetext',Math.round(p)+' per cent from left');
+}
+function zoom(k,point){
+ const a=pan.getBoundingClientRect(),s=sheet.getBoundingClientRect();
+ const [x,y]=point||[(a.left+.5*a.width-s.left)/s.width,(a.top+.5*a.height-s.top)/s.height];
+ sheet.style.width=k?k*1920+'px':'100%';
+ sheet.style.height=k?k*1080+'px':'100%';
+ $('surface').classList.toggle('zoom',!!k);
+ pan.scrollLeft=x*sheet.clientWidth-pan.clientWidth*.5;
+ pan.scrollTop=y*sheet.clientHeight-pan.clientHeight*.5;
+ all('[data-zoom]').forEach(el=>press(el,+el.dataset.zoom===k));
+ split();
+}
+let drag;
+pan.onpointerdown=e=>{
+ if(!$('surface').classList.contains('zoom')||e.button!==0)return;
+ pan.setPointerCapture(e.pointerId);
+ drag=[e.clientX,e.clientY,pan.scrollLeft,pan.scrollTop];
+};
+pan.onpointermove=e=>{
+ if(!drag)return;
+ pan.scrollLeft=drag[2]+drag[0]-e.clientX;
+ pan.scrollTop=drag[3]+drag[1]-e.clientY;
+ split();
+};
+pan.onlostpointercapture=()=>{drag=null;};
+slider.oninput=split;pan.onscroll=split;window.addEventListener('resize',split);
+all('[data-zoom]').forEach(el=>el.onclick=()=>zoom(+el.dataset.zoom));
+$('detail').onchange=()=>{
+ const p={neck:[800,528],spectrum:[1440,696],light:[1456,912]}[$('detail').value];
+ if(p)zoom(4,[p[0]/1920,p[1]/1080]);
+ $('detail').value='';
+};
+split();
+})();
+</script>
+</body>
+</html>

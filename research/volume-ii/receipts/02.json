@@ -1,0 +1,62 @@
+{
+  "binary": "dc70471447e4a5323bd3659ffd4a8d809e896a5ee6e7e8d59a5c8119a6371dfe",
+  "build": "make all",
+  "camera": {
+    "deposits": 0,
+    "depth_limits": 0,
+    "extra_queries": 0,
+    "hits": 3892601,
+    "invalid": 0,
+    "overlaps": 0,
+    "rays": 16588800,
+    "tir": 0
+  },
+  "camera_s": 0.378749332973,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+  "config": {
+    "bands": 12,
+    "depth": 52,
+    "grid": 0,
+    "model": 0,
+    "photons": 0,
+    "seed": 240160,
+    "shadows": 96,
+    "split": 0.008,
+    "spp": 8,
+    "stage": 2,
+    "strata": 1,
+    "width": 1920
+  },
+  "field": {
+    "deposits": 0,
+    "depth_limits": 0,
+    "extra_queries": 0,
+    "hits": 0,
+    "invalid": 0,
+    "overlaps": 0,
+    "rays": 0,
+    "tir": 0
+  },
+  "field_s": 1.34580186568e-05,
+  "finished": "withheld",
+  "peak_bytes": 58638336,
+  "pfm_sha256": "c278c38301b6d6e6cb9cc7de24c346e4b886e85dcfbdbe6f30ab9aac48627358",
+  "png_sha256": "0d9af1c17d8e707738cf4ccb6a6dc0eb07386ead7e70d401093bab9bb501dbf3",
+  "scene": "Still water \u00b7 studio 16",
+  "seconds": 0.378762790991,
+  "signature": "f0b7678fb3ee986bfa28dafadd3faa59f6002b86a324f4b18d7824845c55ebd4",
+  "sources": {
+    "Makefile": "96e4eeb536d5a96e9045c9d2b1e85c4cb72c9252526f38b73959f06439a97135",
+    "src/field.h": "90fecb8649d7f592fb687517746f3af3afec2333b006e95ffec1069638f2b3b8",
+    "src/image.h": "5ba5ac45144d2a6e5be7fc5c598299f224ed357a0c9b619944cc3a664942e6cd",
+    "src/klein.h": "7a1d386abfb95febd88f633758b85960d9c32491f919be79db26530e790e53d6",
+    "src/light.h": "63a6606c830be531ce8da96ae3d060e07521ef1116d7498c1aa3e73c35e3fc04",
+    "src/render.cpp": "f83d83f2e318d1075699a77a5a810f08cae1c6a915a5a1b8f534720652f0e54c",
+    "src/studio.h": "e1dbe98fa37099fbcd450ea75aba92d8846f3967d62d1c38bfc925de1062cad8",
+    "src/trace.h": "1d1931e02eddc80191d3b8236ea82315d75d9e13ce6ff075a408a58d12f873e7",
+    "src/vec.h": "ac27fb860ca644e1a15f71f31c27e17862fa1050eb965d7c8486b7b4f4f43f26"
+  },
+  "started": "withheld",
+  "threads": 8,
+  "tiles_reused": 0
+}

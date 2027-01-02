@@ -1,8 +1,8 @@
 # OpenSP
 
-*What can a Game Boy Advance render when time is no longer a constraint?*
+*What happens to a photograph when you can walk into it?*
 
-OpenSP is a homebrew graphics laboratory with two cartridges. **Cinema** lets you step into a film and change the world it shows. **Research** turns the same handheld into a camera for experiments with glass, light and curved surfaces.
+OpenSP began with an editable world on a Game Boy Advance. It grew into a series of experiments with light. You can play the game, ask the handheld to develop a photograph, or follow the same glass surface from its first cartridge exposure to a moving camera on Apple Silicon.
 
 > [!NOTE]
 > **AI-assisted development.** Alex Nicholson conceived and directs OpenSP.
@@ -13,7 +13,22 @@ OpenSP is a homebrew graphics laboratory with two cartridges. **Cinema** lets yo
 
 **[Download the latest playable GBA ROM](https://github.com/aljoni/blockcraft-sp/releases/download/cinema-0.4.0/OpenSP-Cinema-0.4.0.gba)** · **[Download the Research ROM](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Beyond.gba)** · [Getting Started](#getting-started) · [Create your first mod](#create-your-first-mod) · [Try photography](#photography-and-cinema)
 
-| OpenSP Cinema · 0.4.0 | OpenSP Research · R1 |
+### From the cartridge to the optical laboratory
+
+| Volume II · From Geometry to Light | Volume III · From Light to Motion |
+|:---:|:---:|
+| [<img src="research/volume-ii/plates/full.png" width="480" alt="Still water. A blue glass neck passes through its own shoulder beside a sphere reflecting the gold light of the studio.">](research/volume-ii/plates/full.png) | [<img src="research/volume-iii/orbit.gif" width="480" alt="Five views of the glass pair. As the camera moves, the loop opens and the light in the sphere slides sideways.">](research/volume-iii/README.md) |
+| **Complete · Apple M2 Max** | **Work in progress · Apple M2 Max** |
+| *Still water* · 3,840 × 2,160 · 24 spectral bands | *The Orbit* · five 480 × 270 camera positions |
+| [See the sixteen studies](research/volume-ii/README.md) · [Full gallery and source](https://github.com/aljoni/blockcraft-sp/releases/download/research-volume-ii/OpenSP-Research-Volume-II.zip) | [Inspect the original frames](research/volume-iii/README.md) · [Download the preview gallery](https://github.com/aljoni/blockcraft-sp/releases/download/research-volume-ii/OpenSP-Research-Volume-III-Preview.zip) |
+
+Watch the bright arc inside the sphere. The glass and lamps stay still. Only the viewpoint changes. The GIF steps through **five calculated poses** and back. Its colours are palette-limited. The [individual PNGs](research/volume-iii/README.md) show the original colours without motion. The proposed 120-frame film is still in production.
+
+Both studies above use a native Mac renderer. The two cartridges below run their own calculations on the Game Boy Advance processor.
+
+### Where it began · Game Boy Advance
+
+| OpenSP Cinema · 0.4.0 | OpenSP Research · Volume I · R1 |
 |:---:|:---:|
 | [<img src="docs/assets/bridge-photo.png" width="480" alt="First Sun, a lantern-lit timber bridge at sunrise in an editable voxel world">](https://www.youtube.com/watch?v=0IcO8HjYVoE) | [<img src="docs/research/plates/veil.png" width="480" alt="Veil, a translucent Klein bottle against the evening sun, with its neck passing through its shoulder">](docs/research/README.md) |
 | **A World Awakens** · First Sun | **Beyond the Voxel** · Veil |
@@ -26,7 +41,7 @@ OpenSP is a homebrew graphics laboratory with two cartridges. **Cinema** lets yo
 | [![Opaque jade Klein surface beside sunlit water](docs/research/plates/the-fold.png)](docs/research/plates/the-fold.png) | [![A focused silver sphere against distant circles of light](docs/research/plates/darkroom.png)](docs/research/plates/darkroom.png) | [![Three mirrors in warm and cool light, each reflecting its neighbours](docs/research/plates/mercury.png)](docs/research/plates/mercury.png) |
 | One surface, two local sides | Finite-aperture photography | Recursive reflections |
 
-**Every photographic pixel in the Research collection was calculated by the GBA ROM running in mGBA.** Eleven finished plates at **128 samples per pixel** took **17 hours, 55 minutes and 47 seconds** of cumulative emulated GBA exposure. The 1 MiB cartridge uses zero runtime heap allocation.
+**Every photographic pixel in the Volume I collection was calculated by the GBA ROM running in mGBA.** Eleven finished plates at **128 samples per pixel** took **17 hours, 55 minutes and 47 seconds** of cumulative emulated GBA exposure. The 1 MiB cartridge uses zero runtime heap allocation.
 
 | Primary rays | Secondary paths | Shadow rays |
 |---:|---:|---:|
@@ -103,7 +118,7 @@ For a finished plate, start from a fresh boot. Tap **Right** to choose the scene
 | Mercury | 3 | 1 h 32 min 48 s | `685DF13E` | `F0862D94` |
 | Darkroom | 7 | 1 h 23 min 52 s | `EA4494CB` | `FB748C9A` |
 
-Use fast-forward in mGBA to shorten the wait. During an exposure, **B** pauses, **A** resumes and another **B** discards it. The ROM keeps progress in powered RAM. The [desktop capture worker](lab/capture.md) supports verified checkpoints. **Research has not yet been qualified on a physical GBA.**
+Use fast-forward in mGBA to shorten the wait. During an exposure, **B** pauses, **A** resumes and another **B** discards it. The ROM keeps progress in powered RAM. The [desktop capture worker](lab/capture.md) supports verified checkpoints. **Research R1 has not yet been qualified on a physical GBA.**
 
 *Veil* models a translucent sheet of zero thickness. The torus, wedge and glass sphere bend rays through solid volumes. [See the optical assumptions](docs/research/Report.md) or [inspect the exposure records](docs/research/manifest.json). To use the interactive gallery, download [Gallery.html](https://github.com/aljoni/blockcraft-sp/releases/download/beyond-the-voxel-r1/Gallery.html) and open it in a browser. It runs offline.
 
@@ -219,6 +234,8 @@ Display refresh, simulation updates, completed drawings and video presentation a
 [Verification methods](docs/Verification.md) · [ARM tracing experiments](docs/Tracer04.md) · [Edit indexing](reports/EditIndex04.md) · [Release measurements](docs/Measurements.md)
 
 ## Building from source
+
+For **Volume II**, [download the complete experiment](https://github.com/aljoni/blockcraft-sp/releases/download/research-volume-ii/OpenSP-Research-Volume-II.zip) and open `START_HERE.md`. The Mac renderer has its own build and tests. [Volume III](research/volume-iii/README.md) is an early camera study.
 
 For **Research R1**, use the same checkout and linker below, then run `make -j1 -f lab/Research.mk lab`. The result is `build/Beyond.gba`. [Research build and tests](lab/README.md)
 
